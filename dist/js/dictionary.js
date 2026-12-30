@@ -1,5 +1,5 @@
 let dQuery='',dRows=[],dLoaded=false,dFrom=0,dChosen='',dCap=10,dList=[],dTimer,dRecent=[]
-try{dRecent=JSON.parse(localStorage.getItem('hua-dict')||'[]').filter(x=>typeof x==='string').slice(0,8)}catch{}
+try{dRecent=JSON.parse(nawStore().getItem('hua-dict')||'[]').filter(x=>typeof x==='string').slice(0,8)}catch{}
 const dn=s=>s.toLowerCase().normalize('NFD').replace(/[đ]/g,'d').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f\s.…ˊˇˋ˙'’]/g,'').replace(/([a-z])[1-5]/g,'$1')
 function dBuild(){
  if(dLoaded||dRows.length&&!data20)return
@@ -25,7 +25,7 @@ function dView(){
 function dPick(i,keep=false){
  let r=dList[i];if(!r)return
  dChosen=r.z; if(!keep)dQuery=r.z;dRecent=[r.z,...dRecent.filter(x=>x!==r.z)].slice(0,8)
- try{localStorage.setItem('hua-dict',JSON.stringify(dRecent))}catch{}
+ try{nawStore().setItem('hua-dict',JSON.stringify(dRecent))}catch{}
  $('dFind').value=dQuery;$('dFind').blur();dResults();load27('dOutput',r.z);window.scrollTo(0,0)
 }
 function dChip(z){let i=dList.findIndex(r=>r.z===z);return i<0?'':`<button onclick="dPick(${i})">${escapeText(z)}</button>`}

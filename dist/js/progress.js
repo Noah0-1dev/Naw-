@@ -1,7 +1,7 @@
-let returning9=false;try{returning9=!!localStorage.getItem("hua-v2")}catch{}
+let returning9=false;try{returning9=!!nawStore().getItem("hua-v2")}catch{}
 let state={xp:0,wrong:{},seen:{},streak:0,day:'',today:[],strict:false,quit:0},persist=true
-try{Object.assign(state,JSON.parse(localStorage.getItem('hua-v2')))}catch{persist=false}
-function save(){try{localStorage.setItem('hua-v2',JSON.stringify(state))}catch{persist=false}}
+try{Object.assign(state,JSON.parse(nawStore().getItem('hua-v2')))}catch{persist=false}
+function save(){try{nawStore().setItem('hua-v2',JSON.stringify(state))}catch{persist=false}}
 const date=d=>new Date(Date.now()+28800000-d*86400000).toISOString().slice(0,10)
 function clock(){if(state.day!==date(0)){state.today=[];if(state.day!==date(1))state.streak=0}}
 function record(id,ok){

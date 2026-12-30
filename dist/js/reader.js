@@ -37,8 +37,8 @@ function load27(id,z){
 }
 const lvl27=['A1','A2','B1','B2','C1','C2']
 let rank27=3
-try{const l=localStorage.getItem('naw-level');if(lvl27.includes(l))rank27=lvl27.indexOf(l)}catch{}
-function choose27(n){rank27=+n;try{localStorage.setItem('naw-level',lvl27[n])}catch{}render()}
+try{const l=nawStore().getItem('naw-level');if(lvl27.includes(l))rank27=lvl27.indexOf(l)}catch{}
+function choose27(n){rank27=+n;try{nawStore().setItem('naw-level',lvl27[n])}catch{}render()}
 function band27(){return '<select aria-label="Band" onchange="choose27(this.value)">'+lvl27.map((x,j)=>'<option value="'+j+'" '+(rank27===j?'selected':'')+'>Band '+x[0]+' · '+x+'</option>').join('')+'</select>'}
 const newsTitle27=()=>text30('Đọc tin Đài Loan','Taiwan news','Berita Taiwan','台湾ニュース','臺灣新聞')
 function news27(){
@@ -50,7 +50,7 @@ function learn30(){
 }
 function testBand27(){return '<select aria-label="Band" onchange="choose27(this.value)">'+['A','B','C'].map((b,j)=>'<option value="'+(2*j+1)+'" '+(j===(rank27>>1)?'selected':'')+'>Band '+b+' · '+b+'1–'+b+'2</option>').join('')+'</select>'}
 function arena21(){
- let resume=false;try{resume=!!JSON.parse(localStorage.mk_save||'null')?.P}catch{}
+ let resume=false;try{resume=!!JSON.parse(nawStore().mk_save||'null')?.P}catch{}
  const action=resume?'resume29':''
  return '<section class="clean27"><h2>'+label30(3)+'</h2><section class="front27"><div class="line27"><b>聽力 ＋ 閱讀</b>'+testBand27()+'</div><p>'+['日常生活 · A1–A2','情境理解 · B1–B2','論點分析 · C1–C2'][rank27>>1]+'</p><p>'+text30('Đề theo Band · 50 nghe + 50 đọc','Fixed band · 50 listening + 50 reading','50 menyimak + 50 membaca','聴解50問＋読解50問','分級測驗 · 聽力與閱讀各50題')+'</p>'+button9(text30('Thi theo Band','Start band test','Mulai ujian','受験する','開始模擬考'),"launch27()",lvl27[rank27][0])+(resume?button9(text30('Tiếp tục bài đã lưu','Resume','Lanjutkan','再開','繼續上次測驗'),"openExam29();$(&quot;resume29&quot;).click()"):'')+'</section>'+
  group30(text30('Luyện thích ứng và đề ngắn','Adaptive & short tests','Tes adaptif dan singkat','短いテスト','適性與短測驗'),button9('CAT mô phỏng · 35 + 35',"launch27('REAL')")+button9('CAT mô phỏng · 50 + 50',"launch27('CAT')")+button9(T20(5),'hub20(5)','12 min')+(!lang9?short27()+button9('Tìm mức khởi đầu','open10()')+button9('Mục tiêu điểm CAT',"go('goal')"):''))+

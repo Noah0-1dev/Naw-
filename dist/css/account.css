@@ -1,0 +1,11 @@
+#nawBar,.nawTop{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#nawBar{padding:6px 4px;font-size:14px;font-weight:650}
+#nawBar span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#e9a521;margin-right:7px}
+#nawBar #nawOpen,#nawAccount button{border:1.5px solid #153a43;background:#ebf8f3;color:#105e50;border-radius:20px;padding:8px 15px;min-height:40px;font-size:15px;font-weight:750;box-shadow:none;cursor:pointer;width:auto}
+#nawAccount{margin:auto;width:min(92vw,410px);max-height:85dvh;overflow:auto;padding:22px;border:2px solid #182941;border-radius:24px;background:#fffefa;color:#192947;text-align:left;line-height:1.55}
+#nawAccount::backdrop{background:#0f263e99}
+#nawAccount h2{font-size:21px;overflow-wrap:anywhere;margin:20px 0 8px}
+#nawAccount p{font-size:16px;color:#384e62;margin:10px 0}
+#nawAccount #nawInfo{color:#126051;font-weight:700}
+#nawAccount button[hidden]{display:none!important}
+#nawAccount #nawAuth{display:block;margin-top:16px;padding:14px;background:#086554;color:white;text-align:center;font-weight:750;text-decoration:none;border-radius:14px}

@@ -39,7 +39,7 @@ function card21(j){
 }
 function voice9safe21(j){return '<button aria-label="'+T20(21)+'" onclick="talk(words['+j+'][0])">'+lineIcon('M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 5Q25 12 19 19')+'</button>'}
 function summary29(){
- let a;try{a=JSON.parse(localStorage.mk_save)}catch{}
+ let a;try{a=JSON.parse(nawStore().mk_save)}catch{}
  const h=['Chọn đề thi','Mock exams','Simulasi ujian','模擬試験','模擬考與複習'][lang9]
  const desc=a?.P?n21(5)+' · '+(a.s?'閱讀':'聽力')+' '+(Number(a.i)+1)+' / '+(a.real?35:50):'Band A · B · C　/　CAT'
  return `<button class="exam29" onclick="openExam29()"><span>試</span><div><strong>${h}</strong><small>${desc}</small></div><b>›</b></button>`
@@ -60,7 +60,7 @@ function setSaved23(z,on){
  const a=saved23(),was=a.includes(z)
  if(on===was)return true
  const next=on?[z,...a]:a.filter(k=>k!==z)
- try{localStorage.setItem('hua-v2',JSON.stringify({...state,saved23:next}))}
+ try{nawStore().setItem('hua-v2',JSON.stringify({...state,saved23:next}))}
  catch{return false}
  state.saved23=next
  if(on&&Object.hasOwn(dict,z)&&!S[z]){S[z]={t:Date.now(),n:0};storeProgress()}

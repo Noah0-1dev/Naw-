@@ -90,7 +90,7 @@ const labels9=[
 const locales9=['vi','en','id','ja','zh-TW'],names9=['Tiếng Việt','English','Bahasa Indonesia','日本語','繁體中文']
 let lang9=0
 try{
- const stored=localStorage.getItem('isle-language'),system=/^zh-(TW|HK|Hant|MO)/i.test(navigator.language)?'zh-TW':navigator.language.split('-')[0]
+ const stored=nawStore().getItem('isle-language'),system=/^zh-(TW|HK|Hant|MO)/i.test(navigator.language)?'zh-TW':navigator.language.split('-')[0]
  lang9=stored?Math.max(0,locales9.indexOf(stored)):0
 }catch{}
 let view9=0,band9=0,session9=null,browse9=20,flip9=false
@@ -115,7 +115,7 @@ function change9(n){
  if(lang9===n){if(mode==='v20'){language20=-1;render()}return}
  if((mode==='race'||mode==='testRun')&&!confirm('Thoát lượt đang chơi để đổi ngôn ngữ?'))return
  language20=-1;let cross=!n||!lang9||lang9===4&&session9?.type===42&&session9.ids.some(id=>extra13.some(u=>u.qs.some(q=>q.id===id)))
- lang9=n;try{localStorage.setItem('isle-language',locales9[n])}catch{persist=false}
+ lang9=n;try{nawStore().setItem('isle-language',locales9[n])}catch{persist=false}
  setup9()
  if(mode==='v20'||mode==='path10'||courseMode13()){window.speechSynthesis?.cancel();return render()}if(cross){view9=0;session9=null;go('home')}else{window.speechSynthesis?.cancel();render()}
 }

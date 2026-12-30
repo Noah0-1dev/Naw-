@@ -1,7 +1,7 @@
 // Điều hướng, ôn cách quãng và từ điển
 let S={},timer=null,runGame=null,examState=null,cur,filter=0,lastCard='',batch=[],marked=[],pageSize=30
-try{S=JSON.parse(localStorage.getItem('tv')||'{}')||{}}catch{}
-function storeProgress(){try{localStorage.setItem('tv',JSON.stringify(S))}catch{persist=false}}
+try{S=JSON.parse(nawStore().getItem('tv')||'{}')||{}}catch{}
+function storeProgress(){try{nawStore().setItem('tv',JSON.stringify(S))}catch{persist=false}}
 const navItems=[['home','Trang chủ','M3 10L12 3L21 10V21H15V14H9V21H3Z'],['mapView','Khám phá','M12 22S4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9'],['learn','Học tập','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20'],['testMenu','Phòng thi','M5 5H19V21H5ZM9 3H15V7H9ZM8 12H16M8 16H14'],['extras','Cá nhân','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14T20 21Z']]
 const lineIcon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`
 function menu(){

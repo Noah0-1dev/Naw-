@@ -23,7 +23,7 @@ function home30(){
  if(!lang9&&savedDaily()){fn='daily()';meta=level+' · '+(savedDaily().index+1)+'/10';again=true}
  if(r&&r.i<r.ids.length){fn="open10('round')";meta=ranks[p.rank]+' · '+(r.i+1)+'/'+r.ids.length;again=true}
  if(a){[title,meta,,fn]=a;again=true}
- try{let sv=JSON.parse(localStorage.mk_save);if(sv?.P){title=label30(3);meta=(sv.s?'閱讀':'聽力')+' · '+(Number(sv.i)+1)+' / '+(sv.real?35:50);fn="openExam29();$('resume29').click()";again=true}}catch{}
+ try{let sv=JSON.parse(nawStore().mk_save);if(sv?.P){title=label30(3);meta=(sv.s?'閱讀':'聽力')+' · '+(Number(sv.i)+1)+' / '+(sv.real?35:50);fn="openExam29();$('resume29').click()";again=true}}catch{}
  let action=again?text30('Tiếp tục','Continue','Lanjutkan','続ける','繼續'):text30('Bắt đầu học','Start lesson','Mulai','始める','開始學習')
  return '<div class="home30"><section><div class="sea30"><small>華語島　 /　'+meta+'</small><h2>'+title+'</h2><button onclick="'+fn+'">'+action+'　→</button>'+pet7('happy')+'</div><article class="goal30"><div class="row"><b>'+text30('Mục tiêu hôm nay','Daily goal','Target hari ini','今日の目標','今日目標')+'</b><span>'+state.streak+' '+text30('ngày liên tiếp','day streak','hari berturut-turut','日連続','天連續學習')+'</span></div>'+meter10(n,10)+n+' / 10 '+text30('câu đúng khác nhau','unique correct answers','jawaban benar berbeda','問正解','題答對')+'</article></section><div class="bay7">'+card21(words.indexOf(word7()))+'</div></div>'+shortcuts33()+'<p id="error" role="status"></p>'
 }

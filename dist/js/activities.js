@@ -147,11 +147,11 @@ function leaveGroup20(){
  if(confirm(local20('Rời nhóm này?','離開此群組？','Leave this group?')))loadGroup20('leave20',{to:groupCode20})
 }
 function saveActive20(){
- try{if(!active20||active20.done)sessionStorage.removeItem('hua-session20');else sessionStorage.setItem('hua-session20',JSON.stringify(active20))}catch{}
+ try{if(!active20||active20.done)nawTemp().removeItem('hua-session20');else nawTemp().setItem('hua-session20',JSON.stringify(active20))}catch{}
 }
 function recover20(){
  try{
- let a=JSON.parse(sessionStorage.getItem('hua-session20'))
+ let a=JSON.parse(nawTemp().getItem('hua-session20'))
  if(a&&['exam','bank','line','tower'].includes(a.t)&&a.qs[a.i]&&![a.i,a.total,a.score,a.hp,a.base,a.back,a.begin].some(v=>!Number.isSafeInteger(v))&&a.qs.every(q=>Array.isArray(q.opts)&&q.opts.includes(q.key)&&[0,1,2,3,4,5].includes(q.kind)&&(q.idx==null||Number.isInteger(q.idx))&&(!q.id||validId(q.id)))){
  active20=a
  }

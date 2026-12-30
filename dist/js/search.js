@@ -10,7 +10,7 @@ function dResults(){
  const needs=plain&&(!entry||(!han33(plain)&&!entry.keys.includes(q)&&(!entry.keys.some(k=>k.startsWith(q))||plain.split(/\s+/).length>3)))
  if(needs&&sentence32(q,true))return
  let recent=dRecent.filter(z=>dRows.some(r=>r.z===z))
- let header=q?'':(recent.length?`<h3>${l('Gần đây','最近查詢','Recent')}</h3><div class="chips">${recent.map(dChip).join('')}<button onclick="dRecent=[];try{localStorage.removeItem('hua-dict')}catch{}dResults()">× ${l('Xóa','清除','Clear')}</button></div>`:'')+`<h3>${l('Hay nhầm khi đọc','閱讀易混詞','Common mix-ups')}</h3><div class="chips">${['並非','未必','不得','無須','當初','當時','螢幕','畫面'].map(dChip).join('')}</div>`
+ let header=q?'':(recent.length?`<h3>${l('Gần đây','最近查詢','Recent')}</h3><div class="chips">${recent.map(dChip).join('')}<button onclick="dRecent=[];try{nawStore().removeItem('hua-dict')}catch{}dResults()">× ${l('Xóa','清除','Clear')}</button></div>`:'')+`<h3>${l('Hay nhầm khi đọc','閱讀易混詞','Common mix-ups')}</h3><div class="chips">${['並非','未必','不得','無須','當初','當時','螢幕','畫面'].map(dChip).join('')}</div>`
  let r=q?dList[0]:null,html=header
  if(r){
  let {z,p,b,v,g,en,id}=r

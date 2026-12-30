@@ -1,9 +1,9 @@
 const catalog31=[]
 let band31='B',done31=new Set()
-try{done31=new Set(JSON.parse(localStorage.getItem('hua31-done')||'[]'))}catch{}
+try{done31=new Set(JSON.parse(nawStore().getItem('hua31-done')||'[]'))}catch{}
 function mark31(j,on){
  if(on)done31.add(j);else done31.delete(j)
- try{localStorage.setItem('hua31-done',JSON.stringify([...done31]))}catch{$('warn31').textContent='⚠ '+text30('Chỉ lưu trong phiên này','Session only','Sesi ini saja','一時保存','僅暫存')}
+ try{nawStore().setItem('hua31-done',JSON.stringify([...done31]))}catch{$('warn31').textContent='⚠ '+text30('Chỉ lưu trong phiên này','Session only','Sesi ini saja','一時保存','僅暫存')}
  $('count31').textContent=done31.size+'/20'
 }
 function rows31(){
