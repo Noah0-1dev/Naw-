@@ -230,7 +230,7 @@ function talk(txt,slow=false,output=null){
  let played=false;s.onstart=()=>{played=true;e.textContent=''};s.onend=()=>played=true
  synth.speak(s);setTimeout(()=>{if(!played&&e.isConnected)e.textContent=lang9?T9(46):'Chưa nghe được? Kiểm tra giọng tiếng Trung trên máy và thử lại.'},5500)
 }
-function listen(){return '<div class="row intro"><button class="on" onclick="talk(sound)">▶ Nghe</button><button onclick="talk(sound,true)">Nghe chậm</button></div><p id="error" role="status"></p>'}
+function listen(){return '<div class="row intro"><button class="on" onclick="talk(sound)">▶ '+T9(16)+'</button><button onclick="talk(sound,true)">'+T9(17)+'</button></div><p id="error" role="status"></p>'}
 let sound=''
 function coach(q){
  if(answer!==q.key&&state.u20)return feedback20(stats20().events.at(-1)?.[1]||0,false);if(!state.strict||answer===q.key||state.wrong[q.id]<2&&skill(q)!=='Phủ định')return ''
@@ -261,6 +261,17 @@ function report12(){
  let missed=list.filter((q,j)=>checks12[j]!==target12(q))
  return '<article><b>Nhận diện yêu cầu · '+(list.length-missed.length)+'/'+list.length+'</b>'+missed.map(q=>'<p>'+q.q+'<br>'+labels12[target12(q)]+'</p>').join('')+'<p>Điểm bên dưới tính theo đáp án đọc hiểu.</p></article>'
 }
+function practiceOption(q,value){
+ if(!lang9||q.side!==2||!q.w)return value
+ const index=words.findIndex(w=>w[2]===value)
+ return index<0?value:meaning9(index)
+}
+function practicePrompt(q){
+ if(!lang9||!q.w)return q.q
+ if(q.audio)return T9(59)
+ const idx=words.indexOf(q.w)
+ return idx>=0&&q.q===q.w[2]?meaning9(idx):q.q
+}
 function practice(){
  const t=list[i],u=units[t.k],ok=answer===t.key,w=t.w
  let passage=u?.body||'';if(session==='voyage'&&!answer)passage=annotate8(passage)
@@ -269,13 +280,13 @@ function practice(){
  if(answer&&u)passage=passage.replace(t.proof,'<mark id="proof">'+t.proof+'</mark>')
  sound=t.custom?(answer?t.key:t.spoken):t.pattern!=null?patterns[t.pattern][2]:w?t.audio&&!answer?w[0]:w[3]:passage.replace(/<[^>]+>|[①-⑩¶]/g,'')
  const wrongW=w&&answer&&!ok?words.find(x=>x[t.side]===answer):null
- return (session==='voyage'?storyHeader8():bar((session==='boss'?'⚔ Boss · '+ranks[at]+' · '+points+'/4':session==='adaptive'?'Thích ứng · '+ranks[adaptRank]:t.custom?'Hội thoại':t.unit!=null?'Bài '+(t.unit+1):t.pattern!=null?'Mẫu câu':u?u.title:t.audio?'Luyện nghe':'Điền từ')+' · '+(i+1)+'/'+list.length)+
+ return (session==='voyage'?storyHeader8():bar((session==='boss'?'⚔ Boss · '+ranks[at]+' · '+points+'/4':session==='adaptive'?'Thích ứng · '+ranks[adaptRank]:t.custom?'Hội thoại':t.unit!=null?'Bài '+(t.unit+1):t.pattern!=null?'Mẫu câu':u?u.title:t.audio?T9(11):t.w&&t.id.startsWith('v')?T9(9):t.w&&t.id.startsWith('h')?T9(10):text30('Điền từ','Fill the gap','Isian','穴埋め','選詞填空'))+' · '+(i+1)+'/'+list.length)+
  '<div class="track"><div style="width:'+100*(i+1)/list.length+'%"></div></div>')+
  (u?'<div class="pass" lang="zh-TW">'+passage.replaceAll('¶','\n\n')+'</div>':'')+
- (session==='voyage'&&!answer?'<div class="gloss8" id="gloss8" aria-live="polite"><small>Chạm từ có gạch chân để tra nghĩa.</small></div>':'')+'<article>'+((['neg8','voyage'].includes(session)||t.vi&&checks12[i]==null&&session==='focus12'||t.vi&&session!=='focus12')&&!answer?t.q:t.q.replace(/不正確|不是|錯的|未被|不符合|不符|不必|不需要/g,s=>'<span class="danger">'+s+'</span>'))+'</article>'+(t.unit!=null&&!answer?'<button style="margin-top:10px" onclick="talk(list[i].w[0])">▶ Nghe từ</button><p id="error"></p>':'')+
+ (session==='voyage'&&!answer?'<div class="gloss8" id="gloss8" aria-live="polite"><small>Chạm từ có gạch chân để tra nghĩa.</small></div>':'')+'<article>'+((['neg8','voyage'].includes(session)||t.vi&&checks12[i]==null&&session==='focus12'||t.vi&&session!=='focus12')&&!answer?practicePrompt(t):practicePrompt(t).replace(/不正確|不是|錯的|未被|不符合|不符|不必|不需要/g,s=>'<span class="danger">'+s+'</span>'))+'</article>'+(t.unit!=null&&!answer?'<button style="margin-top:10px" onclick="talk(list[i].w[0])">▶ Nghe từ</button><p id="error"></p>':'')+
  (t.custom&&!answer?listen():'')+(t.audio&&!answer?listen()+'<details><summary>Xem chữ nếu không nghe được</summary>'+w[0]+'</details>':'')+
- (session==='focus12'&&!answer?hint12(t):'')+(session==='focus12'&&checks12[i]==null?'':(session==='daily'&&!answer?helper6(t):'')+t.opts.map((v,j)=>`<button class="opt ${!answer?'':v===t.key?'yes':v===answer?'no':''}" ${answer?'disabled':''} onclick="respond(${j})"><b>${'ABCD'[j]}</b><span>${v}${answer&&t.vi?'<br><small>'+t.vi[j]+'</small>':''}</span>${answer&&v===t.key?' ✓':answer&&v===answer?' ✕':''}</button>`).join(''))+
- (answer?`<div id="feedback" role="status"><h2 class="intro">${ok?'Chính xác!':'Chưa đúng · Đã lưu vào sổ sai'}</h2>${coach(t)}${t.custom?'<article>'+t.key+'<p>'+t.hint+'</p></article>':t.pattern!=null?(ok?'':patternEntry(answer,false))+patternEntry(t.key,true):w?(wrongW?entry(wrongW[0],false):'')+entry(w[0],true):u?`<div class="entry yes">${t.vi&&!ok?'<p>Bạn chọn · '+answer+' — '+t.vi[t.opts.indexOf(answer)]+'</p>':''}<b>${t.key}${t.vi?' — '+t.vi[t.opts.indexOf(t.key)]:''}</b><div class="example">${t.proof}<p>${t.why}</p></div></div><button onclick="$('proof').scrollIntoView({block:'center'})">Xem dẫn chứng</button>`:(ok?'':entry(answer,false))+entry(t.key,true)+'<p>'+t.hint+'</p>'}${t.custom||w||u||t.pattern!=null?listen():''}<button class="next" onclick="nextPractice()">${session==='voyage'?(!ok?'Thử lại':i===2?'Nghe tin nhắn':'Tiếp tục'):i+1===list.length?'Xem kết quả':'Câu tiếp theo'}</button></div>`:'')
+ (session==='focus12'&&!answer?hint12(t):'')+(session==='focus12'&&checks12[i]==null?'':(session==='daily'&&!answer?helper6(t):'')+t.opts.map((v,j)=>`<button class="opt ${!answer?'':v===t.key?'yes':v===answer?'no':''}" ${answer?'disabled':''} onclick="respond(${j})"><b>${'ABCD'[j]}</b><span>${practiceOption(t,v)}${answer&&t.vi?'<br><small>'+t.vi[j]+'</small>':''}</span>${answer&&v===t.key?' ✓':answer&&v===answer?' ✕':''}</button>`).join(''))+
+ (answer?`<div id="feedback" role="status"><h2 class="intro">${lang9?T9(ok?19:20):ok?'Chính xác!':'Chưa đúng · Đã lưu vào sổ sai'}</h2>${coach(t)}${t.custom?'<article>'+t.key+'<p>'+t.hint+'</p></article>':t.pattern!=null?(ok?'':patternEntry(answer,false))+patternEntry(t.key,true):w?(wrongW?entry(wrongW[0],false):'')+entry(w[0],true):u?`<div class="entry yes">${t.vi&&!ok?'<p>Bạn chọn · '+answer+' — '+t.vi[t.opts.indexOf(answer)]+'</p>':''}<b>${t.key}${t.vi?' — '+t.vi[t.opts.indexOf(t.key)]:''}</b><div class="example">${t.proof}<p>${t.why}</p></div></div><button onclick="$('proof').scrollIntoView({block:'center'})">Xem dẫn chứng</button>`:(ok?'':entry(answer,false))+entry(t.key,true)+'<p>'+t.hint+'</p>'}${t.custom||w||u||t.pattern!=null?listen():''}<button class="next" onclick="nextPractice()">${lang9?T9(i+1===list.length?62:18):session==='voyage'?(!ok?'Thử lại':i===2?'Nghe tin nhắn':'Tiếp tục'):i+1===list.length?'Xem kết quả':'Câu tiếp theo'}</button></div>`:'')
 }
 function respond(j){
  if(answer)return
@@ -285,7 +296,7 @@ function respond(j){
 }
 function nextPractice(){if(session==='voyage'&&answer)return advance8();return progressNext()}
 function finish(){return bar('Kết quả')+(list[0]?.id.startsWith('r31_')?button9('Về danh sách bài','tab30(3)'):'')+(session==='focus12'?report12():'')+(session==='adaptive'?'<article>Nhịp luyện · '+bandTrail.join(' · ')+'<p>Mức luyện tiếp theo gợi ý '+ranks[adaptRank]+'. Kết quả không thay thế chứng chỉ.</p></article>':'')+`<div class="center"><h2>${points===list.length?'Trọn vẹn!':'Đã hoàn thành'}</h2><strong>${points}/${list.length}</strong><p>Mỗi câu đúng khác nhau trong ngày nhận 10 XP.</p>${errorCount()?'<button class="next" onclick="review()">Ôn câu sai · '+errorCount()+'</button>':''}<button class="next" onclick="if(session==='focus12'){checks12=[];begin(list,'focus12')}else begin(list)">Làm lại</button></div>`}
-function leave(){cur=null;
+function leave(){cur=null;session9=null;view9=0;
  msg=''
  if(['practice','quiz'].includes(mode)&&i+1<=list.length&&!(answer&&i+1===list.length)){
  state.quit++;save()

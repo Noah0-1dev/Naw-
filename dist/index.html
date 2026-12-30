@@ -46,7 +46,7 @@
 
 <link rel="stylesheet" href="css/translation.css">
 <meta name="naw-session" content="NAW_BOOT"><link rel="stylesheet" href="css/account.css">
-</head><body><main><header><h1 id="brand9" onclick="lang9?go9(0):leave()" style="cursor:pointer"><b>華</b> Đảo Hoa Ngữ</h1><span id="xp"></span><button id="lang9" onclick="$('languages9').showModal()">🌐 VI</button><button id="theme" onclick="theme()" aria-label="Đổi giao diện sáng tối"></button></header><div id="nawBar"><span id="nawStatus"></span><button type="button" id="deviceOpen" aria-haspopup="dialog">Ngoại tuyến</button><button type="button" id="nawOpen" aria-haspopup="dialog">Đăng nhập</button></div><div id="deviceNotice" hidden></div>
+</head><body><main><header><h1 id="brand9" onclick="lang9?go9(0):leave()" style="cursor:pointer"><b>華</b> Đảo Hoa Ngữ</h1><span id="xp"></span><button id="lang9" onclick="openLanguages()">🌐 VI</button><button id="theme" onclick="theme()" aria-label="Đổi giao diện sáng tối"></button></header><div id="nawBar"><span id="nawStatus"></span><button type="button" id="deviceOpen" aria-haspopup="dialog">Ngoại tuyến</button><button type="button" id="nawOpen" aria-haspopup="dialog">Đăng nhập</button></div><div id="deviceNotice" hidden></div>
 <dialog id="deviceTools" aria-labelledby="deviceTitle"></dialog>
 <dialog id="nawAccount" aria-labelledby="nawTitle"></dialog><dialog id="languages9" aria-label="Language"></dialog>
 <nav id="tools"><button id="py" onclick="pinyin()"></button><button id="dir" onclick="rev=!rev;render()"></button></nav><section id="app"></section></main><div id="dock" role="navigation" aria-label="Chức năng chính"></div>
@@ -93,6 +93,7 @@
 <script defer src="js/exam.js"></script>
 <dialog id="sl" aria-label="Người Đài hay nói"></dialog>
 
+<script defer src="data/spoken.js"></script>
 <script defer src="js/phrases.js"></script>
 
 <link rel="stylesheet" href="css/phrases.css">

@@ -91,3 +91,58 @@ for(const [,theme,selectors,body] of themes){
  assert((Math.max(...colors)+.05)/(Math.min(...colors)+.05)>=4.5,theme||'light')
 }
 assert(css.includes('-webkit-text-fill-color:currentColor !important'))
+// Check both session engines, including the answer screen and timed activities.
+vm.runInContext(`
+{
+ assert.equal(spokenIndex.size,67)
+ assert.equal(spokenGroups.length,7)
+ for(const [phrase,row] of spokenIndex){
+  assert.equal(row.meanings.length,names9.length,phrase)
+  assert(row.meanings.every(v=>v&&v.trim()),phrase)
+  if(row.notes.length)assert.equal(row.notes.length,names9.length)
+ }
+ $('app').querySelector=()=>null
+ $('app').querySelectorAll=()=>[]
+ const switchAll=()=>[4,0,1,2,3,4,0].forEach(n=>{
+  change9(n)
+  assert.equal(lang9,n)
+  assert(!/undefined|NaN/.test($('app').innerHTML),'Bad UI in '+mode+' / '+n)
+ })
+ lang9=0
+ begin([make(words[0],'meaning'),make(words[2],'meaning')])
+ i=1;answer=list[1].key;points=1
+ const original=list
+ switchAll()
+ assert.equal(mode,'practice');assert.equal(list,original);assert.equal(i,1)
+ assert.equal(points,1);assert.equal(answer,list[1].key)
+ lang9=4;view9=2
+ quiz9(9,[0,1,2,3])
+ session9.idx=1;prepare9();session9.choice=session9.opts[1]
+ const snapshot=JSON.stringify(session9)
+ switchAll()
+ assert.equal(JSON.stringify(session9),snapshot)
+ assert($('app').innerHTML.includes('2/4'))
+ advance9()
+ assert.equal(session9.idx,2)
+ go9(2)
+ assert.equal(mode,'learn')
+ assert.equal(session9,null)
+ setup('cards');launch();i=3;flipped=true
+ switchAll()
+ assert.equal(mode,'cards');assert.equal(i,3);assert(flipped)
+ setup('match');launch();pick[0]=left[1]
+ switchAll()
+ assert.equal(mode,'match');assert.equal(pick[0],left[1])
+ mode='testRun'
+ const deadline=Date.now()+300000
+ examState={index:1,end:deadline,items:[{}, {q:['','R','內文','題目'],opts:['甲','乙']}]}
+ switchAll()
+ assert.equal(mode,'testRun');assert.equal(examState.index,1);assert.equal(examState.end,deadline)
+ mode='v20';page20=9
+ active20={t:'exam',begin:Date.now(),i:1,total:3,qs:[{},{prompt:'問',key:'答',opts:['答','別'],kind:1}]}
+ const originalRound=active20
+ switchAll()
+ assert.equal(active20,originalRound);assert.equal(page20,9);assert.equal(active20.i,1)
+ console.log('OK spoken phrases, language swaps, sessions and timers')
+}
+`,ctx)

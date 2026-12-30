@@ -88,6 +88,6 @@ function profile30(){
  group30(text30('Sổ sai và ôn tập','Review','Tinjau','復習','錯題與複習'),errors+(n?b(n21(6),'due21()',n):'')+(s.miss.length?b(T20(31),'openLibrary20(31)',s.miss.length):'')+b(label30(3)+' · '+text30('Câu sai','Mistakes','Kesalahan','間違い','錯題'),"openExam29();$('mkw').click()")+b(label30(3)+' · '+text30('Ôn từ','Cards','Kartu','単語','單字'),"openExam29();$('mkc').click()"))+
  group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),b(deckLabel23(),'open23()',saved23().length)+(s.marks.length?b(T20(19),'openLibrary20(19)',s.marks.length):'')+group30(text30('Đã luyện','Practised','Dipelajari','学習済み','學過的詞')+' · '+own.length,own.map(j=>b(words[j][0],'dQuery=words['+j+'][0];dChosen=dQuery;dOpen()',gloss10(j))).join('')))+
  b(T20(2),'hub20(2)',text30('7 ngày','7 days','7 hari','7日','7 天'))+(lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
- b(lang9?T9(36):'Ngôn ngữ',"$('languages9').showModal()",names9[lang9])+b('Pinyin','show=!show;render()',show?'✓':'–')+
+ b(lang9?T9(36):'Ngôn ngữ',"openLanguages()",names9[lang9])+b('Pinyin','show=!show;render()',show?'✓':'–')+
  (lang9?'':(true?'':b('Đồng bộ tài khoản',"go('social')"))+settings30())+'</div>'
 }

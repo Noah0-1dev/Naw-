@@ -12,7 +12,7 @@ function menu(){
  $('dir').hidden=!['match','cards','setupMenu'].includes(mode)
  $('theme').innerHTML=lineIcon(document.body.classList.contains('night')?'M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12':'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z')
 }
-function theme(){state.dark=document.body.classList.toggle('night');save();if(mode==='v20'||mode==='path10'||courseMode13())return render();menu();if(lang9)render9()}
+function theme(){state.dark=document.body.classList.toggle('night');save();if(mode==='v20'||mode==='path10'||courseMode13())return render();menu();if(mode==='home'&&(lang9||session9))render9()}
 function navigate(m){
  if((mode==='race'||mode==='testRun')&&!confirm('Thoát lượt đang chơi? Kết quả lượt này sẽ không được lưu.'))return
  if(m==='home')return leave()
@@ -69,7 +69,7 @@ function raceNext(){
 }
 function race(){
  let g=runGame
- return `<div class="row"><button onclick="navigate('home')">Thoát</button><strong id="timer"></strong><b class="danger">${'♥'.repeat(g.hp)}</b> ★ ${g.total}</div><div class="study"><span class="label">CHUỖI ${g.combo}</span><h2>${g.word[0]}</h2><em>${g.word[1]}</em></div>`+g.options.map((w,j)=>`<button class="opt" onclick="hit(${j})">${w[2]}</button>`).join('')+'<p role="status">'+(g.message||'')+'</p>'
+ return `<div class="row"><button onclick="navigate('home')">${lang9?T9(23):'Thoát'}</button><strong id="timer"></strong><b class="danger">${'♥'.repeat(g.hp)}</b> ★ ${g.total}</div><div class="study"><span class="label">CHUỖI ${g.combo}</span><h2>${g.word[0]}</h2><em>${g.word[1]}</em></div>`+g.options.map((w,j)=>`<button class="opt" onclick="hit(${j})">${wordMeaning(w)}</button>`).join('')+'<p role="status">'+(g.message||'')+'</p>'
 }
 function hit(j){
  if(mode!=='race'||Date.now()>=runGame.end)return tick()
@@ -104,8 +104,8 @@ function beginTest(j){
 }
 function testRun(){
  let e=examState,x=e.items[e.index],q=x.q
- return `<div class="row"><button onclick="navigate('home')">Thoát</button>${q[1]==='L'?'Nghe':'Đọc'} · ${e.index+1}/10 <b id="timer">12:00</b></div><div class="track"><div style="width:${10*(e.index+1)}%"></div></div>`+
- (q[1]==='L'?`<button class="next" onclick="speakTest(this)">▶ Phát đoạn nghe</button><p id="error" role="status"></p><details ontoggle="if(this.open&&examState===currentExam(this))examState.items[${e.index}].help=true"><summary>Bản chữ dự phòng</summary>${q[2]}</details>`:q[2]?'<div class="pass">'+q[2]+'</div>':'')+
+ return `<div class="row"><button onclick="navigate('home')">${lang9?T9(23):'Thoát'}</button>${q[1]==='L'?T9(16):T9(42)} · ${e.index+1}/10 <b id="timer">12:00</b></div><div class="track"><div style="width:${10*(e.index+1)}%"></div></div>`+
+ (q[1]==='L'?`<button class="next" onclick="speakTest(this)">▶ ${T9(16)}</button><p id="error" role="status"></p><details ontoggle="if(this.open&&examState===currentExam(this))examState.items[${e.index}].help=true"><summary>${T9(47)}</summary>${q[2]}</details>`:q[2]?'<div class="pass">'+q[2]+'</div>':'')+
  '<h3>'+q[3]+'</h3>'+x.opts.map((a,j)=>`<button class="opt" onclick="selectTest(${j})"><b>${'ABCD'[j]}</b>${a}</button>`).join('')
 }
 function currentExam(el){return el.isConnected?examState:null}

@@ -94,7 +94,15 @@ try{
  lang9=stored?Math.max(0,locales9.indexOf(stored)):0
 }catch{}
 let view9=0,band9=0,session9=null,browse9=20,flip9=false
-const T9=k=>labels9[k-1][lang9-1],meaning9=j=>vocab9[lang9-1][j]
+const studyLabelsVi={
+ 9:'Chọn nghĩa',10:'Chọn chữ Hán',11:'Nghe và chọn',12:'Thẻ ghi nhớ',16:'Nghe',
+ 17:'Nghe chậm',18:'Tiếp theo',19:'Chính xác!',20:'Chưa đúng',21:'Bạn chọn',
+ 22:'Đáp án đúng',23:'Quay lại',26:'Cấp',27:'Xem đáp án',28:'Đã nhớ',29:'Ôn lại',
+ 33:'Làm lại',42:'Đọc hiểu',44:'Dẫn chứng',47:'Xem chữ',51:'Lưu để ôn',52:'Đã lưu',
+ 59:'Nghe trước khi trả lời.',62:'Hoàn thành'
+}
+const T9=k=>lang9?labels9[k-1][lang9-1]:studyLabelsVi[k]??labels9[k-1][0]
+const meaning9=j=>lang9?vocab9[lang9-1][j]:words[j][2]
 const read9=units.filter(u=>u.src!=="12").slice(-12)
 function setup9(){
  if(!document.documentElement)return
@@ -105,22 +113,48 @@ function setup9(){
  $('brand9').innerHTML='<b>華</b> '+title
  $('lang9').innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12H21"/></svg>'+(lang9===4?'繁中':L.toUpperCase())
  $('lang9').setAttribute('aria-label',lang9?T9(57):'Ngôn ngữ · Language')
- $('languages9').innerHTML='<div class="topLang29"><b>Language · 語言</b><button class="close9" onclick="$(\'languages9\').close()" >'+exit29("close")+'</button></div>'+names9.map((v,j)=>`<button lang="${locales9[j]}" class="unit ${lang9===j?'on':''}" onclick="change9(${j})">${v}<small>${lang9===j?'✓':'→'}</small></button>`).join('')+'<p>'+(lang9?T9(58):'Tiếng Việt có đầy đủ tính năng. Các bản khác hỗ trợ từ vựng, nghe, thẻ nhớ và đọc hiểu. Chuyển bản sẽ về trang chủ và kết thúc lượt đang chơi.')+'</p>'
- $('languages9').insertAdjacentHTML('beforeend','<details class="term"><summary>'+ui20[lang9][1]+' ＋5</summary>'+ui20.slice(5).map((v,j)=>button9(v[0],'more20('+(j+5)+')')).join('')+'</details>')
+ $('languages9').innerHTML='<div class="topLang29"><b>Language · 語言</b><button class="close9" onclick="$(\'languages9\').close()" >'+exit29("close")+'</button></div>'+names9.map((v,j)=>`<button lang="${locales9[j]}" class="unit ${lang9===j?'on':''}" onclick="change9(${j})">${v}<small>${lang9===j?'✓':'→'}</small></button>`).join('')+'<p>'+text30('Đổi ngôn ngữ vẫn giữ câu đang làm. Một số bài giữ nguyên ngôn ngữ gốc.','Switching languages keeps your place. Some lessons retain their original text.','Posisi latihan tetap tersimpan. Beberapa soal tetap dalam bahasa asli.','言語を切り替えても現在の問題が保持されます。一部の教材は原文のままです。','切換語言會保留目前的作答進度。部分教材會保留原文。')+'</p>'
+ if(mode==='v20'||(mode==='home'&&!session9&&!view9))$('languages9').insertAdjacentHTML('beforeend','<details class="term"><summary>'+ui20[lang9][1]+' ＋5</summary>'+ui20.slice(5).map((v,j)=>button9(v[0],'more20('+(j+5)+')')).join('')+'</details>')
 
  $('theme').setAttribute('aria-label',lang9?T9(38):'Đổi giao diện')
 }
+// Only menu pages have different routes in the Vietnamese and multilingual layouts.
+// Never restart a running exercise to change its labels.
+const localizedMenus = {home:0,library:1,learn:2,extras:4,testMenu:6}
+function wordMeaning(word){
+ const index=words.indexOf(word)
+ return lang9&&index>=0?meaning9(index):word[2]
+}
 function change9(n){
- $('languages9').close()
- if(lang9===n){if(mode==='v20'){language20=-1;render()}return}
- if((mode==='race'||mode==='testRun')&&!confirm('Thoát lượt đang chơi để đổi ngôn ngữ?'))return
- language20=-1;let cross=!n||!lang9||lang9===4&&session9?.type===42&&session9.ids.some(id=>extra13.some(u=>u.qs.some(q=>q.id===id)))
- lang9=n;try{nawStore().setItem('isle-language',locales9[n])}catch{persist=false}
+ if(!Number.isInteger(n)||n<0||n>=names9.length)return
+ if($('languages9').open)$('languages9').close()
+ if(lang9===n&&language20===-1)return
+ const scroll=window.scrollY
+ const previous=lang9
+ const inSession=mode==='home'&&session9
+ if(!inSession){
+  if(!previous&&n&&Object.hasOwn(localizedMenus,mode)){
+   view9=localizedMenus[mode]
+   mode='home'
+  }else if(previous&&!n&&mode==='home'){
+   mode=Object.keys(localizedMenus).find(key=>localizedMenus[key]===view9)||'learn'
+   view9=0
+  }
+ }
+ language20=-1
+ lang9=n
+ try{nawStore().setItem('isle-language',locales9[n])}catch{persist=false}
  setup9()
- if(mode==='v20'||mode==='path10'||courseMode13()){window.speechSynthesis?.cancel();return render()}if(cross){view9=0;session9=null;go('home')}else{window.speechSynthesis?.cancel();render()}
+ render()
+ if(mode==='race'||mode==='testRun')tick()
+ if(mode==='v20'&&page20===9&&active20?.t==='exam')time20()
+ window.dispatchEvent?.(new Event('naw-language'))
+ window.scrollTo(0,scroll||0)
 }
 function go9(j){
- view9=j;session9=null;flip9=false;browse9=20;go('home')
+ view9=j;session9=null;flip9=false;browse9=20
+ if(!lang9)return go(Object.keys(localizedMenus).find(k=>localizedMenus[k]===j)||'learn')
+ go('home')
 }
 function select9(){
  return '<select id="band9" aria-label="'+T9(55)+'" onchange="band9=Number(this.value);render()">'+[T9(24),T9(25),...ranks].map((x,j)=>`<option value="${j}" ${band9===j?'selected':''}>${x} · ${pool9(j).length}</option>`).join('')+'</select>'
@@ -203,7 +237,7 @@ function play9(){
  if(t===42){
  let r=lookup(j),u=units[r.k],m=read9.indexOf(u)
  sound=u.body
- return header+`<div class="pass" lang="zh-TW">${c===null?u.body:u.body.replace(r.proof,'<mark>'+r.proof+'</mark>')}</div><button onclick="talk(sound)">▷ ${T9(16)}</button><article lang="zh-TW">${r.q}</article>`+r.opts.map((x,k)=>`<button lang="zh-TW" class="opt ${c===null?'':x===r.key?'yes':c===x?'no':''}" ${c===null?'':'disabled'} onclick="grade9(${x===r.key?'session9.ids[session9.idx]':'lookup(session9.ids[session9.idx]).opts['+k+']'})">${x}</button>`).join('')+(c===null?'':`<div id="feedback"><b>${T9(ok?19:20)}</b><p>${T9(22)} · ${r.key}</p>${T9(44)} · ${r.proof}<p>${m>=0?T9(76+m):why13[3*extra13.indexOf(u)+u.qs.indexOf(r)]}</p>${next}</div>`)
+ return header+`<div class="pass" lang="zh-TW">${c===null?u.body:u.body.replace(r.proof,'<mark>'+r.proof+'</mark>')}</div><button onclick="talk(sound)">▷ ${T9(16)}</button><article lang="zh-TW">${r.q}</article>`+r.opts.map((x,k)=>`<button lang="zh-TW" class="opt ${c===null?'':x===r.key?'yes':c===x?'no':''}" ${c===null?'':'disabled'} onclick="grade9(${x===r.key?'session9.ids[session9.idx]':'lookup(session9.ids[session9.idx]).opts['+k+']'})">${x}</button>`).join('')+(c===null?'':`<div id="feedback"><b>${T9(ok?19:20)}</b><p>${T9(22)} · ${r.key}</p>${T9(44)} · ${r.proof}<p>${!lang9?r.why:m>=0?T9(76+m):why13[3*extra13.indexOf(u)+u.qs.indexOf(r)]}</p>${next}</div>`)
  }
  let w=words[j]
  if(t===12)return header+(flip9?entry9(j)+`<div class="actions9"><button onclick="advance9(false)">${T9(29)}</button><button class="on" onclick="advance9(true)">${T9(28)}</button></div>`:`<div class="study"><h2 lang="zh-TW">${w[0]}</h2><p>${w[1]}</p>${voice9(j)}<button class="next" onclick="flip9=true;render()">${T9(27)}</button></div>`)
@@ -242,3 +276,8 @@ function render9(){
 }
 
 if(typeof location!=='undefined'&&location.hash==='#club'){mode='social';lang9=0}
+
+function openLanguages(){
+ setup9()
+ $('languages9').showModal()
+}

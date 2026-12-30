@@ -10,11 +10,11 @@ function labels(){
  $('dir').textContent=rev?'Việt sang Trung':'Trung sang Việt'
 }
 function render(){
- labels();stats();if(mode==='v20')return shell20();if(courseMode13())return display13();if(mode==='path10')return display10();if(lang9&&mode!=='transfer'){menu();return render9()}
+ labels();stats();if(mode==='v20')return shell20();if(courseMode13())return display13();if(mode==='path10')return display10();if(mode==='home'&&(lang9||session9)){menu();return render9()}
  $('app').innerHTML=({home,journal8,build8,stamp8,learn,quiz,result,match,cards,setupMenu,library,practice,finish,goal,sources,spaced,testMenu,lexicon,raceIntro,race,podium,testRun,report,roadmap,previewUnit,unitEnd,grammar,extras,transfer,mapView,studyZone,garden,awards,market,rewardView,studio,insights,lab,social,roomView,duelView})[mode]();if(mode==='practice'&&typeof enableTap==='function')enableTap();menu();if(mode==="goal")calc();if(mode==='lexicon')searchWords();if(mode==='transfer')refreshCode();if(mode==='social')loadClub();if(mode==='roomView'){updateRoom();clearInterval(timer);timer=setInterval(updateRoom,5000)}
 }
-function go(m){watch20=Date.now();if(mode==='v20')clearInterval(timer);if(m!=='v20')language20=-1;if(recognizer){recognizer.abort();recognizer=null}if(m!==mode)clearInterval(timer);window.speechSynthesis?.cancel();mode=m;render();window.scrollTo(0,0)}
-const bar=t=>`<div class="row"><button onclick="leave()">Menu</button>${t}</div>`
+function go(m){if(m!=='home')session9=null;watch20=Date.now();if(mode==='v20')clearInterval(timer);if(m!=='v20')language20=-1;if(recognizer){recognizer.abort();recognizer=null}if(m!==mode)clearInterval(timer);window.speechSynthesis?.cancel();mode=m;render();window.scrollTo(0,0)}
+const bar=t=>`<div class="row"><button onclick="leave()">${lang9?T9(23):"Menu"}</button>${t}</div>`
 function start(){list=mix(questions.map((_,j)=>survival(j)));i=points=0;lives=3;answer=null;go('quiz')}
 function entry(key,ok){
  const [zh,py,vi,ex]=dict[key]
@@ -36,9 +36,9 @@ function choose(j){
 function advance(){if(!answer)return;answer=null;i++;if(i===10){state.quit=0;save()}go(!lives||i===10?'result':'quiz')}
 function result(){return bar('Kết quả')+`<div class="center"><h2>${lives?'Bạn đã vượt qua thử thách!':'Hết mạng rồi, thử lại nhé!'}</h2><strong>${points}/100</strong><p>Đúng ${points/10} trong ${i} câu đã làm</p></div><button class="next" onclick="start()">Chơi lại</button>`}
 function newRound(){round++;left=mix(pools[deck].filter(w=>round===1||!left.includes(w))).slice(0,6);right=mix(left);pick=[null,null];done=[];go('match')}
-function match(){return bar('Vòng '+round+' · '+done.length+'/6')+`<p>Chọn một từ và nghĩa tương ứng ở cột bên kia.</p><div class="grid">`+left.map((_,j)=>(rev?[1,0]:[0,1]).map(s=>{
+function match(){return bar(text30('Vòng ','Round ','Ronde ','ラウンド ','回合 ')+round+' · '+done.length+'/6')+`<p>${text30('Chọn một từ và nghĩa tương ứng ở cột bên kia.','Match each word to its meaning.','Pasangkan kata dan artinya.','単語と意味を組み合わせてください。','請配對詞語與意思。')}</p><div class="grid">`+left.map((_,j)=>(rev?[1,0]:[0,1]).map(s=>{
  const w=(s?right:left)[j],hit=done.includes(w)
- return `<button ${hit?'disabled':''} class="${hit?'yes':pick[s]===w?'sel':''}" onclick="pair(${s},${j})">${hit?'✓ ':''}${s?w[2]:w[0]+'<em>'+w[1]+'</em>'}</button>`
+ return `<button ${hit?'disabled':''} class="${hit?'yes':pick[s]===w?'sel':''}" onclick="pair(${s},${j})">${hit?'✓ ':''}${s?wordMeaning(w):w[0]+'<em>'+w[1]+'</em>'}</button>`
 }).join('')).join('')+'</div><p id="note" role="status"></p>'+(done.length===6?'<button class="next" onclick="newRound()">Hoàn thành! Chơi vòng mới</button>':'')}
 function pair(s,j){
  pick[s]=(s?right:left)[j]
@@ -52,6 +52,6 @@ function pair(s,j){
 }
 function move(n){flipped=false;i=(i+n+list.length)%list.length;render()}
 function cards(){
- sound=list[i][0];const [zh,py,vi,ex]=list[i],cn='<span lang="zh-TW">'+zh+'</span><em>'+py+'</em>'
- return bar(decks[deck]+' · '+(i+1)+' / '+list.length)+`<button class="card ${flipped?'back reveal':''}" onclick="flipped=!flipped;render()">${flipped?(rev?cn:vi+'<em>'+py+'</em>')+'<div lang="zh-TW">'+ex+'</div><p>'+(translations[zh]||'')+'</p>':(rev?vi:cn)+'<p>Chạm để lật thẻ</p>'}</button><div class="row"><button onclick="move(-1)">Trước</button><button onclick="list=mix(list);i=0;move(0)">Xáo trộn</button><button class="on" onclick="move(1)">Tiếp</button></div>`+listen()
+ sound=list[i][0];const [zh,py,,ex]=list[i],vi=wordMeaning(list[i]),cn='<span lang="zh-TW">'+zh+'</span><em>'+py+'</em>'
+ return bar(decks[deck]+' · '+(i+1)+' / '+list.length)+`<button class="card ${flipped?'back reveal':''}" onclick="flipped=!flipped;render()">${flipped?(rev?cn:vi+'<em>'+py+'</em>')+'<div lang="zh-TW">'+ex+'</div><p>'+(translations[zh]||'')+'</p>':(rev?vi:cn)+'<p>'+T9(27)+'</p>'}</button><div class="row"><button onclick="move(-1)">${text30("Trước","Previous","Sebelumnya","前へ","上一張")}</button><button onclick="list=mix(list);i=0;move(0)">${text30("Xáo trộn","Shuffle","Acak","シャッフル","隨機排序")}</button><button class="on" onclick="move(1)">${T9(18)}</button></div>`+listen()
 }

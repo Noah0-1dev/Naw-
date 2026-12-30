@@ -31,7 +31,7 @@ function hub20(n=0){
  if(n!==9)clearInterval(timer);page20=n;go('v20')}
 function shell20(){
  menu();$('tools').hidden=true;$('dock').hidden=true
- $('app').innerHTML='<div class="u20"><div class="row"><button onclick="'+(page20===15?"dBack()":page20===11?"hub20(4)":page20&&page20!==first21&&first21===0?"hub20(0)":"back21()")+'">‹ '+T20(11)+'</button><select aria-label="Language" onchange="language20=+this.value;render()">'+ui20.map((v,i)=>'<option value="'+i+'" '+(i===L20()?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></div><p id="error" role="status"></p><div id="body20"></div></div>'
+ $('app').innerHTML='<div class="u20"><div class="row"><button onclick="'+(page20===15?"dBack()":page20===11?"hub20(4)":page20&&page20!==first21&&first21===0?"hub20(0)":"back21()")+'">‹ '+T20(11)+'</button><select aria-label="Language" onchange="if(+this.value<5)change9(+this.value);else more20(+this.value)">'+ui20.map((v,i)=>'<option value="'+i+'" '+(i===L20()?'selected':'')+'>'+v[0]+'</option>').join('')+'</select></div><p id="error" role="status"></p><div id="body20"></div></div>'
  let screens={0:main20,2:coach20,3:library20,4:city20,5:exam20,6:tower20,7:write20,8:rewards20,9:game20,10:end20,11:order20,12:offline20,13:puzzleView20,14:group20,15:dView}
  $('body20').innerHTML=screens[page20]()
  if(page20===15){dResults();$("dock").hidden=L20()>4;$("dock").innerHTML=dock21(1)};if(page20===3&&data20)results20()

@@ -135,8 +135,12 @@ function drills20(audio){
  start20(qs,'line',0)
 }
 function more20(n){
- if(['race','testRun'].includes(mode)&&!confirm('Thoát lượt đang chơi?'))return
- $('languages9').close();language20=n;hub20()
+ $('languages9').close()
+ language20=n
+ if(mode==='v20')return render()
+ if(mode==='home'&&!session9&&!view9)return hub20()
+ // Extra languages belong to the training room only.
+ menu()
 }
 function reviewHub20(){
  let s=stats20(),a=s.events.filter(e=>e[0]>=date(6)),recent=a.slice(-10)
