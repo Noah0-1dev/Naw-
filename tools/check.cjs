@@ -94,6 +94,31 @@ assert(css.includes('-webkit-text-fill-color:currentColor !important'))
 // Check both session engines, including the answer screen and timed activities.
 vm.runInContext(`
 {
+ for (const group of Object.keys(spokenVietnamese)) {
+  const quiz = new SpokenPractice(group)
+  const unique = new Set(quiz.questions.map(q=>q.key))
+  assert.equal(unique.size,Math.min(5,spokenVietnamese[group].split(String.fromCharCode(10)).length))
+  quiz.advance()
+  assert.equal(quiz.position,0)
+  const first = quiz.current.key
+  while (quiz.current) {
+   const q = quiz.current
+   assert.equal(q.choices.length,3)
+   assert(q.choices.includes(q.key))
+   assert(q.choices.every(z=>spokenIndex.get(z).group===group))
+   names9.forEach((_,i)=>assert.equal(new Set(q.choices.map(z=>spokenIndex.get(z).meanings[i])).size,3))
+   quiz.choose(q.choices.findIndex(z=>quiz.position===0?z!==q.key:z===q.key))
+   quiz.choose(q.choices.indexOf(q.key))
+   quiz.advance()
+  }
+  assert.deepEqual(quiz.missed,[first])
+  const retry = new SpokenPractice(group,quiz.missed)
+  assert.equal(retry.questions.length,1)
+  assert.equal(retry.current.key,first)
+  retry.choose(retry.current.choices.indexOf(first))
+  retry.advance()
+  assert.equal(retry.missed.length,0)
+ }
  assert.equal(spokenIndex.size,Object.values(spokenVietnamese).reduce((n,v)=>n+v.split(String.fromCharCode(10)).length,0))
  assert(spokenIndex.size>=113)
  for(const z of ['幹！','廢物！','白目','你住海邊喔？'])assert(sensitiveSpoken.has(spokenIndex.get(z).group))

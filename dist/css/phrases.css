@@ -13,3 +13,17 @@ html body #sl [aria-pressed=true]{background:#0f6b5c;color:#fff}
 html body #sl #spokenLanguage{width:100%;min-height:44px;font:inherit;background:var(--surface)!important;color:var(--ink)!important;padding:8px 12px;margin:8px 0}
 #sl .slh h2{line-height:1.25;font-size:clamp(17px,4vw,24px)}
 #sl .slh button{flex-shrink:0}
+
+#sl .sp-round{display:grid;gap:12px;margin-top:6px;overflow-wrap:anywhere}
+#sl .sp-round progress{accent-color:#12856f;width:100%;height:10px}
+#sl .sp-voice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#sl .sp-round button,#sl button.sp-primary{min-height:46px;line-height:1.4}
+#sl button.sp-primary{background:#096454;color:white;font-weight:700;width:100%}
+#sl>button.sp-primary{margin-bottom:18px}
+#sl .sp-hint{text-align:center;padding:8px}
+#sl .sp-hint b{font-size:1.45rem}
+#sl button[data-choice]{text-align:left;opacity:1}
+#sl button[data-mark="✓"]{background:#d7f8e6;color:#064b37}
+#sl button[data-mark="✗"]{background:#ffe3de;color:#812b24}
+#sl .sp-round h2{margin:4px 0}
+#sl .sp-round [role=status]{line-height:1.6}
