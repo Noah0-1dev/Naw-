@@ -1,3 +1,14 @@
+function directionPicker(){
+ const options = [
+  ['auto',local20('Tự nhận diện · Tra từ và dịch','自動辨識 · 查詞與翻譯','Auto · Look up or translate')],
+  ['zh','中文 → Tiếng Việt'],
+  ['vi','Tiếng Việt → 繁體中文']
+ ]
+ const label=local20('Chiều dịch','翻譯方向','Translation direction')
+ return `<select id="translationDirection" aria-label="${label}" onchange="changeTranslationDirection(this.value)">
+  ${options.map(([value,text])=>`<option value="${value}" ${translationDirection===value?'selected':''}>${text}</option>`).join('')}
+ </select>`
+}
 let dQuery='',dRows=[],dLoaded=false,dFrom=0,dChosen='',dCap=10,dList=[],dTimer,dRecent=[]
 try{dRecent=JSON.parse(nawStore().getItem('hua-dict')||'[]').filter(x=>typeof x==='string').slice(0,8)}catch{}
 const dn=s=>s.toLowerCase().normalize('NFD').replace(/[đ]/g,'d').replace(/u\u0308/g,'v').replace(/[\u0300-\u036f\s.…ˊˇˋ˙'’]/g,'').replace(/([a-z])[1-5]/g,'$1')
@@ -7,7 +18,7 @@ function dBuild(){
  dRows=[]
  function add(z,p,v,b,g,id,en=''){
  if(seen.has(z))return
- const tw=quickVI.get(z);if(tw){p=tw.p||p;v=tw.v||v;b=tw.b||b}
+ v=v||readingGlosses[z]||'';const tw=quickVI.get(z);if(tw){p=tw.p||p;v=tw.v||v;b=tw.b||b}
  seen.add(z);dRows.push({z,p,v,b,g,id,en,keys:[z,p,v,b,en,dSimple[z]||""].map(dn)})}
  words.forEach(([z,p,v],i)=>add(z,p,v,zy20[i],vocab9[3][i],i,vocab9[0][i]))
  dMore.forEach(([z,p,v,,,g],i)=>add(z,p,v,'',g,-1-i))
@@ -20,7 +31,7 @@ function dBack(){if(dFrom===-4)return tab30(4);if(dFrom<0){if(lang9)go9(dFrom===
 function dView(){
  dBuild()
  if(!data20)fetch20().then(()=>{if(mode==='v20'&&page20===15){dBuild();dResults()}})
- return `<section class="dict"><div class="hero20"><small>華語島　／　字典</small><h2>${dTitle[L20()]}</h2><select class="dir33" aria-label="Ngôn ngữ · 語言" onchange="change33(this.value)">${['auto','zh','vi'].map((v,i)=>'<option value="'+v+'" '+(direction33===v?'selected':'')+'>'+[local20('Tự nhận diện · Tra từ và dịch','自動辨識 · 查詞與翻譯','Auto · Look up or translate'),'中文 → Tiếng Việt','Tiếng Việt → 繁體中文'][i]+'</option>').join('')}</select><form onsubmit="event.preventDefault();submit32()"><textarea rows="2" id="dFind" aria-label="${dTitle[L20()]}" placeholder="${local20('Nhập từ, Pinyin hoặc câu Trung / Việt','輸入中文、越南文或拼音','Enter a word, Pinyin or a Chinese sentence')}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="1500" onkeydown="if(event.key==='Enter'&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){event.preventDefault();submit32()}" oncompositionend="this.dispatchEvent(new Event('input'))" oninput="if(event.isComposing)return;pending32?.abort();dQuery=this.value;dCap=10;dChosen='';clearTimeout(dTimer);$('dOutput').innerHTML='';dTimer=setTimeout(dResults,240)">${escapeText(dQuery)}</textarea><button>${T20(18)}</button></form><label style="display:flex;gap:9px;align-items:center;margin-top:12px;font-size:14px;line-height:1.45"><input id="ask33" type="checkbox" style="flex:none;width:20px;height:20px;min-width:20px;padding:0">${local20('Cho phép gửi nội dung chưa có bản dịch tới Google hoặc MyMemory khi bấm Tra.','按下搜尋時，允許將未收錄的內容傳給 Google 或 MyMemory 翻譯。','Allow Google or MyMemory translation of missing results on Search.')}</label></div><div id="dOutput" aria-live="polite"></div></section>`
+ return `<section class="dict"><div class="hero20"><small>華語島　／　字典</small><h2>${dTitle[L20()]}</h2>${directionPicker()}<form onsubmit="event.preventDefault();submit32()"><textarea rows="2" id="dFind" aria-label="${dTitle[L20()]}" placeholder="${local20('Nhập từ, Pinyin hoặc câu Trung / Việt','輸入中文、越南文或拼音','Enter a word, Pinyin or a Chinese sentence')}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="1500" onkeydown="if(event.key==='Enter'&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){event.preventDefault();submit32()}" oncompositionend="this.dispatchEvent(new Event('input'))" oninput="if(event.isComposing)return;pending32?.abort();dQuery=this.value;dCap=10;dChosen='';clearTimeout(dTimer);$('dOutput').innerHTML='';dTimer=setTimeout(dResults,240)">${escapeText(dQuery)}</textarea><button>${T20(18)}</button></form><label style="display:flex;gap:9px;align-items:center;margin-top:12px;font-size:14px;line-height:1.45"><input id="ask33" type="checkbox" style="flex:none;width:20px;height:20px;min-width:20px;padding:0">${local20('Cho phép gửi nội dung chưa có bản dịch tới Google hoặc MyMemory khi bấm Tra.','按下搜尋時，允許將未收錄的內容傳給 Google 或 MyMemory 翻譯。','Allow Google or MyMemory translation of missing results on Search.')}</label></div><div id="dOutput" aria-live="polite"></div></section>`
 }
 function dPick(i,keep=false){
  let r=dList[i];if(!r)return

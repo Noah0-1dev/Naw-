@@ -33,11 +33,11 @@ function known32(s){
  return sentences32.get(key32(s))||(vi.length&&vi.every(Boolean)?vi.join(' '):'')
 }
 function label32(vi,zh,en){return local20(vi,zh,en)}
-let direction33='auto'
+let translationDirection='auto'
 const han33=s=>/\p{Script=Han}/u.test(s)
-function dir33(s){return direction33==='auto'?(han33(s)?'zh':'vi'):direction33}
-function change33(v){
- direction33=v;clearTimeout(dTimer);dChosen='';dQuery=$('dFind').value;dResults()
+function sourceLanguage(s){return translationDirection==='auto'?(han33(s)?'zh':'vi'):translationDirection}
+function changeTranslationDirection(v){
+ translationDirection=v;clearTimeout(dTimer);dChosen='';dQuery=$('dFind').value;dResults()
 }
 function chunks33(s,max=470){
  let a=[],line='',n=0,enc=new TextEncoder()
@@ -73,9 +73,9 @@ function sentence32(q,force=false){
  const s=dQuery.trim()
  if(!s)return false
  initWords()
- let zh=dir33(s)==='zh',exact=zh&&(tapBank.get(s)||dRows.find(r=>r.keys[5]===q||r.keys[0]===q))
- if(!force&&direction33==='auto'&&!zh)return false
- if(!force&&exact&&direction33==='auto'&&!/[。！？!?]/u.test(s))return false
+ let zh=sourceLanguage(s)==='zh',exact=zh&&(tapBank.get(s)||dRows.find(r=>r.keys[5]===q||r.keys[0]===q))
+ if(!force&&translationDirection==='auto'&&!zh)return false
+ if(!force&&exact&&translationDirection==='auto'&&!/[。！？!?]/u.test(s))return false
  const known=zh?(known32(s)||exact?.v):dRows.find(w=>w.v&&w.v.toLowerCase()===s.toLowerCase())?.z
  dList=[]
  const out=$('dOutput'),l=label32
@@ -127,7 +127,11 @@ async function engine33(part,zh,provider,signal){
 async function translate32(){
  const s=dQuery.trim(),box=$('meaning32'),btn=$('actions32')?.querySelector('button'),l=label32
  if(!btn||btn.disabled||!s)return
- const zh=dir33(s)==='zh',ctrl=pending32=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000)
+ if(!navigator.onLine){
+  box.textContent=l('Dịch trực tuyến cần kết nối mạng. Bạn vẫn tra được từ và câu có sẵn.','連線後才能使用線上翻譯。仍可查詢內建詞句。','Connect to translate online. Saved dictionary entries remain available.')
+  return
+ }
+ const zh=sourceLanguage(s)==='zh',ctrl=pending32=new AbortController(),timer=setTimeout(()=>ctrl.abort(),30000)
  const current=()=>box===$('meaning32')&&s===$('dFind')?.value.trim()
  btn.disabled=true;box.textContent=l('Đang dịch…','翻譯中…','Translating…')
  try{

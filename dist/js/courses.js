@@ -111,12 +111,13 @@ function transfer(){
  <input type="file" accept=".json,application/json" onchange="readBackup(this)" aria-label="Chọn tệp sao lưu"><textarea id="restore" placeholder="Dán mã vào đây" aria-label="Mã cần nhập"></textarea>
  <button class="next" onclick="importBackup()">Gộp tiến độ</button><p id="transferStatus" role="status"></p>`
 }
-function refreshCode(){$('backup').value=JSON.stringify({format:'hua-4',study:state,game:S,mock29:window.export29?.()})}
+function backupData(){return JSON.stringify({format:"hua-4",study:state,game:S,mock29:window.export29?.()})}
+function refreshCode(){$("backup").value=backupData()}
 async function copyBackup(){
  const f=$('backup');try{await navigator.clipboard.writeText(f.value);$('transferStatus').textContent='Đã sao chép.'}catch{f.focus();f.select();f.setSelectionRange(0,f.value.length);$('transferStatus').textContent='Chọn Sao chép trong trình duyệt.'}
 }
 function downloadBackup(){
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('backup').value],{type:'application/json'}));a.download='HoaNgu-'+date(0)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([backupData()],{type:'application/json'}));a.download='HoaNgu-'+date(0)+'.json';a.click();window.dispatchEvent(new Event("naw-backup"));setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function readBackup(el){let f=el.files[0];if(!f)return;try{if(f.size>1000000)throw Error();$('restore').value=await f.text()}catch{$('transferStatus').textContent='Không đọc được tệp. Hãy thử dán mã.'}}
 const validId=id=>typeof id==='string'&&(/^d([0-9]|1[0-7])$/.test(id)||/^[vafhm]\d{1,3}$/.test(id)&&Number(id.slice(1))<words.length||/^s[0-9]$/.test(id)||/^g([0-9]|1[0-9]|2[0-3])$/.test(id)||units.some(u=>u.qs.some(q=>q.id===id)))

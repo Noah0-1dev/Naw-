@@ -29,8 +29,17 @@ function tapInfo(z,row){
  const base=r.id>=0&&r.id<500?words[r.id]:dMore.find(w=>w[0]===z)
  let tip=dExplain[z]?.[1]||dTips[z]||'',ex=r.ex?[r.ex,r.tr]:base?.slice(3,5)
  if(!ex&&z.length>1)ex=words.find(w=>w[3].includes(z))?.slice(3,5)
- const local=lang9&&r.id>=0&&r.id<500?gloss10(r.id):''
- return '<div class="readas">'+e([r.p,r.b].filter(Boolean).join(' · '))+'</div><div class="meaning"><b>'+e(local||r.v||('EN · '+r.en))+'</b></div>'+contextView28(z,row)+(tip?'<p>'+e(tip)+'</p>':'')+(z==='值班'?'<p>值班主管 · zhíbān zhǔguǎn · Quản lý trực ca<br>代班 · dàibān · Làm thay ca cho đồng nghiệp<br>換班 · huànbān · Đổi ca</p>':'')+zh27(z,r.g)+help24(z,false)+samples25(z,ex,row)
+ const meaning=r.v||known32(z)||''
+ const sample=samples25(z,ex,row)
+ const pronunciation=[r.p,r.b].filter(Boolean).join(' · ')
+ const definition=meaning?e(meaning):'Chưa có nghĩa Việt trong máy. Hãy xem phần giải thích tiếng Trung.'
+ return [
+  '<div class="readas">'+e(pronunciation)+'</div>',
+  '<div class="meaning"><b>'+definition+'</b></div>',
+  tip?'<p>'+e(tip)+'</p>':'',
+  z==='值班'?'<p>值班主管 · zhíbān zhǔguǎn · Quản lý trực ca<br>代班 · dàibān · Làm thay ca cho đồng nghiệp<br>換班 · huànbān · Đổi ca</p>':'',
+  help24(z,false),sample,zh27(z,r.g),contextView28(z,row)
+ ].join('')
 }
 function showWord(el){
  const z=el.textContent,d=$('wordSheet')

@@ -1,0 +1,1 @@
+{"type":"module","private":true,"scripts":{"dev":"node tools/preview.mjs","build":"node tools/build.cjs","test":"node tools/check.cjs && node tools/build.cjs && node tools/test-account.mjs && node tools/test-offline.mjs"}}

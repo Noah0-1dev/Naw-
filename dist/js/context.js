@@ -51,7 +51,12 @@ function current28(el){
 }
 function contextView28(z,row){
  if(!row)return ''
- const [a,t]=row,phrase=context28.find(([key,d])=>a.includes(key)&&d[z])?.[1][z]
- const long=a.length>170||feed27.some(r=>r.lessons.some(x=>x[0]===a))
- return '<div class="ctx28" lang="vi"><b>'+(phrase?'Trong câu này, '+escapeText(z)+' nghĩa là “'+escapeText(phrase)+'”.':long?'Nghĩa cả đoạn':'Nghĩa cả câu')+'</b><p>'+escapeText(t)+'</p></div>'
+ const [source,translation]=row
+ const phrase=context28.find(([key,d])=>source.includes(key)&&d[z])?.[1][z]
+ const note=phrase?'<p>'+escapeText(z)+' · '+escapeText(phrase)+'</p>':''
+ const paragraph=source.length>170||feed27.some(article=>article.lessons.some(lesson=>lesson[0]===source))
+ const label=paragraph?local20('Bản dịch cả đoạn','全文翻譯','Bản dịch cả đoạn'):local20('Bản dịch câu','句子翻譯','Bản dịch câu')
+ const reveal=lang9===4?'顯示':'Xem '
+ const hide=lang9===4?'隱藏':'Ẩn '
+ return note+`<details class="vi28 wordTranslation"><summary><span>${reveal}</span><span>${hide}</span>${label.toLowerCase()}</summary><p lang="vi">${escapeText(translation)}</p></details>`
 }

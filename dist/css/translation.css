@@ -12,7 +12,30 @@
 #app .sentence32 button.go32{background:#096957;color:white;width:100%;margin:6px 0 12px;min-height:48px}
 
 
-.dir33{display:block;width:100%;padding:12px;margin:0 0 12px;font-size:16px;background:white;color:#12334a;border:2px solid #12334a;border-radius:12px}
+#app .dict #translationDirection {
+ display:block;
+ width:100%;
+ padding:12px;
+ margin:0 0 12px;
+ font-size:16px;
+ min-height:46px;
+}
+#app .dict #translationDirection,
+#app .dict #translationDirection option,
+#app .dict textarea#dFind {
+ color-scheme:light;
+ color:#12334a !important;
+ -webkit-text-fill-color:currentColor !important;
+ background-color:#ffffff !important;
+}
+body.night #app .dict #translationDirection,
+body.night #app .dict #translationDirection option,
+body.night #app .dict textarea#dFind {
+ color-scheme:dark;
+ color:#f3fbff !important;
+ background-color:#162842 !important;
+}
+#app .dict #dFind::placeholder{color:inherit;opacity:.75}
 .parts33{padding:10px 0;border-top:1px solid #bcd8d3;margin-top:10px}
 .parts33 summary{color:#075e55;cursor:pointer;font-weight:700}
 .parts33>div{margin:8px 0}

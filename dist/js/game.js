@@ -10,7 +10,7 @@ function labels(){
  $('dir').textContent=rev?'Việt sang Trung':'Trung sang Việt'
 }
 function render(){
- labels();stats();if(mode==='v20')return shell20();if(courseMode13())return display13();if(mode==='path10')return display10();if(lang9){menu();return render9()}
+ labels();stats();if(mode==='v20')return shell20();if(courseMode13())return display13();if(mode==='path10')return display10();if(lang9&&mode!=='transfer'){menu();return render9()}
  $('app').innerHTML=({home,journal8,build8,stamp8,learn,quiz,result,match,cards,setupMenu,library,practice,finish,goal,sources,spaced,testMenu,lexicon,raceIntro,race,podium,testRun,report,roadmap,previewUnit,unitEnd,grammar,extras,transfer,mapView,studyZone,garden,awards,market,rewardView,studio,insights,lab,social,roomView,duelView})[mode]();if(mode==='practice'&&typeof enableTap==='function')enableTap();menu();if(mode==="goal")calc();if(mode==='lexicon')searchWords();if(mode==='transfer')refreshCode();if(mode==='social')loadClub();if(mode==='roomView'){updateRoom();clearInterval(timer);timer=setInterval(updateRoom,5000)}
 }
 function go(m){watch20=Date.now();if(mode==='v20')clearInterval(timer);if(m!=='v20')language20=-1;if(recognizer){recognizer.abort();recognizer=null}if(m!==mode)clearInterval(timer);window.speechSynthesis?.cancel();mode=m;render();window.scrollTo(0,0)}

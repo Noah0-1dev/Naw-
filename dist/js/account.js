@@ -59,7 +59,7 @@ const nawProfile=(()=>{
    if(r.status===401&&id||r.ok&&(await r.json()).id!==id)location.reload()}catch{}
   })
  }
- return {store:id?store:null,temp:id?memory({},()=>{}):null}
+ return {hosted,signedIn:!!id,store:id?store:null,temp:id?memory({},()=>{}):null}
 })()
 function nawStore(){return nawProfile.store||localStorage}
 function nawTemp(){return nawProfile.temp||sessionStorage}

@@ -13,6 +13,7 @@ for(const p of paths){
  // Browser-only closures require real event targets. Check their syntax above.
  if(!['js/exam.js','js/phrases.js','js/interface.js','js/export.js'].includes(p))script.runInContext(ctx)
 }
+require('./news.cjs')(...vm.runInContext('[feed27, newsWords27]',ctx))
 vm.runInContext(`
 initWords()
 assert(words.length>=500&&tapBank.size>10000)
@@ -42,8 +43,8 @@ for(const [i,item] of feed27.entries()){
 }
 for(const row of newsWords27){assert.equal(row.length,7);assert(row.every(Boolean));assert(quickVI.has(row[0]))}
 assert(known32('我想申請助學金。'))
-assert.equal(dir33('開學'),'zh')
-assert.equal(dir33('lịch thi'),'vi')
+assert.equal(sourceLanguage('開學'),'zh')
+assert.equal(sourceLanguage('lịch thi'),'vi')
 assert(tapBank.get('通勤族').v.includes('nhà'))
 console.log('OK',words.length,'words,',tapBank.size,'dictionary entries,',feed27.length*6,'news lessons')
 `,ctx)
@@ -54,3 +55,39 @@ vm.runInContext(`
  for(const groups of Object.values(bank.SETS))for(const section of groups)assert.equal(section.length,50)
 }
 `,ctx)
+vm.runInContext(`
+{
+ const terms=new Set(feed27.flatMap(article=>article.lessons.flatMap(lesson=>splitTap(lesson[0]))))
+ for(const z of terms){
+  if(!/[一-鿿]/u.test(z))continue
+  assert(tapBank.has(z),'Chưa tách được từ · '+z)
+  assert(tapBank.get(z).v,'Thiếu nghĩa Việt · '+z)
+  assert(list25(z).length,'Thiếu ví dụ · '+z)
+ }
+ const testRow=['勞動部預告修法草案。','Bộ Lao động công bố dự thảo sửa luật.']
+ for(const z of ['預告','性','經常性薪資','值班','同意']){
+  const view=tapInfo(z,testRow)
+  assert(!view.includes('EN · '),z)
+  assert(view.includes('sample ex25'),z)
+  assert(view.includes('<details class="vi28 wordTranslation">'),z)
+ }
+ assert(splitTap('職缺的經常性薪資未達四萬元').includes('經常性薪資'))
+ assert.equal((directionPicker().match(/<option /g)||[]).length,3)
+ console.log('News glossary checked', [...terms].filter(z=>tapBank.has(z)).length)
+}
+`,ctx)
+// Verify the explicit select palette for both themes, including iOS text fill.
+const css=fs.readFileSync('css/translation.css','utf8')
+const luminance=hex=>hex.match(/../g).reduce((sum,part,i)=>{
+ const c=parseInt(part,16)/255
+ return sum+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
+},0)
+const themes=[...css.matchAll(/(?:^|\n)(body\.night )?#app \.dict #translationDirection,([^{]+)\{([^}]*)\}/g)]
+assert.equal(themes.length,2)
+assert(themes[1][1])
+for(const [,theme,selectors,body] of themes){
+ assert(selectors.includes('#translationDirection option'))
+ const colors=['color','background-color'].map(name=>luminance(body.match(new RegExp('\\s'+name+':#([0-9a-f]{6}) !important'))[1]))
+ assert((Math.max(...colors)+.05)/(Math.min(...colors)+.05)>=4.5,theme||'light')
+}
+assert(css.includes('-webkit-text-fill-color:currentColor !important'))

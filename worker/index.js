@@ -32,6 +32,7 @@ export default {async fetch(req,env){
  if(!Object.hasOwn(assets,path))return reply(404)
  const [type,body]=assets[path]
  const stream=new Blob([Uint8Array.from(atob(body),x=>x.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))
+ if(path==='/offline.html')return new Response(req.method==='HEAD'?null:stream,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}})
  if(type!=='text/html')return new Response(req.method==='HEAD'?null:stream,{headers:{'Content-Type':type,'Cache-Control':'public,max-age=0,must-revalidate','X-Content-Type-Options':'nosniff'}})
  const obj=id?await env.BUCKET.get(key):null
  const data={id,email:req.headers.get('oai-authenticated-user-email')||'',etag:obj?.etag||'',values:obj?await obj.json():{}}

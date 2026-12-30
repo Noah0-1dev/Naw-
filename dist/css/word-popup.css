@@ -11,3 +11,10 @@ html body dialog#wordSheet{position:fixed;inset:auto 0 0;width:min(100%,540px);m
 #wordSheet .sample{border-left:4px solid var(--gold);padding:0 12px;margin:16px 0 4px;font-size:16px}
 #wordSheet .sample [lang]{font-size:21px}
 #wordSheet #tapMsg:empty{display:none}
+.wordTranslation summary {cursor:pointer;min-height:42px;line-height:42px}
+.wordTranslation:not([open]) summary span:nth-child(2),
+.wordTranslation[open] summary span:first-child{display:none}
+html body dialog#wordSheet[open] {padding-top:0}
+html body dialog#wordSheet[open] .wordHead {padding-top:16px}
+html body dialog#wordSheet .ex25 [lang=vi]{display:block;font-size:16px;line-height:1.55}
+html body dialog#wordSheet .ex25 [lang=zh-Latn]{font-size:15px;line-height:1.55}

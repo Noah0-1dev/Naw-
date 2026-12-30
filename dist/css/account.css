@@ -9,3 +9,19 @@
 #nawAccount #nawInfo{color:#126051;font-weight:700}
 #nawAccount button[hidden]{display:none!important}
 #nawAccount #nawAuth{display:block;margin-top:16px;padding:14px;background:#086554;color:white;text-align:center;font-weight:750;text-decoration:none;border-radius:14px}
+#nawBar {flex-wrap:wrap;justify-content:flex-end;gap:6px}
+#nawStatus {margin-right:auto;font-size:13px}
+#nawBar #deviceOpen,#nawBar #nawOpen,#deviceTools button,#deviceNotice button {
+ font:inherit;font-weight:700;color:#075848;background:#ebf8f3;border:1px solid #70988f;
+ min-height:40px;padding:7px 11px;border-radius:14px;box-shadow:none;cursor:pointer;width:auto
+}
+#deviceTools{margin:auto;width:min(92vw,420px);max-height:84dvh;overflow:auto;padding:20px;border:2px solid #182941;border-radius:22px;background:#fffefa;color:#192947;line-height:1.55}
+#deviceTools::backdrop{background:#0f263e99}
+#deviceTools .nawTop{position:sticky;top:-20px;background:#fffefa;padding:10px 0}
+#deviceTools p{color:#273d56;margin:12px 0;font-size:15px}
+#deviceTools #cacheInfo{font-weight:bold;color:#106051}
+#deviceTools #deviceBackup{background:#106051;color:white}
+#deviceNotice:not([hidden]){display:flex;align-items:center;gap:7px;flex-wrap:wrap;background:#fff3cc;color:#493514;font-weight:600;border-radius:14px;padding:7px 12px;font-size:14px;margin-bottom:10px}
+#deviceNotice button:first-child{margin-left:auto}
+#deviceNotice button:last-child:not(:only-child){background:transparent;border:none;color:#493514}
+#deviceNotice[hidden],#deviceTools [hidden]{display:none!important}
