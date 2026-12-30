@@ -1,0 +1,8 @@
+.more24 .sample{margin:14px 0;line-height:1.5}
+.more24 [lang]{font-size:1.12em;font-weight:600}
+#wordInfo p,#body23 p{line-height:1.55;margin:12px 0}
+.py25{display:block!important;font-size:1rem!important;font-weight:600!important;color:var(--brand)!important;margin:5px 0;line-height:1.5;overflow-wrap:anywhere}
+.entry .py25{grid-column:2/-1}
+.ex25{display:flow-root;line-height:1.55;margin:16px 0;padding-left:11px;border-left:3px solid #efb737;text-align:left}
+.ex25 [lang=zh-TW]{font-size:1.18rem;font-weight:600}
+.ex25 button{float:right;min-width:40px;min-height:40px;padding:4px;margin:0 3px 6px 9px}

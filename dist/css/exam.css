@@ -1,0 +1,28 @@
+#app .exam29{display:flex;align-items:center;gap:14px;width:100%;background:linear-gradient(115deg,#173c50,#086456);color:#fff;box-shadow:0 3px #103c46;padding:15px 17px;text-align:left;border-radius:19px;border:none}
+.exam29 small,.exam29 strong{display:block;color:white}
+.exam29 small{margin-top:5px;font-size:13px;color:#d5f3ed}
+.exam29>b{margin-left:auto;font-size:24px}
+.exam29>span{font-size:22px;background:#ffda8c;color:#193b45;padding:5px 11px;border-radius:12px}
+.arena21 .exam29{margin:14px 0}
+.isle .isle21{grid-column:1/-1}
+body:has(#mk[open]){overflow:hidden}
+#mk{width:min(100%,740px);border:0;background:var(--surface);color:var(--ink);padding:clamp(16px,4vw,28px);max-height:92dvh;box-sizing:border-box;border-radius:24px;overscroll-behavior:contain;line-height:1.55}
+#mk::backdrop{background:#071d2fb5;backdrop-filter:blur(5px)}
+#mk h2{margin:16px 0;font-size:26px}
+#mk h3{font-size:17px;margin:22px 0 10px}
+#mk button{border:1px solid var(--border);background:var(--soft);color:var(--ink);padding:11px 14px;min-height:46px;border-radius:14px;font-size:15px;line-height:1.35}
+#mk button:hover{border-color:var(--brand)}
+#mk button:focus-visible{outline:3px solid #d39a38}
+#mk .opt{padding:15px;font-size:18px}
+#mk [data-q]{color:#234;background:#edf5f4}
+#mk .top29,#mk .actions29{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#mk .top29 b{color:var(--brand);letter-spacing:1px}
+#mk .actions29 button{flex:1;padding:12px 4px}
+#mk .big29{width:100%;display:block;text-align:left;margin:9px 0;padding:15px}
+#mk small{display:block;margin-top:4px;font-size:13px;font-weight:500}
+#mk #resume29,#mk #mkn,#mk #mkg,#mk #mky{background:#086959;color:white}
+#mk button[hidden]{display:none}
+#mk p[lang]{font-size:18px;line-height:1.85}
+@media(max-width:600px){#mk{width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0;padding:calc(16px + env(safe-area-inset-top)) 15px calc(22px + env(safe-area-inset-bottom))}
+#mk .actions29 button{font-size:14px}
+#mk button{margin-bottom:4px}}

@@ -1,0 +1,12 @@
+html body dialog#deck23{color:var(--ink);background:var(--surface);max-height:82dvh;width:min(92vw,470px);padding:20px;overflow:auto;overscroll-behavior:contain;line-height:1.5}
+#deck23::backdrop{background:#12223f88}
+#deck23 .row,.nav23{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+#deck23 button,#deck23 select{min-height:46px;background:var(--surface);color:var(--ink);padding:8px 14px}
+#deck23 select{width:44%;min-width:0}
+#deck23 .term23{font-size:34px;text-align:center;font-weight:700;overflow-wrap:anywhere;margin:18px 0}
+#deck23 .show23,#wordSheet #save23{width:100%;margin:12px 0;background:#126252;color:white}
+#deck23 .nav23 button{flex:1}
+#deck23 .sample{padding:10px;border-left:4px solid var(--gold);margin:12px 0}
+#deck23 .readas{font-size:18px;color:var(--brand)}
+#deck23 .meaning{font-size:19px}
+html body #save23[aria-pressed=true],html body #keep23[aria-pressed=true]{background:#ccefe1;color:#114636}

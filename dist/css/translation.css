@@ -1,0 +1,21 @@
+#app .dict textarea#dFind{flex:1;min-width:0;resize:vertical;font:inherit;font-size:17px;line-height:1.5;padding:10px;border-radius:12px;max-height:40vh}
+#app .dict .hero20 form{align-items:center}
+.sentence32{border:2px solid #184361;border-radius:18px;background:#fff;color:#122d44;padding:clamp(14px,3vw,24px);overflow-wrap:anywhere;text-align:left;margin:16px 0;line-height:1.6}
+.sentence32 .shead32{display:flex;align-items:center;justify-content:space-between;color:#086354;font-size:15px;gap:6px}
+.sentence32 .original32{font-size:22px;line-height:1.95;margin:12px 0;white-space:pre-wrap}
+.sentence32 .tap8{cursor:pointer;border-bottom:1px dotted #529987}
+.sentence32 .tap8:hover,.sentence32 .chosen{background:#ffe599;color:#163246}
+.sentence32 small,.sentence32 .py25{display:block;font-size:15px;color:#385971}
+.sentence32 #meaning32:not(:empty){background:#e5f6ef;color:#113e38;border-left:4px solid #107461;border-radius:9px;font-size:18px;font-weight:600;padding:14px;margin:14px 0;white-space:pre-wrap}
+.sentence32 #actions32{margin:12px 0}
+.sentence32 a{display:inline-block;padding:10px 0;color:#154e84;text-decoration:underline}
+#app .sentence32 button.go32{background:#096957;color:white;width:100%;margin:6px 0 12px;min-height:48px}
+
+
+.dir33{display:block;width:100%;padding:12px;margin:0 0 12px;font-size:16px;background:white;color:#12334a;border:2px solid #12334a;border-radius:12px}
+.parts33{padding:10px 0;border-top:1px solid #bcd8d3;margin-top:10px}
+.parts33 summary{color:#075e55;cursor:pointer;font-weight:700}
+.parts33>div{margin:8px 0}
+.sentence32 .original32{max-height:32vh;overflow:auto}
+.sentence32 .go32:disabled{opacity:.6}
+.sentence32 #meaning32[lang=zh-TW]{font-size:22px;line-height:1.9}

@@ -1,0 +1,12 @@
+#sl{width:min(94vw,560px);max-height:88dvh;overflow:auto;padding:20px}
+.slh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+#sl button{padding:8px 12px;background:var(--surface);color:var(--ink);font:inherit}
+html body #sl [aria-pressed=true]{background:#0f6b5c;color:#fff}
+.slr{display:block;width:100%;text-align:left;margin:0 0 12px}
+.slr b{font-size:24px;margin-right:10px}
+.slr i{color:var(--brand)}
+.slr span,.slr small{display:block}
+.slr small{color:var(--red)}
+#slo{font-weight:700}
+#slhit .slr{padding:10px 14px;background:var(--surface);color:var(--ink);font:inherit}

@@ -1,0 +1,31 @@
+#lang9{display:flex;align-items:center;gap:4px;font-size:12px;background:var(--surface);color:var(--brand);padding:7px 9px;border-radius:30px;min-height:36px}
+#lang9 svg{position:static;height:17px;width:17px;stroke:currentColor;stroke-width:1.7;fill:none}
+#languages9{color:var(--ink);background:var(--surface);border:1px solid var(--border);border-radius:24px;width:min(92vw,410px);padding:22px;box-shadow:0 16px 50px #07172233}
+#languages9::backdrop{background:#05243588;backdrop-filter:blur(4px)}
+#languages9 h2{font-size:21px;margin:0 0 20px}
+#languages9 p{font-size:14px;color:var(--muted)}
+#languages9 .close9{position:absolute;top:12px;right:12px;border:0;font-size:24px;padding:2px 12px}
+#languages9 .on{color:white;background:#087967}
+#languages9 .on small{color:inherit}
+#brand9{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.world9 #app:has(.bay7){background:none;padding:0}
+.world9 .invite8{margin:12px 0}
+.world9 .go7{width:100%;margin-top:12px}
+.world9 #band9,#query9{width:100%;border:1px solid var(--border);background:var(--surface);padding:13px;color:var(--ink);font:inherit;border-radius:14px}
+.world9 .actions9{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}
+.world9 .actions9 button{width:auto;font-size:14px;min-height:40px;border-radius:14px!important}
+.world9 .word7{margin:12px 0}
+.world9 .word7 strong{overflow-wrap:anywhere;font-size:26px}
+.world9 #feedback{padding:10px}
+.world9 .pair7 strong{font-size:16px}
+.world9 #dock button{font-size:clamp(10px,2.85vw,13px)}
+@media(max-width:510px){header{gap:4px}
+#brand9 b{display:none}
+#brand9{font-size:clamp(14px,4vw,18px);letter-spacing:-.45px}
+#lang9{padding:6px}
+#xp{font-size:11px;padding:5px}
+#music7,#theme{padding:5px;min-height:33px}
+.world9 #brand9{white-space:normal;line-height:1.1}}
+@media(max-width:370px){#brand9{white-space:normal;line-height:1.12}
+#xp{max-width:66px;white-space:normal;text-align:center}
+#lang9{gap:2px}}

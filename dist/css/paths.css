@@ -1,0 +1,32 @@
+#app .pathLink{padding:10px 13px;margin:12px 0 0;gap:12px;width:100%;background:var(--soft);border:1px solid var(--border);box-shadow:none;border-radius:16px}
+#app .pathLink .badge7{font-size:18px;background:var(--brand);color:var(--surface);min-width:44px;min-height:44px;display:grid;place-items:center}
+.pathLink strong{font-size:16px;line-height:1.35}
+#app .path10{max-width:710px;margin:auto}
+.path10 h2{font-size:clamp(23px,4vw,30px);margin:18px 0}
+.path10 .track{margin:12px 0 20px}
+.path10 .track div{background:#0da68d}
+.path10 .unit{padding:14px 16px;margin:12px 0}
+.path10 .row{flex-wrap:wrap}
+.path10 .unit.on,#app .path10 .opt.sel{background:#066b5e;color:#fff}
+#app .path10 button:disabled:not(.yes,.no){opacity:.62}
+.path10 .text10{color:var(--brand);font-size:14px;margin:8px 0}
+.path10 .audio10{display:grid;gap:6px}
+.result10{border-radius:23px;margin:18px 0 24px;padding:24px;color:white;background:linear-gradient(90deg,#073b43 0%,#063941d9 50%,#0f415637),var(--art-bay7) center 36%/cover}
+.result10 h2{font-size:40px;margin:4px 0;font-weight:900}
+.numbers10{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:20px 0}
+.numbers10 div{background:var(--soft);color:var(--muted);padding:12px 5px;font-size:13px;border-radius:15px;text-align:center;overflow-wrap:anywhere}
+.numbers10 strong{display:block;font-size:26px;color:var(--brand)}
+.path10 #feedback{margin-top:14px;padding:10px}
+.path10 details summary{cursor:pointer}
+.path10 .route8 button{border-radius:10px}
+@media(max-width:480px){.path10 .row{font-size:14px}
+.path10 .row button{padding:8px}
+.path10 .row b{flex:1;text-align:right}
+.path10 .result10{padding:18px}}
+#app details.stage{margin:12px 0;padding:14px}
+#app details.stage summary{font-weight:750;cursor:pointer;padding:4px}
+#app details.stage .unit span{min-width:0;overflow-wrap:anywhere}
+#app .routeCard{width:100%;margin:12px 0;display:flex;align-items:center;gap:12px;text-align:left}
+#app .routeCard small{display:block}
+html[lang=zh-TW] #app{line-height:1.72}
+html[lang=zh-TW] .opt{font-size:17px}

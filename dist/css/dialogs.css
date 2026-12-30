@@ -1,0 +1,22 @@
+html body dialog:is(#reader27,#wordSheet,#deck23,#sl,#languages9,#mk) :is(button.exit29,button.close9,button#closeWord,button#close23,button#mkx,button#pause29){
+display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:none!important;
+width:auto!important;min-width:44px!important;min-height:44px!important;height:auto!important;white-space:nowrap!important;
+padding:8px 12px!important;line-height:1.2!important;font:700 15px/1.25 system-ui,sans-serif!important;
+background:#fff!important;color:#123c62!important;-webkit-text-fill-color:#123c62!important;
+border:2px solid #174769!important;border-radius:10px!important;box-shadow:none!important;opacity:1!important;cursor:pointer
+}
+html body dialog:is(#reader27,#wordSheet,#deck23,#sl,#languages9,#mk) :is(.exit29,.close9,#closeWord,#close23,#mkx,#pause29):focus-visible{outline:3px solid #f3a915!important;outline-offset:2px}
+html body dialog#languages9 button.close9{position:static!important}
+html body dialog#languages9 .topLang29,html body dialog#deck23>.row:first-child,html body dialog#wordSheet .wordHead,html body dialog#sl .slh,html body dialog#mk .top29{
+display:flex;position:sticky!important;top:0!important;z-index:8;align-items:center;justify-content:space-between;
+flex-wrap:wrap;gap:6px;background:var(--surface)!important;color:var(--ink)!important;padding:6px 0 9px;margin:0;border-bottom:1px solid #81929f60
+}
+html body dialog#reader27 .line27,html body dialog#mk:has(.head33) .head33{display:flex!important;justify-content:space-between!important;flex-wrap:wrap;align-items:center;gap:5px;padding:7px 9px;position:sticky!important;top:0!important;z-index:10}
+html body dialog#reader27 .line27 b,html body dialog#mk .head33 b{-webkit-text-fill-color:white;color:white!important;font-size:16px}
+html body dialog#wordSheet #wordTitle{flex:1 1 76px;overflow-wrap:anywhere;font-size:clamp(22px,6vw,30px)}
+html body dialog#wordSheet #sayWord{font-size:15px;padding:8px}
+html body dialog#mk .top29 h2{margin:0;font-size:1.12rem}
+html body dialog:is(#reader27,#wordSheet,#deck23,#sl,#languages9,#mk){scroll-padding-top:88px;overscroll-behavior:contain}
+html body dialog#mk:has(.head33) .head33{font-variant-numeric:tabular-nums}
+@media(max-width:390px){html body dialog#mk .head33 b{font-size:14px}
+html body dialog#mk .head33 button#mkx{padding:6px!important;font-size:14px!important}}

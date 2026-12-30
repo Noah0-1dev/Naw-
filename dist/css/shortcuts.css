@@ -1,0 +1,29 @@
+#app .quick21 .open20{margin:0;box-shadow:0 3px var(--border);min-height:60px}
+#app .quick21{gap:14px}
+#app .quick21 .pair7 button{padding:14px}
+#app .quick21 .pair7 svg{width:50px;height:50px}
+#app .today21 .more21,#app .dict .keep21{border-radius:12px;background:var(--soft);color:var(--brand);padding:10px 14px;font-weight:700;margin-top:12px;min-height:44px}
+#app .dict .keep21:disabled{opacity:1}
+#app .next21 details{margin:20px 0 0}
+#app .next21 .task7{padding:12px 0}
+#app .next21 summary{font-weight:700;cursor:pointer}
+#app .isle21{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+#app .isle21 button{margin:0;min-width:0}
+#app .arena21 .hero20{margin-top:0}
+#app .arena21 .hero20 *{color:white}
+#app .bay7>#error:empty{display:none}
+@media(max-width:740px){.bay7 .sky7{aspect-ratio:2.35}
+#app .isle21{grid-template-columns:1fr;gap:8px}
+#app .quick21 .pair7 svg{width:38px;height:38px}
+#app .quick21 .pair7 strong{font-size:16px}
+#app .quick21 .open20{min-height:50px}
+#app .quick21 .open20 span{font-size:12px}}
+
+
+.shortcut21{display:flex;gap:9px;align-items:stretch}
+#app .shortcut21 .open20{flex:1;gap:8px;padding:10px;min-width:0}
+#app .shortcut21 .open20 span{display:none}
+#app .shortcut21 .open20 strong{font-size:15px}
+#app .coach21{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:18px;background:#133f4a;color:#fff;border:none;box-shadow:0 3px #082d36;font-size:15px;font-weight:750;padding:10px 7px;min-width:0}
+.coach21 b{color:#ffdc93;font-size:18px}
+@media(max-width:370px){#app .coach21,#app .shortcut21 .open20 strong{font-size:13px}}

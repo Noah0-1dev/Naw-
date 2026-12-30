@@ -1,0 +1,28 @@
+.dict form{display:flex;gap:6px}
+.dict input{flex:1;min-width:0;padding:14px;border:0;border-radius:14px;background:white;color:#113e49;font-size:16px}
+.dict .hero20 form button{background:#ffdc93!important;color:#113e49!important;border-radius:14px;padding:10px}
+.dict h3{margin:16px 0 10px}
+.dict .entry strong{font-size:32px;line-height:1.35}
+.dict .pron{color:var(--brand);font-size:17px}
+.dict .tip{border-left:3px solid #dbab55;padding:6px 12px;line-height:1.65}
+.dict .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+.dict .chips button,.dict .ex button{border:1px solid var(--border);border-radius:14px;padding:10px 14px;background:var(--surface);color:var(--brand)}
+.dict .ex{border-top:1px solid var(--border);padding:14px 0;line-height:1.7;font-size:19px}
+.dict .ex button{float:right;margin-left:8px}
+.dict mark{border-radius:5px;background:#ffe0a2;color:#123b45}
+.dict small{display:block;font-size:15px;line-height:1.5}
+.dict .drow{display:block;width:100%;text-align:left;border-bottom:1px solid var(--border);padding:12px}
+.dict .drow b{font-size:19px;margin-right:8px}
+
+
+#app .dict #dFind{background:#fff;color:#132f40;-webkit-text-fill-color:#132f40;caret-color:#086354;opacity:1;line-height:1.45;width:0;min-height:48px;font-size:17px;border:2px solid transparent;box-sizing:border-box;flex:1 1 auto}
+#app .dict #dFind::placeholder{color:#526777;-webkit-text-fill-color:#526777;opacity:1}
+#app .dict #dFind:focus{outline:3px solid #ffc96d;outline-offset:2px}
+#app .dict #dFind::selection{background:#b5e8e0;color:#132f40}
+#app .dict .hero20 form{flex-wrap:nowrap;gap:10px}
+#app .dict .hero20 form button{flex:none}
+#app .dict .ex{display:flow-root;line-height:1.6}
+#app .dict .ex small{margin-top:6px;font-size:16px}
+#app .dict .entry h4{margin:18px 0 8px;line-height:1.5}
+@media(max-width:520px){#app .dict .hero20{padding:16px 12px}
+#app .dict #dFind{padding:10px 8px;font-size:16px}}

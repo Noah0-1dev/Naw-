@@ -1,0 +1,5 @@
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.tiles i{aspect-ratio:1;border:2px dashed var(--muted);border-radius:3px 12px}
+.tiles i[class^=t]{border:2px solid var(--border);background:radial-gradient(circle,#f2b632 0 22%,#0000 23%),conic-gradient(from 45deg,#0f6b5c 25%,#fdfffc 0 50%,#0f6b5c 0 75%,#fdfffc 0)}
+.tiles i.t1{filter:hue-rotate(190deg)}
+.tiles i.t2{filter:hue-rotate(55deg)}

@@ -1,0 +1,3 @@
+#twActions{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+#twVoiceLabel{display:block;line-height:1.45;color:var(--muted)}
+#wordSheet .wordHead{flex-wrap:wrap}
