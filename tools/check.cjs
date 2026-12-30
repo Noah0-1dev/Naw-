@@ -94,8 +94,10 @@ assert(css.includes('-webkit-text-fill-color:currentColor !important'))
 // Check both session engines, including the answer screen and timed activities.
 vm.runInContext(`
 {
- assert.equal(spokenIndex.size,67)
- assert.equal(spokenGroups.length,7)
+ assert.equal(spokenIndex.size,Object.values(spokenVietnamese).reduce((n,v)=>n+v.split(String.fromCharCode(10)).length,0))
+ assert(spokenIndex.size>=113)
+ for(const z of ['幹！','廢物！','白目','你住海邊喔？'])assert(sensitiveSpoken.has(spokenIndex.get(z).group))
+ assert.equal(spokenGroups.length,Object.keys(spokenVietnamese).length)
  for(const [phrase,row] of spokenIndex){
   assert.equal(row.meanings.length,names9.length,phrase)
   assert(row.meanings.every(v=>v&&v.trim()),phrase)
