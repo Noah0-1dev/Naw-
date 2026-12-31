@@ -57,11 +57,19 @@ function reviewCard(id){
  return {body,q:t.audio?w[0]:t.q.replace(/<details[\s\S]*?<\/details>/g,'').replace(/<[^>]+>/g,' '),
   audio:t.audio?w[0]:'',opts:mix(t.opts),key:t.key,note:w?[w[0]+' · '+w[1],w[3],w[4]].join('\n'):t.why||t.hint||''}
 }
+function priorityReview(ids,log,today){
+ const misses=id=>Number(state.wrong?.[id])||0
+ return ids.filter(id=>log[id].due<=today).sort((a,b)=>
+  misses(b)-misses(a)||log[a].stage-log[b].stage||log[a].due.localeCompare(log[b].due))
+}
 function openReview(){
  const d=$('reviewQueue'),log=reviewLog(),ids=reviewList(),today=date(0)
- const queue=ids.filter(id=>log[id].due<=today)
+ const queue=priorityReview(ids,log,today)
+ const missed=[]
+ let retry=false
  let correct=0,total=0,locked=0,missing=0
  const e=escapeText
+ const again=text30('Luyện lại ngay','Retry now','Ulangi sekarang','もう一度','立即重練')
  const top='<div class="row"><strong>'+reviewTitle()+'</strong><button class="exit29" onclick="this.closest(\'dialog\').close()">'+exit29('close')+'</button></div>'
  d.onclose=()=>{window.speechSynthesis?.cancel();render()}
  function counts(){
@@ -78,16 +86,25 @@ function openReview(){
   }
   if(!queue.length){
    const future=reviewList().filter(id=>log[id].due>today)
-   d.innerHTML=top+counts()+'<p>'+text30('Đã ôn','Reviewed','Selesai','復習済み','已複習')+' · '+total+'</p>'+
+   d.innerHTML=top+counts()+
+    (missed.length?'<button class="next" data-retry>'+again+' · '+missed.length+'</button>':'')+'<p>'+text30('Đã ôn','Reviewed','Selesai','復習済み','已複習')+' · '+total+'</p>'+
     (missing?'<p>'+text30('Không tìm thấy câu gốc','Unavailable items','Tidak tersedia','元の問題なし','找不到原題')+' · '+missing+'</p>':'')+
     (locked?'<p>'+text30('Mở 口語 và xác nhận tuổi để ôn nhóm nhạy cảm.','Confirm your age in Speak first.','Konfirmasi usia di Lisan.','会話で年齢を確認してください。','請先在口語確認年齡。')+'</p>':'')+
     '<p>'+text30('Lịch ôn sau mỗi lần nhớ đúng','Review intervals','Jarak pengulangan','復習間隔','複習間隔')+' · 1 → 3 → 7 → 14 → 30 '+text30('ngày','days','hari','日','天')+'</p>'+
     [...new Set(future.map(id=>log[id].due))].slice(0,5).map(day=>'<p>'+e(day)+' · '+future.filter(id=>log[id].due===day).length+'</p>').join('')
+   if(missed.length)d.querySelector('[data-retry]').onclick=()=>{
+    retry=true
+    queue.push(...missed.splice(0))
+    total=correct=locked=missing=0
+    draw()
+   }
    d.scrollTop=0
    return
   }
   const id=queue[0]
-  d.innerHTML=top+counts()+'<progress value="'+total+'" max="'+(total+queue.length)+'"></progress>'+
+  const hint=retry?text30('Luyện thêm · Giữ nguyên lịch ôn','Extra practice · Schedule unchanged','Latihan tambahan · Jadwal tetap','再練習 · 予定変更なし','加強練習 · 不更動複習日期'):
+   (state.wrong?.[id]>1?text30('Đã sai','Previous misses','Pernah salah','誤答回数','曾答錯')+' × '+Number(state.wrong[id]):'')
+  d.innerHTML=top+counts()+(hint?'<small>'+e(hint)+'</small>':'')+'<progress value="'+total+'" max="'+(total+queue.length)+'"></progress>'+
    (card.body?'<article lang="zh-TW">'+e(card.body)+'</article>':'')+
    (card.audio?'<button data-hear>▷ '+T20(21)+'</button><p role="status"></p><details><summary>文字</summary>'+e(card.q)+'</details>':'<h3>'+e(card.q)+'</h3>')+
    card.opts.map((o,n)=>'<button class="review-option">'+String.fromCharCode(65+n)+' · '+e(o)+'</button>').join('')+
@@ -99,8 +116,12 @@ function openReview(){
    if(b.disabled)return
    const ok=card.opts[i]===card.key
    buttons.forEach((el,j)=>{el.disabled=true;if(card.opts[j]===card.key)el.prepend('✓ ');else if(j===i)el.prepend('✗ ')})
-   if(ok){correct++;delete state.wrong[id]}
-   reviewUpdate(id,ok)
+   if(ok)correct++
+   else missed.push(id)
+   if(!retry){
+    if(ok)delete state.wrong[id]
+    reviewUpdate(id,ok)
+   }
    total++
    d.querySelector('progress').value=total
    d.querySelector('.reviewCounts').outerHTML=counts()
@@ -115,7 +136,7 @@ function openReview(){
    const next=result.querySelector('button')
    next.onclick=()=>{queue.shift();draw()}
    next.focus({preventScroll:true})
-   result.scrollIntoView({block:'nearest'})
+   result.scrollIntoView({block:'start'})
   })
  }
  draw()

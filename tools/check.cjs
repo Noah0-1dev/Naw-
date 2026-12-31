@@ -82,7 +82,7 @@ const luminance=hex=>hex.match(/../g).reduce((sum,part,i)=>{
  const c=parseInt(part,16)/255
  return sum+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4)
 },0)
-const themes=[...css.matchAll(/(?:^|\n)(body\.night )?#app \.dict #translationDirection,([^{]+)\{([^}]*)\}/g)]
+const themes=[...css.matchAll(/(?:^|\n)(body\.night )?:is\(#app,#lessonLookup\) \.dict #translationDirection,([^{]+)\{([^}]*)\}/g)]
 assert.equal(themes.length,2)
 assert(themes[1][1])
 for(const [,theme,selectors,body] of themes){
@@ -291,5 +291,59 @@ vm.runInContext(`
  }
  assert(sample.includes(feed27[0].source))
  console.log('OK self-test, retry, saved list and TXT')
+}
+`,ctx)
+vm.runInContext(`
+{
+ lang9=0
+ for(const line of dailyUsage.split('\\n')){
+  const [word,zh,pinyin,vi]=line.split('|')
+  assert.equal(known32(zh),vi,word)
+  assert.equal(exampleInChinese(vi),zh,word)
+  assert.equal(fixed25.get(zh),pinyin)
+  assert(contrastGuide(word)&&tapInfo(word).includes(vi),word)
+ }
+ assert.equal(exampleInChinese('TOI XIN NGHI'),'')
+ for(const item of feed27)for(const lesson of item.lessons)assert.equal(known32(lesson[0]),lesson[5])
+ const original=state.wrong
+ state.wrong={v2:3,v3:1}
+ const log={v1:{due:'2026-12-15',stage:1},v2:{due:'2026-12-25',stage:0},v3:{due:'2027-01-02',stage:0}}
+ assert.deepEqual(priorityReview(Object.keys(log),log,'2027-01-01'),['v2','v1'])
+ state.wrong=original
+ for(const [word] of dailyTerms){
+  const rows=rankedRows(dn(word))
+  assert.equal(rows[0].z,word)
+  rows.shift()
+  assert.equal(rankedRows(dn(word))[0].z,word)
+ }
+ assert(recentMatches.size<=8)
+ console.log('OK priority, search cache, 16 examples, 30 passages, reverse keys', [...reverseExamples.values()].filter(Boolean).length)
+}
+`,ctx)
+vm.runInContext(`
+{
+ const oldLog=state.revisit,oldWrong=state.wrong,originalCard=reviewCard
+ state.revisit={v1:{stage:0,due:date(0)}}
+ state.wrong={v1:2}
+ reviewCard=()=>({q:'test',opts:['yes','no'],key:'yes',note:'note'})
+ const fakeButton=()=>({dataset:{},prepend(){},focus(){}})
+ const buttons=[fakeButton(),fakeButton()],next=fakeButton(),retry=fakeButton()
+ const result={querySelector:()=>next,scrollIntoView(){}}
+ const elements={'.review-result':result,'[data-retry]':retry,'.reviewCounts':{},progress:{}}
+ nodes.reviewQueue={showModal(){},querySelector:q=>elements[q],querySelectorAll:()=>buttons}
+ openReview()
+ buttons[1].onclick()
+ const before=JSON.stringify(state.revisit)
+ assert.equal(state.revisit.v1.due,date(-1))
+ next.onclick()
+ buttons.forEach(b=>b.disabled=false)
+ retry.onclick()
+ buttons[0].onclick()
+ next.onclick()
+ assert.equal(JSON.stringify(state.revisit),before)
+ assert.equal(state.wrong.v1,2)
+ assert(!nodes.reviewQueue.innerHTML.includes('data-retry'))
+ state.revisit=oldLog;state.wrong=oldWrong;reviewCard=originalCard
+ console.log('OK immediate retry leaves the next review unchanged')
 }
 `,ctx)

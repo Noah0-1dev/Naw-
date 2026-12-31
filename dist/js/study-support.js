@@ -30,7 +30,34 @@ const studyLines = `期中考|期中考從下週一開始。|Qízhōngkǎo cóng
 性|這份工作需要穩定性。|Zhè fèn gōngzuò xūyào wěndìngxìng.|Công việc này đòi hỏi tính ổn định.|接在詞語後面時，常用來表示某種性質。
 值班|今晚換我值班。|Jīnwǎn huàn wǒ zhíbān.|Tối nay đến lượt mình trực.|按安排在指定的時段負責工作。
 同意|主管已經同意我換班了。|Zhǔguǎn yǐjīng tóngyì wǒ huànbān le.|Quản lý đã đồng ý cho mình đổi ca rồi.|贊成某個看法或答應某項要求。`
-for(const line of studyLines.split('\n')){
+const dailyUsage=`請假|我明天想請假。|Wǒ míngtiān xiǎng qǐngjià.|Mai mình muốn xin nghỉ.|向主管或老師提出暫時不到班或不到課的請求。
+休假|我星期五休假。|Wǒ xīngqíwǔ xiūjià.|Thứ Sáu mình được nghỉ.|按安排休息，不必上班。
+加班|今天不用加班。|Jīntiān bú yòng jiābān.|Hôm nay không cần tăng ca.|在正常工作時間以外繼續工作。
+補班|這個星期六要補班嗎？|Zhège xīngqíliù yào bǔbān ma?|Thứ Bảy này có phải đi làm bù không?|補回原本應該上班的時間。
+報名|我已經報名了，還沒繳費。|Wǒ yǐjīng bàomíng le, hái méi jiǎofèi.|Mình đăng ký rồi nhưng chưa đóng phí.|登記參加活動或考試。
+申請|請先上網申請。|Qǐng xiān shàngwǎng shēnqǐng.|Vui lòng nộp đơn trực tuyến trước.|提出請求，等候審核或核准。
+錄取|我收到錄取通知了！|Wǒ shōudào lùqǔ tōngzhī le!|Mình nhận được thông báo trúng tuyển rồi!|經過甄選後獲得名額。
+錄用|公司決定錄用他。|Gōngsī juédìng lùyòng tā.|Công ty quyết định nhận anh ấy vào làm.|決定聘用某人。
+轉車|我要在哪裡轉車？|Wǒ yào zài nǎlǐ zhuǎnchē?|Mình phải đổi xe ở đâu vậy?|途中改搭另一班車。
+轉乘|這裡可以轉乘捷運嗎？|Zhèlǐ kěyǐ zhuǎnchéng jiéyùn ma?|Ở đây chuyển sang tàu điện được không?|換搭其他班次或交通工具。
+退票|我可以在車站退票嗎？|Wǒ kěyǐ zài chēzhàn tuìpiào ma?|Mình trả vé ở ga được không?|把買好的票退掉。
+退款|我還沒收到退款。|Wǒ hái méi shōudào tuìkuǎn.|Mình vẫn chưa nhận được tiền hoàn lại.|退回已付的款項，也指退回的錢。
+發票|發票可以存載具嗎？|Fāpiào kěyǐ cún zàijù ma?|Mình lưu hóa đơn vào mã điện tử được không?|在臺灣購物時常見的統一發票。
+收據|請幫我開收據。|Qǐng bāng wǒ kāi shōujù.|Phiền bạn viết giúp mình biên lai.|用來證明已收款的憑據。
+遲到|公車還沒來，我快遲到了。|Gōngchē hái méi lái, wǒ kuài chídào le.|Xe buýt vẫn chưa tới, mình sắp muộn rồi.|比約定時間晚到。
+誤點|火車誤點了十分鐘。|Huǒchē wùdiǎn le shí fēnzhōng.|Tàu trễ mười phút.|交通工具比時刻表預定的時間晚。`
+const dailyTerms=[
+ ['請假','qǐng jià','ㄑㄧㄥˇ ㄐㄧㄚˋ','Xin nghỉ'],['休假','xiū jià','ㄒㄧㄡ ㄐㄧㄚˋ','Nghỉ phép, nghỉ theo lịch'],
+ ['加班','jiā bān','ㄐㄧㄚ ㄅㄢ','Tăng ca'],['補班','bǔ bān','ㄅㄨˇ ㄅㄢ','Đi làm bù'],
+ ['報名','bào míng','ㄅㄠˋ ㄇㄧㄥˊ','Đăng ký tham gia'],['申請','shēn qǐng','ㄕㄣ ㄑㄧㄥˇ','Nộp đơn, đề nghị xét duyệt'],
+ ['錄取','lù qǔ','ㄌㄨˋ ㄑㄩˇ','Chọn, nhận sau khi xét tuyển'],['錄用','lù yòng','ㄌㄨˋ ㄩㄥˋ','Tuyển vào làm'],
+ ['轉車','zhuǎn chē','ㄓㄨㄢˇ ㄔㄜ','Đổi xe, chuyển chuyến'],['轉乘','zhuǎn chéng','ㄓㄨㄢˇ ㄔㄥˊ','Chuyển tuyến, chuyển phương tiện'],
+ ['退票','tuì piào','ㄊㄨㄟˋ ㄆㄧㄠˋ','Trả vé'],['退款','tuì kuǎn','ㄊㄨㄟˋ ㄎㄨㄢˇ','Hoàn tiền, khoản tiền hoàn lại'],
+ ['發票','fā piào','ㄈㄚ ㄆㄧㄠˋ','Hóa đơn bán hàng'],['收據','shōu jù','ㄕㄡ ㄐㄩˋ','Biên lai, giấy nhận tiền'],
+ ['遲到','chí dào','ㄔˊ ㄉㄠˋ','Đến muộn'],['誤點','wù diǎn','ㄨˋ ㄉㄧㄢˇ','Trễ giờ so với lịch trình']
+]
+for(const [z,p,b,v] of dailyTerms)if(!quickVI.has(z))quickVI.set(z,{z,p,b,v})
+for(const line of (studyLines+'\n'+dailyUsage).split('\n')){
  const [z,a,p,v,g]=line.split('|')
  if(!localExamples.has(z))localExamples.set(z,[])
  localExamples.get(z).push([a,v])
@@ -46,6 +73,14 @@ if(quickVI.has('預告'))quickVI.get('預告').v='Báo trước, thông báo tr�
 if(quickVI.has('性'))quickVI.get('性').v='Tính chất, đặc điểm. Khi đứng cuối từ thường mang nghĩa “tính…”.'
 context28.unshift(['預告修法',{預告:'công bố dự thảo sửa luật để lấy ý kiến'}],['經常性薪資',{性:'chỉ tính thường xuyên của khoản lương',經常性薪資:'tiền lương thường xuyên'}])
 const contrastNotes={
+ '請假 休假':['請假 là xin phép nghỉ. 休假 nói đến thời gian được nghỉ, chẳng hạn ngày nghỉ theo lịch.','請假強調提出請求，休假指實際休息的安排。'],
+ '加班 補班':['加班 là làm ngoài giờ. 補班 là đi làm bù cho buổi đã nghỉ.','加班是額外工作，補班是補回調整過的工作時間。'],
+ '報名 申請':['Dự thi thì 報名. Xin trợ cấp cần xét duyệt thì 申請.','報名是登記參加，申請則是提出請求。'],
+ '錄取 錄用':['錄取 dùng được cả khi trúng tuyển vào trường lẫn công ty. 錄用 nhấn mạnh việc nhận người vào làm.','錄取可用於招生或徵才，錄用側重聘用。'],
+ '轉車 轉乘':['轉車 thường dùng khi nói chuyện. Biển chỉ dẫn đổi tuyến thường dùng 轉乘.','口語常說轉車，交通指標常用轉乘。'],
+ '退票 退款':['退票 là trả vé. 退款 nói đến tiền được hoàn. Trả vé xong có thể vẫn phải chờ nhận tiền.','退票是取消車票等票券，退款是退回款項。'],
+ '發票 收據':['Ở Đài Loan, cửa hàng thường xuất 發票 khi bán hàng. 收據 là giấy xác nhận đã nhận tiền.','發票常指統一發票，收據則是收款證明。'],
+ '遲到 誤點':['Nói người đến trễ dùng 遲到. Tàu xe trễ lịch dùng 誤點.','人晚到常說遲到，班車晚到常說誤點。'],
  '預告 預報 通知':['預告 báo trước một việc đã dự kiến. 預報 dự đoán dựa trên dữ liệu. 通知 là báo tin cho người cần biết.','預告是事先告知，預報是根據資料預測，通知則重在把消息傳給對方。'],
  '代班 換班 值班':['值班 là trực theo lịch. 代班 là làm thay người khác. 換班 là đổi ca với nhau.','值班是按班表工作，代班是替別人上班，換班是互相交換班次。'],
  '螢幕 畫面 一幕':['螢幕 là màn hình thiết bị. 畫面 là hình ảnh bạn nhìn thấy. 一幕 dùng để nói về một cảnh.','螢幕是設備，畫面是看到的內容，一幕指一個場景。'],

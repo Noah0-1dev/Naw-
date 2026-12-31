@@ -1,10 +1,21 @@
+// Bounded per-dictionary cache. Never store searches in the account.
+let searchSource
+const recentMatches=new Map()
+function rankedRows(q){
+ if(searchSource!==dRows){recentMatches.clear();searchSource=dRows}
+ if(recentMatches.has(q))return recentMatches.get(q).slice()
+ const buckets=[[],[],[],[],[],[]]
+ for(const row of dRows)buckets[dRank(row,q)]?.push(row)
+ const results=buckets.flat()
+ if(recentMatches.size>=8)recentMatches.delete(recentMatches.keys().next().value)
+ recentMatches.set(q,results)
+ return results.slice()
+}
 function dResults(){
  if(!$('dOutput'))return
  let q=dn(dQuery.trim().replaceAll('臺','台')),e=escapeText,l=local20
  pending32?.abort();if(sentence32(q))return
- let buckets=[[],[],[],[],[],[]]
- if(q)for(let r of dRows)buckets[dRank(r,q)]?.push(r)
- dList=q?buckets.flat():dRows;if(q&&dChosen){let n=dList.findIndex(x=>x.z===dChosen);if(n>0)dList.unshift(...dList.splice(n,1))}
+ dList=q?rankedRows(q):dRows;if(q&&dChosen){let n=dList.findIndex(x=>x.z===dChosen);if(n>0)dList.unshift(...dList.splice(n,1))}
  const entry=dList[0]
  const plain=dQuery.trim()
  const needs=plain&&(!entry||(!han33(plain)&&!entry.keys.includes(q)&&(!entry.keys.some(k=>k.startsWith(q))||plain.split(/\s+/).length>3)))

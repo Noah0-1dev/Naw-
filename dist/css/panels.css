@@ -26,29 +26,29 @@ html body[data-layout] #app :is(.examPlan,.examTools,.lookupPanel,.sentence32,.d
  box-shadow:var(--elevation)!important;min-width:0;padding:clamp(14px,3vw,22px);
 }
 body.liquid :is(.examPlan,.examTools,.lookupPanel,.dict .entry,.sentence32,.dict .u20){-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-html body[data-layout] #app section.dict{background:none;padding:0;margin-top:14px}
-#app .lookupPanel .hubTitle{margin:0 0 16px}
-html body[data-layout] #app .dict :is(#translationDirection,#translationDirection option,#dFind){
+html body[data-layout] :is(#app,#lessonLookup) section.dict{background:none;padding:0;margin-top:14px}
+:is(#app,#lessonLookup) .lookupPanel .hubTitle{margin:0 0 16px}
+html body[data-layout] :is(#app,#lessonLookup) .dict :is(#translationDirection,#translationDirection option,#dFind){
  color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;caret-color:var(--ink);
  background:var(--surface)!important;border:1px solid var(--border)!important;
  border-radius:var(--control)!important;min-height:46px
 }
-html body[data-layout] #app .dict #dFind::placeholder{color:var(--muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1}
-#app .lookupPanel form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
-#app .lookupPanel form #dFind{width:100%}
-#app .lookupPanel form button{padding:10px 18px;align-self:stretch}
-#app .lookupConsent{display:flex;gap:9px;align-items:start;margin-top:14px;line-height:1.55;color:var(--muted);font-size:13px;cursor:pointer}
+html body[data-layout] :is(#app,#lessonLookup) .dict #dFind::placeholder{color:var(--muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1}
+:is(#app,#lessonLookup) .lookupPanel form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+:is(#app,#lessonLookup) .lookupPanel form #dFind{width:100%}
+:is(#app,#lessonLookup) .lookupPanel form button{padding:10px 18px;align-self:stretch}
+:is(#app,#lessonLookup) .lookupConsent{display:flex;gap:9px;align-items:start;margin-top:14px;line-height:1.55;color:var(--muted);font-size:13px;cursor:pointer}
 .lookupConsent input{accent-color:var(--brand);margin:1px 0}
-html body[data-layout] #app .dict :is(.chips button,.drow,.entry button,.sentence32 button){color:var(--ink);background:var(--surface)}
-html body[data-layout] #app .dict .drow{text-align:left;margin:3px 0}
-html body[data-layout] #app .dict :is(.sentence32 .shead32,.parts33 summary,.sentence32 a,.pron){color:var(--brand)}
-html body[data-layout] #app .dict :is(.sentence32 small,.py25,.entry small){color:var(--muted)}
+html body[data-layout] :is(#app,#lessonLookup) .dict :is(.chips button,.drow,.entry button,.sentence32 button){color:var(--ink);background:var(--surface)}
+html body[data-layout] :is(#app,#lessonLookup) .dict .drow{text-align:left;margin:3px 0}
+html body[data-layout] :is(#app,#lessonLookup) .dict :is(.sentence32 .shead32,.parts33 summary,.sentence32 a,.pron){color:var(--brand)}
+html body[data-layout] :is(#app,#lessonLookup) .dict :is(.sentence32 small,.py25,.entry small){color:var(--muted)}
 html body[data-layout] :is(.ctx28,.vi28,.zh27,#meaning32:not(:empty)){
  background:var(--soft)!important;color:var(--ink)!important;border:0!important;
  border-inline-start:3px solid var(--brand)!important;border-radius:var(--control)!important
 }
 html body[data-layout] :is(.ctx28,.vi28,.zh27) :is(p,summary){color:var(--ink)!important}
-html body[data-layout] #app .dict .sentence32 #meaning32:not(:empty){background:var(--soft)!important;color:var(--ink)!important;border-left-color:var(--brand)!important}
+html body[data-layout] :is(#app,#lessonLookup) .dict .sentence32 #meaning32:not(:empty){background:var(--soft)!important;color:var(--ink)!important;border-left-color:var(--brand)!important}
 html body[data-layout] #app .u20:has(.dict)>.row :is(button,select){background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:var(--control)!important;border:1px solid var(--border)!important}
 .examHub{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;text-align:left;margin:18px 0 30px}
 .bandChoices,.examRecords,.preferences,.studyShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -113,11 +113,25 @@ body[data-layout=classic] .examPlan p[lang]{padding:12px;background:var(--soft);
  .taiwanDaily .examHub{column-gap:30px}
 }
 @media(max-width:480px){
- #app .lookupPanel form{grid-template-columns:1fr}
- #app .lookupPanel form button{width:100%}
+ :is(#app,#lessonLookup) .lookupPanel form{grid-template-columns:1fr}
+ :is(#app,#lessonLookup) .lookupPanel form button{width:100%}
  .examHub{gap:10px}
 }
-html body[data-layout] #app .lookupPanel #translationDirection{width:100%;max-width:100%}
+html body[data-layout] :is(#app,#lessonLookup) .lookupPanel #translationDirection{width:100%;max-width:100%}
 html body[data-layout=classic]:not(.night) :is(.dict,.vi28,.ctx28,.zh27){--soft:#fff5d9;--brand:#844116}
-html body[data-layout] #app .dict .lookupPanel button{color:var(--onAccent)!important;background:var(--accent)!important}
+html body[data-layout] :is(#app,#lessonLookup) .dict .lookupPanel button{color:var(--onAccent)!important;background:var(--accent)!important}
 html body[data-layout] #app .profileLinks .preferences button[aria-pressed=true]{background:var(--accent)!important;color:var(--onAccent)!important}
+
+/* Keep lookup and retry controls usable on narrow phones. */
+#lessonLookup .dict :is(textarea,select){font-size:16px;min-width:0;max-width:100%;box-sizing:border-box}
+#lessonLookup .lookupReturn{padding-top:max(8px,env(safe-area-inset-top))}
+#lessonLookup .dict,#reviewQueue .review-option{overflow-wrap:anywhere}
+#reviewQueue button.next{display:block;width:100%;min-height:46px;margin:12px 0;background:var(--accent);color:var(--onAccent)}
+@media(max-width:480px){
+ html body[data-layout] :is(#lessonLookup,#app) .lookupPanel form{gap:6px;grid-template-columns:minmax(0,1fr) minmax(66px,32%)}
+ html body[data-layout] :is(#lessonLookup,#app) .lookupPanel form button{padding:8px;overflow-wrap:anywhere}
+ #lessonLookup .lookupPanel{padding:12px}
+ #lessonLookup .dict .entry{padding:12px}
+ #reviewQueue .row{gap:6px;flex-wrap:wrap}
+ #reviewQueue .reviewCounts span{padding:6px;font-size:14px}
+}

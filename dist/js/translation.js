@@ -9,10 +9,27 @@ function everyday32(s){
  let text=[t[a||b],t[p],ask&&v!=='可以'?'có':'',v==='要'&&go?'sẽ':t[v],place?'đến':go&&!t[act]?.startsWith('đi ')?'đi':'',t[place],place?t[act]?.replace(/^đi /,''):t[act],done?'rồi':'',ask?'không':''].filter(Boolean).join(' ')
  return text[0].toUpperCase()+text.slice(1)+(ask?'?':'.')
 }
+const reverseExamples=new Map()
+function viSentenceKey(value){
+ return value.normalize('NFC').toLowerCase().trim().replace(/\s+/gu,' ').replace(/[.!。！]+$/u,'')
+}
+function exampleInChinese(s){
+ if(!sentences32)known32('')
+ return reverseExamples.get(viSentenceKey(s))||''
+}
 function known32(s){
  if(!sentences32){
   sentences32=new Map()
-  function add(a,b){if(typeof a==='string'&&typeof b==='string'&&b.trim()&&/[一-鿿]/.test(a))sentences32.set(key32(a),b)}
+  function add(a,b){
+   if(typeof a!=='string'||typeof b!=='string'||!b.trim()||!/[一-鿿]/.test(a))return
+   sentences32.set(key32(a),b)
+   const vi=viSentenceKey(b)
+   if(!vi.includes(' ')||!/[.!?。！？]$/u.test(a))return
+   const prior=reverseExamples.get(vi)
+   if(prior===undefined)reverseExamples.set(vi,a)
+   else if(key32(prior)!==key32(a))reverseExamples.set(vi,'')
+  }
+  for(const item of feed27)for(const lesson of item.lessons)add(lesson[0],lesson[5])
   for(const examples of localExamples.values())for(const [a,v] of examples)add(a,v)
   for(const [,,,,a,v] of grammarGuides)add(a,v)
   for(let w of words.concat(dMore))add(w[3],w[4])
@@ -76,9 +93,10 @@ function sentence32(q,force=false){
  if(!s)return false
  initWords()
  let zh=sourceLanguage(s)==='zh',exact=zh&&(tapBank.get(s)||dRows.find(r=>r.keys[5]===q||r.keys[0]===q))
- if(!force&&translationDirection==='auto'&&!zh)return false
+ const reverse=!zh&&s.includes(' ')?exampleInChinese(s):''
+ if(!force&&translationDirection==='auto'&&!zh&&!reverse)return false
  if(!force&&exact&&translationDirection==='auto'&&!/[。！？!?]/u.test(s))return false
- const known=zh?(known32(s)||exact?.v):dRows.find(w=>w.v&&w.v.toLowerCase()===s.toLowerCase())?.z
+ const known=zh?(known32(s)||exact?.v):reverse||dRows.find(w=>w.v&&w.v.toLowerCase()===s.toLowerCase())?.z
  dList=[]
  const out=$('dOutput'),l=label32
  out.innerHTML='<article class="sentence32"><div class="shead32"><b>'+(zh?'繁中 → Tiếng Việt':'Tiếng Việt → 繁中')+'</b>'+(zh?'<button type="button" onclick="talk(dQuery.trim(),false,$(\'voice32\'))">▷ '+T20(21)+'</button>':'')+'</div><div class="original32"></div><small id="voice32"></small><div id="meaning32" role="status"></div><div id="actions32"></div><div id="study33"></div></article>'
@@ -91,7 +109,8 @@ function sentence32(q,force=false){
  return true
 }
 function study33(s){
- return grammarView(s)+'<small>'+label32('Chạm chữ Trung để xem nghĩa và lưu từ.','點選詞語查義或加入複習。','Tap Chinese words for definitions and review.')+'</small><details class="parts33"><summary>Pinyin · '+label32('tham khảo','參考','reference')+'</summary><span>'+escapeText(py25(s))+'</span></details>'+hint33(s)
+ const related=dailyTerms.find(([term])=>s.includes(term))
+ return (related?contrastGuide(related[0]):'')+grammarView(s)+'<small>'+label32('Chạm chữ Trung để xem nghĩa và lưu từ.','點選詞語查義或加入複習。','Tap Chinese words for definitions and review.')+'</small><details class="parts33"><summary>Pinyin · '+label32('tham khảo','參考','reference')+'</summary><span>'+escapeText(py25(s))+'</span></details>'+hint33(s)
 }
 function link32(s,zh){
  return '<a target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl='+(zh?'zh-TW':'vi')+'&amp;tl='+(zh?'vi':'zh-TW')+'&amp;op=translate&amp;text='+encodeURIComponent(s)+'">'+label32('Mở Google Dịch','用 Google 翻譯開啟','Open Google Translate')+' ↗</a>'
