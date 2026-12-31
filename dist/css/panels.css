@@ -1,0 +1,123 @@
+/* Theme tokens for translation, exam and profile controls. */
+body[data-layout=glass]{
+ --panel:var(--pane);--edge:var(--rim);--corners:22px;--control:15px;
+ --accent:#1b54cc;--onAccent:white;--elevation:var(--lift)
+}
+body[data-layout=daily]{
+ --panel:var(--surface);--edge:var(--border);--corners:3px;--control:3px;
+ --accent:var(--brand);--onAccent:var(--surface);--elevation:none
+}
+body[data-layout=classic]{
+ --panel:var(--surface);--edge:var(--ink);--corners:10px 22px;--control:9px 15px;
+ --accent:#ffc442;--onAccent:#162541;--elevation:3px 4px var(--ink)
+}
+html body[data-layout] main section#app:has(.examHub,.lookupPanel){
+ background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;
+ padding:0!important;overflow:visible
+}
+html body[data-layout] #app :is(.examHub,.dict,.profileLinks) button{
+ box-shadow:none!important;border:1px solid transparent!important;border-radius:var(--control)!important;
+ min-height:44px;line-height:1.45;font-size:15px;overflow-wrap:anywhere
+}
+html body[data-layout] #app :is(.examHub,.dict,.profileLinks) button:active{transform:scale(.99)}
+html body[data-layout] #app :is(.examPlan,.examTools,.lookupPanel,.sentence32,.dict .entry,.profileLinks){
+ background:var(--panel)!important;color:var(--ink)!important;
+ border:1px solid var(--edge)!important;border-radius:var(--corners)!important;
+ box-shadow:var(--elevation)!important;min-width:0;padding:clamp(14px,3vw,22px);
+}
+body.liquid :is(.examPlan,.examTools,.lookupPanel,.dict .entry,.sentence32,.dict .u20){-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+html body[data-layout] #app section.dict{background:none;padding:0;margin-top:14px}
+#app .lookupPanel .hubTitle{margin:0 0 16px}
+html body[data-layout] #app .dict :is(#translationDirection,#translationDirection option,#dFind){
+ color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;caret-color:var(--ink);
+ background:var(--surface)!important;border:1px solid var(--border)!important;
+ border-radius:var(--control)!important;min-height:46px
+}
+html body[data-layout] #app .dict #dFind::placeholder{color:var(--muted)!important;-webkit-text-fill-color:currentColor!important;opacity:1}
+#app .lookupPanel form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+#app .lookupPanel form #dFind{width:100%}
+#app .lookupPanel form button{padding:10px 18px;align-self:stretch}
+#app .lookupConsent{display:flex;gap:9px;align-items:start;margin-top:14px;line-height:1.55;color:var(--muted);font-size:13px;cursor:pointer}
+.lookupConsent input{accent-color:var(--brand);margin:1px 0}
+html body[data-layout] #app .dict :is(.chips button,.drow,.entry button,.sentence32 button){color:var(--ink);background:var(--surface)}
+html body[data-layout] #app .dict .drow{text-align:left;margin:3px 0}
+html body[data-layout] #app .dict :is(.sentence32 .shead32,.parts33 summary,.sentence32 a,.pron){color:var(--brand)}
+html body[data-layout] #app .dict :is(.sentence32 small,.py25,.entry small){color:var(--muted)}
+html body[data-layout] :is(.ctx28,.vi28,.zh27,#meaning32:not(:empty)){
+ background:var(--soft)!important;color:var(--ink)!important;border:0!important;
+ border-inline-start:3px solid var(--brand)!important;border-radius:var(--control)!important
+}
+html body[data-layout] :is(.ctx28,.vi28,.zh27) :is(p,summary){color:var(--ink)!important}
+html body[data-layout] #app .dict .sentence32 #meaning32:not(:empty){background:var(--soft)!important;color:var(--ink)!important;border-left-color:var(--brand)!important}
+html body[data-layout] #app .u20:has(.dict)>.row :is(button,select){background:var(--surface)!important;color:var(--ink)!important;box-shadow:none!important;border-radius:var(--control)!important;border:1px solid var(--border)!important}
+.examHub{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;text-align:left;margin:18px 0 30px}
+.bandChoices,.examRecords,.preferences,.studyShortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+html body[data-layout] #app :is(.bandChoices,.examRecords,.preferences,.studyShortcuts) button{
+ display:grid;align-content:center;justify-items:center;text-align:center;min-width:0;
+ background:var(--soft)!important;color:var(--ink)!important;padding:10px 4px!important;gap:4px;
+ font-size:clamp(13px,3.3vw,15px);margin:0
+}
+html body[data-layout] #app :is(.bandChoices,.preferences,.studyShortcuts) button small{font-size:13px;color:inherit}
+.examPlan p{margin:10px 0;font-size:15px}
+.examPlan p[lang]{font-size:24px;font-weight:700;margin-top:20px}
+.examPlan>.unit{margin:0 0 12px;width:100%}
+.examPlan .primaryExam{width:100%;margin:6px 0 0;min-height:50px!important;font-weight:750}
+html body[data-layout] #app :is(.examTools,.profileLinks) details.pack6{
+ background:none!important;border:0!important;border-bottom:1px solid var(--border)!important;
+ border-radius:0!important;box-shadow:none!important;margin:0;padding:0
+}
+html body[data-layout] #app :is(.examTools,.profileLinks) summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:var(--ink);font-size:16px;min-height:52px;list-style:none;padding:9px 3px;gap:10px}
+:is(.examTools,.profileLinks) summary::-webkit-details-marker{display:none}
+:is(.examTools,.profileLinks) summary:after{content:'＋';color:var(--brand)}
+:is(.examTools,.profileLinks) details[open]>summary:after{content:'−'}
+.examRecords,.preferences,.studyShortcuts{margin:12px 0}
+.studyShortcuts{grid-template-columns:repeat(2,minmax(0,1fr))}
+html body[data-layout] #app .profileLinks{gap:0;display:flex;flex-direction:column;align-self:start}
+html body[data-layout] #app .profileLinks .pathLink{padding:8px 4px}
+html body[data-layout] #app :is(.profileLinks,.examTools) details .unit{background:var(--soft)!important;color:var(--ink)!important;margin-bottom:7px;width:100%;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:6px;text-align:left}
+html body[data-layout] #app :is(.profileLinks,.examTools) details .unit small{color:var(--muted)}
+.examHub footer{font-size:13px;line-height:1.65;color:var(--muted)}
+.examHub footer a{display:block;color:var(--brand);text-decoration:underline}
+.liquid .examHub footer,.liquid .u20:has(.dict) #dOutput:not(:empty){background:var(--pane);border-radius:18px;padding:13px;margin-top:10px}
+html body[data-layout] #app :is(.examHub .primaryExam,.bandChoices button[aria-pressed=true],.lookupPanel form button,.dict button.go32,.preferences button[aria-pressed=true]),
+html body[data-layout] dialog#mk :is(#mkn,#mkg,#mky,#resume29,button.opt.sel){
+ background:var(--accent)!important;color:var(--onAccent)!important;box-shadow:none!important
+}
+html body[data-layout] dialog:is(#mk,#reader27,#wordSheet,#deck23,#appearance){
+ border:1px solid var(--edge)!important;box-shadow:0 12px 55px #10192540!important;background:var(--surface)!important;color:var(--ink)!important
+}
+html body[data-layout] dialog:is(#mk,#reader27,#deck23):not([hidden]){border-radius:var(--corners)!important}
+html body[data-layout] dialog:is(#mk,#reader27,#deck23,#wordSheet) button{
+ box-shadow:none!important;border-radius:var(--control)!important;border-width:1px!important
+}
+html body[data-layout] dialog#mk:has(.head33) .head33,html body[data-layout] dialog#reader27 .line27{
+ background:var(--surface)!important;color:var(--ink)!important;border-bottom:1px solid var(--border);border-radius:0
+}
+html body[data-layout] dialog#mk:has(.head33) .head33 b,html body[data-layout] dialog#reader27 .line27 b{
+ color:var(--ink)!important;-webkit-text-fill-color:currentColor!important
+}
+html body[data-layout] dialog:is(#mk,#reader27,#wordSheet,#deck23) :is(.exit29,#mkx,#closeWord,#close23,#pause29){
+ color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;background:var(--soft)!important;border-color:var(--border)!important
+}
+html body[data-layout] dialog#mk:has(.head33) p[lang],html body[data-layout] dialog#reader27 article.body27{background:var(--soft)!important;color:var(--ink)!important;border:0!important;border-radius:var(--control)!important}
+html body[data-layout] dialog#mk button.opt:not(.sel):not(.yes):not(.no){background:var(--surface);color:var(--ink)}
+html body.taiwanDaily #app :is(.examPlan,.examTools,.lookupPanel,.profileLinks){padding:10px 0;border:0!important}
+.taiwanDaily .examPlan p[lang]{font-size:30px}
+.taiwanDaily .examHub{gap:6px}
+.taiwanDaily .examTools{border-top:3px double var(--ink)}
+body[data-layout=classic] .examPlan p[lang]{padding:12px;background:var(--soft);border-radius:12px}
+@media(min-width:850px){
+ body main:has(.examHub){max-width:1000px}
+ .examHub{grid-template-columns:1.15fr 1fr;column-gap:22px;align-items:start}
+ .examHub :is(.hubTitle,footer){grid-column:1/-1}
+ .taiwanDaily .examHub{column-gap:30px}
+}
+@media(max-width:480px){
+ #app .lookupPanel form{grid-template-columns:1fr}
+ #app .lookupPanel form button{width:100%}
+ .examHub{gap:10px}
+}
+html body[data-layout] #app .lookupPanel #translationDirection{width:100%;max-width:100%}
+html body[data-layout=classic]:not(.night) :is(.dict,.vi28,.ctx28,.zh27){--soft:#fff5d9;--brand:#844116}
+html body[data-layout] #app .dict .lookupPanel button{color:var(--onAccent)!important;background:var(--accent)!important}
+html body[data-layout] #app .profileLinks .preferences button[aria-pressed=true]{background:var(--accent)!important;color:var(--onAccent)!important}

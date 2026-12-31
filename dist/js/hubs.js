@@ -52,3 +52,61 @@ function learnerSummary(){
  <div class="facts"><span><b>${streak}</b>${labels[0]}</span><span><b>${saved23().length}</b>${labels[1]}</span><span><b>${rank<0?'—':ranks[rank]}</b>TOCFL</span></div></div>
  ${weekSummary()}<div class="profileLinks">`
 }
+
+function examRecords(){
+ const labels=text30(['Lịch sử thi','Câu sai','Ôn từ'],['History','Mistakes','Words'],['Riwayat','Kesalahan','Kosakata'],['履歴','間違い','単語'],['考試紀錄','錯題','複習'])
+ return '<div class="examRecords">'+['mkh','mkw','mkc'].map((id,j)=>
+  `<button onclick="openExam29();$('${id}').click()">${labels[j]}</button>`
+ ).join('')+'</div>'
+}
+// Selecting a mock exam must not move the news reader to another level.
+let selectedExamBand
+function selectExamBand(index){
+ selectedExamBand=index
+ render()
+}
+function arena21(){
+ let saved=false
+ try{saved=!!JSON.parse(nawStore().mk_save||'null')?.P}catch{}
+ const band=selectedExamBand??(rank27>>1)
+ const bands=['A','B','C'].map((name,j)=>
+  `<button aria-pressed="${j===band}" onclick="selectExamBand(${j})"><b>Band ${name}</b><small>${name}1 – ${name}2</small></button>`
+ ).join('')
+ const start=text30('Thi theo Band','Start band test','Mulai ujian','受験する','開始模擬考')
+ const resume=text30('Tiếp tục bài đã lưu','Resume','Lanjutkan','再開','繼續上次測驗')
+ const fixed=text30('50 câu nghe · 50 câu đọc','50 listening · 50 reading','50 menyimak · 50 membaca','聴解50問・読解50問','聽力50題・閱讀50題')
+ const adaptive=text30('Thi thích ứng','Adaptive test','Tes adaptif','適応型テスト','適性測驗')
+ const more=text30('Đề ngắn & mục tiêu','Short tests & goals','Tes singkat','短いテスト','短測驗')
+ const brief=text30('Đề tự soạn để luyện tập. Điểm thi thử không quy đổi sang điểm chứng chỉ.','Practice only. Scores are unofficial.','Simulasi mandiri, bukan skor resmi.','独自模試。公式スコアには換算できません。','自編模擬題，成績不可換算證書分數。')
+ const practice=button9(T20(5),'hub20(5)','12 min')+(lang9?'':short27()+button9('Tìm mức khởi đầu','open10()')+button9('Mục tiêu điểm CAT',"go('goal')"))
+ return `<div class="examHub">${hubTitle(3,'模擬考')}
+ <div class="examPlan">
+ ${saved?button9(resume,"openExam29();$('resume29').click()") : ''}
+ <div class="bandChoices">${bands}</div>
+ <p lang="zh-TW">${['日常生活','情境理解','論點分析'][band]}</p>
+ <p>${fixed}</p>
+ <button class="primaryExam" onclick="launch27('${"ABC"[band]}')">${start} ${'ABC'[band]}　→</button></div>
+ <div class="examTools">
+ ${group30(adaptive+' · CAT',button9('CAT · 35 + 35',"launch27('REAL')")+button9('CAT · 50 + 50',"launch27('CAT')"))}
+ ${group30(more,practice)}
+ ${examRecords()}
+ </div><footer>${brief} <a target="_blank" rel="noopener" href="https://tocfl.edu.tw/tocfl/index.php/exam/test/page/19">TOCFL · 官方線上模擬平台 ↗</a></footer></div>`
+}
+
+function profile30(){
+ const b=button9,s=stats20(),n=due().length,own=words.flatMap((w,i)=>S[w[0]]?[i]:[])
+ const errors=lang9?b(T9(5),'go9(3)'):errorCount()?b('Câu sai khi luyện tập','review()',errorCount()):'<p>Chưa có câu sai trong bài luyện.</p>'
+ const mistakes=errors+(n?b(n21(6),'due21()',n):'')+(s.miss.length?b(T20(31),'openLibrary20(31)',s.miss.length):'')+examRecords()
+ const vocabulary=(s.marks.length?b(T20(19),'openLibrary20(19)',s.marks.length):'')+
+ group30(text30('Đã luyện','Practised','Dipelajari','学習済み','學過的詞')+' · '+own.length,own.map(j=>b(words[j][0],'dQuery=words['+j+'][0];dChosen=dQuery;dOpen()',gloss10(j))).join(''))
+ const prefs=b(text30('Giao diện','Appearance','Tampilan','表示設定','外觀設定'),'openAppearance()')+
+ b(lang9?T9(36):'Ngôn ngữ',"openLanguages()",names9[lang9])+
+ `<button class="unit" aria-pressed="${show}" onclick="show=!show;labels();this.setAttribute('aria-pressed',show);this.lastElementChild.textContent=show?'✓':'–'">Pinyin <small>${show?'✓':'–'}</small></button>`
+ return learnerSummary()+link10()+
+ '<div class="studyShortcuts">'+reviewLink()+b(deckLabel23(),'open23()',saved23().length)+'</div>'+
+ group30(text30('Sổ sai và ôn tập','Review','Tinjau','復習','錯題與複習'),mistakes)+
+ group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),vocabulary)+
+ (lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
+ '<div class="preferences">'+prefs+'</div>'+
+ (lang9?'':settings30())+'</div></section>'
+}

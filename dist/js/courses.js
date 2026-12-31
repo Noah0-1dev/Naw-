@@ -90,7 +90,7 @@ function patternEntry(k,ok){
 }
 let keep6=false
 function extras(){return profile30()}
-function settings30(){return `<div>
+function settings30(){return `
 
 
 
@@ -101,7 +101,7 @@ function settings30(){return `<div>
  <details class="pack6" ${keep6?"open":""}><summary>Cài đặt và dữ liệu</summary>
  <button class="unit" aria-pressed="${state.strict}" onclick="keep6=true;state.strict=!state.strict;msg=state.strict?'Thầy khó tính đã vào lớp. Sai thì sửa, đừng bấm bừa cho xong.':'';save();render()">Thầy khó tính <small>${state.strict?'Bật':'Tắt'} · Chạm để đổi</small></button>
  <button class="unit" onclick="keep6=true;state.mute=!state.mute;save();render()">Âm báo <small>${state.mute?'Tắt':'Bật'}</small></button>
- <button class="unit" onclick="go('transfer')">Sao lưu và nhập tiến độ</button><button class="unit" onclick="go('sources')">Nguồn học liệu</button></details></div>`
+ <button class="unit" onclick="go('transfer')">Sao lưu và nhập tiến độ</button><button class="unit" onclick="go('sources')">Nguồn học liệu</button></details>`
 }
 // Chỉ nhận các trường dữ liệu tiến độ đã biết, không nhập mã thực thi.
 function transfer(){

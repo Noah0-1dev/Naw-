@@ -46,15 +46,6 @@ function news27(){
 }
 function newsBtn27(r,i){return '<button onclick="read27('+i+')" class="newsbtn27"><small>CNA · '+r.date+'</small><strong>'+escapeText(r.title)+'　›</strong>'+(lang9===0?escapeText(r.vi):'')+'</button>'}
 function learn30(){return practiceHub()}
-function testBand27(){return '<select aria-label="Band" onchange="choose27(this.value)">'+['A','B','C'].map((b,j)=>'<option value="'+(2*j+1)+'" '+(j===(rank27>>1)?'selected':'')+'>Band '+b+' · '+b+'1–'+b+'2</option>').join('')+'</select>'}
-function arena21(){
- let resume=false;try{resume=!!JSON.parse(nawStore().mk_save||'null')?.P}catch{}
- const action=resume?'resume29':''
- return '<section class="clean27"><h2>'+label30(3)+'</h2><section class="front27"><div class="line27"><b>聽力 ＋ 閱讀</b>'+testBand27()+'</div><p>'+['日常生活 · A1–A2','情境理解 · B1–B2','論點分析 · C1–C2'][rank27>>1]+'</p><p>'+text30('Đề theo Band · 50 nghe + 50 đọc','Fixed band · 50 listening + 50 reading','50 menyimak + 50 membaca','聴解50問＋読解50問','分級測驗 · 聽力與閱讀各50題')+'</p>'+button9(text30('Thi theo Band','Start band test','Mulai ujian','受験する','開始模擬考'),"launch27()",lvl27[rank27][0])+(resume?button9(text30('Tiếp tục bài đã lưu','Resume','Lanjutkan','再開','繼續上次測驗'),"openExam29();$(&quot;resume29&quot;).click()"):'')+'</section>'+
- group30(text30('Luyện thích ứng và đề ngắn','Adaptive & short tests','Tes adaptif dan singkat','短いテスト','適性與短測驗'),button9('CAT mô phỏng · 35 + 35',"launch27('REAL')")+button9('CAT mô phỏng · 50 + 50',"launch27('CAT')")+button9(T20(5),'hub20(5)','12 min')+(!lang9?short27()+button9('Tìm mức khởi đầu','open10()')+button9('Mục tiêu điểm CAT',"go('goal')"):''))+
- group30(text30('Lịch sử và chữa bài','Scores & review','Hasil dan ulasan','成績と復習','紀錄與訂正'),['mkh','mkw','mkc'].map((id,j)=>button9(lang9===0?['Lịch sử thi','Câu sai','Ôn từ'][j]:['考試紀錄','錯題','複習'][j],"openExam29();$(&quot;"+id+"&quot;).click()")).join(''))+
- '<p class="fine27">'+text30('Đề tự soạn. Mỗi Band gồm hai mức. CAT mô phỏng, không quy đổi điểm chứng chỉ.','Independent mock. Two levels per band. No official scores.','Simulasi mandiri, bukan skor resmi.','独自模試。公式スコアには換算できません。','自編模擬題，每級別涵蓋兩級，成績不可換算證書分數。')+'</p><a target="_blank" rel="noopener" href="https://tocfl.edu.tw/tocfl/index.php/exam/test/page/19">TOCFL · 官方線上模擬平台 ↗</a></section>'
-}
 function launch27(b=lvl27[rank27][0]){openExam29();$('mk').querySelector('[data-b="'+b+'"]').click()}
 let current27
 function exit29(kind='back'){
@@ -89,14 +80,4 @@ function check27(j){
  $('reader27').querySelectorAll('.option27').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===key?'right27':k===j?'wrong27':'other27')})
  const r=$('result27');r.innerHTML='<h3>'+(options[j]===key?'✓ 正確':'✗ 正解　'+'ABCD'[options.indexOf(key)])+'</h3><p lang="zh-TW">'+escapeText(zh)+'</p><p>'+escapeText(vi)+'</p><button class="exit29" onclick="$(&quot;reader27&quot;).close()">'+exit29()+'</button>'
  tap27(r.querySelector('[lang]'));r.scrollIntoView({block:'nearest'})
-}
-function profile30(){
- const b=button9,s=stats20(),n=due().length,own=words.flatMap((w,i)=>S[w[0]]?[i]:[])
- let errors=lang9?b(T9(5),'go9(3)'):errorCount()?b('Câu sai khi luyện tập','review()',errorCount()):'<p>Chưa có câu sai trong bài luyện.</p>'
- return learnerSummary()+link10()+reviewLink()+
- group30(text30('Sổ sai và ôn tập','Review','Tinjau','復習','錯題與複習'),errors+(n?b(n21(6),'due21()',n):'')+(s.miss.length?b(T20(31),'openLibrary20(31)',s.miss.length):'')+b(label30(3)+' · '+text30('Câu sai','Mistakes','Kesalahan','間違い','錯題'),"openExam29();$('mkw').click()")+b(label30(3)+' · '+text30('Ôn từ','Cards','Kartu','単語','單字'),"openExam29();$('mkc').click()"))+
- group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),b(deckLabel23(),'open23()',saved23().length)+(s.marks.length?b(T20(19),'openLibrary20(19)',s.marks.length):'')+group30(text30('Đã luyện','Practised','Dipelajari','学習済み','學過的詞')+' · '+own.length,own.map(j=>b(words[j][0],'dQuery=words['+j+'][0];dChosen=dQuery;dOpen()',gloss10(j))).join('')))+
- (lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
- b(text30('Giao diện','Appearance','Tampilan','表示設定','外觀設定'),'openAppearance()')+b(lang9?T9(36):'Ngôn ngữ',"openLanguages()",names9[lang9])+b('Pinyin','show=!show;render()',show?'✓':'–')+
- (lang9?'':settings30())+'</div></section>'
 }

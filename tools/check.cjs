@@ -238,3 +238,18 @@ for(lang9=0;lang9<5;lang9++){
  assert(profile.includes('weekBars')&&profile.includes('openAppearance()'))
 }
 `,ctx)
+vm.runInContext(`
+for(lang9=0;lang9<5;lang9++){
+ for(const skin of ['daily','glass','classic']){
+  applyLayout(skin)
+  assert.equal(document.body.dataset.layout,skin)
+  const exam=arena21(),personal=profile30()
+  assert.equal(exam.match(/onclick="selectExamBand/g).length,3)
+  for(const id of ['mkh','mkw','mkc'])assert(exam.includes(id)&&personal.includes(id))
+  assert(/launch27\\('[ABC]'\\)/.test(exam)&&exam.includes("launch27('REAL')")&&exam.includes("launch27('CAT')"))
+  assert(personal.includes('open23()')&&personal.includes('openLanguages()'))
+  assert(dView().includes('lookupPanel')&&!dView().includes('hero20'))
+ }
+}
+console.log('OK dictionary, exam and profile controls across three layouts and five languages')
+`,ctx)

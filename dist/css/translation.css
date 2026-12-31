@@ -1,5 +1,5 @@
 #app .dict textarea#dFind{flex:1;min-width:0;resize:vertical;font:inherit;font-size:17px;line-height:1.5;padding:10px;border-radius:12px;max-height:40vh}
-#app .dict .hero20 form{align-items:center}
+#app .dict .lookupPanel form{align-items:center}
 .sentence32{border:2px solid #184361;border-radius:18px;background:#fff;color:#122d44;padding:clamp(14px,3vw,24px);overflow-wrap:anywhere;text-align:left;margin:16px 0;line-height:1.6}
 .sentence32 .shead32{display:flex;align-items:center;justify-content:space-between;color:#086354;font-size:15px;gap:6px}
 .sentence32 .original32{font-size:22px;line-height:1.95;margin:12px 0;white-space:pre-wrap}
