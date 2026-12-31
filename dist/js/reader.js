@@ -66,9 +66,9 @@ function exit29(kind='back'){
 }
 function read27(i){
  const item=feed27[i], [body,q,opts,zh,vi]=item.lessons[rank27],key=opts.split('|')[0],options=mix(opts.split('|'))
- current27={item,body,q,key,options,zh,vi}
+ current27={rank:rank27,item,body,q,key,options,zh,vi}
  const d=$('reader27')
- d.innerHTML='<div class="line27"><b>'+lvl27[rank27]+'　'+text30('Đọc hiểu','Reading','Membaca','読解','閱讀理解')+'</b><button type="button" class="exit29" autofocus onclick="this.closest(&quot;dialog&quot;).close()">'+exit29()+'</button></div><small>新聞改寫 · CNA · '+item.date+'</small><h2>'+escapeText(item.title)+'</h2><article class="body27 pass" lang="zh-TW">'+escapeText(body)+'</article>'+translation28(body)+'<b lang="zh-TW">'+escapeText(q)+'</b>'+options.map((x,j)=>'<button lang="zh-TW" class="option27" onclick="check27('+j+')">'+'ABCD'[j]+'　'+escapeText(x)+'</button>').join('')+'<section id="result27" aria-live="polite"></section><p><a target="_blank" rel="noopener" href="'+item.source+'">中央社 · '+item.date+' ↗</a></p>'
+ d.innerHTML='<div class="line27"><b>'+lvl27[rank27]+'　'+text30('Đọc hiểu','Reading','Membaca','読解','閱讀理解')+'</b><button type="button" class="exit29" autofocus onclick="this.closest(&quot;dialog&quot;).close()">'+exit29()+'</button></div><small>新聞改寫 · CNA · '+item.date+'</small><h2>'+escapeText(item.title)+'</h2><article class="body27 pass" lang="zh-TW">'+escapeText(body)+'</article>'+translation28(body)+grammarView(body)+'<b lang="zh-TW">'+escapeText(q)+'</b>'+options.map((x,j)=>'<button lang="zh-TW" class="option27" onclick="check27('+j+')">'+'ABCD'[j]+'　'+escapeText(x)+'</button>').join('')+'<section id="result27" aria-live="polite"></section><p><a target="_blank" rel="noopener" href="'+item.source+'">中央社 · '+item.date+' ↗</a></p>'
  d.showModal();d.scrollTop=0;tap27(d.querySelector('article'))
 }
 function tap27(el){
@@ -77,6 +77,10 @@ function tap27(el){
 }
 function check27(j){
  const {options,key,zh,vi}=current27
+ if(!current27.graded){
+  current27.graded=true
+  reviewUpdate(newsKey(current27.item,current27.rank),options[j]===key)
+ }
  $('reader27').querySelectorAll('.option27').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===key?'right27':k===j?'wrong27':'other27')})
  const r=$('result27');r.innerHTML='<h3>'+(options[j]===key?'✓ 正確':'✗ 正解　'+'ABCD'[options.indexOf(key)])+'</h3><p lang="zh-TW">'+escapeText(zh)+'</p><p>'+escapeText(vi)+'</p><button class="exit29" onclick="$(&quot;reader27&quot;).close()">'+exit29()+'</button>'
  tap27(r.querySelector('[lang]'));r.scrollIntoView({block:'nearest'})
@@ -84,7 +88,7 @@ function check27(j){
 function profile30(){
  const b=button9,s=stats20(),n=due().length,own=words.flatMap((w,i)=>S[w[0]]?[i]:[])
  let errors=lang9?b(T9(5),'go9(3)'):errorCount()?b('Câu sai khi luyện tập','review()',errorCount()):'<p>Chưa có câu sai trong bài luyện.</p>'
- return '<div class="hub lean30"><h2>'+label30(4)+'</h2>'+link10()+
+ return '<div class="hub lean30"><h2>'+label30(4)+'</h2>'+link10()+reviewLink()+
  group30(text30('Sổ sai và ôn tập','Review','Tinjau','復習','錯題與複習'),errors+(n?b(n21(6),'due21()',n):'')+(s.miss.length?b(T20(31),'openLibrary20(31)',s.miss.length):'')+b(label30(3)+' · '+text30('Câu sai','Mistakes','Kesalahan','間違い','錯題'),"openExam29();$('mkw').click()")+b(label30(3)+' · '+text30('Ôn từ','Cards','Kartu','単語','單字'),"openExam29();$('mkc').click()"))+
  group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),b(deckLabel23(),'open23()',saved23().length)+(s.marks.length?b(T20(19),'openLibrary20(19)',s.marks.length):'')+group30(text30('Đã luyện','Practised','Dipelajari','学習済み','學過的詞')+' · '+own.length,own.map(j=>b(words[j][0],'dQuery=words['+j+'][0];dChosen=dQuery;dOpen()',gloss10(j))).join('')))+
  b(T20(2),'hub20(2)',text30('7 ngày','7 days','7 hari','7日','7 天'))+(lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+

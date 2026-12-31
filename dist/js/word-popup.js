@@ -38,7 +38,7 @@ function tapInfo(z,row){
   '<div class="meaning"><b>'+definition+'</b></div>',
   tip?'<p>'+e(tip)+'</p>':'',
   z==='值班'?'<p>值班主管 · zhíbān zhǔguǎn · Quản lý trực ca<br>代班 · dàibān · Làm thay ca cho đồng nghiệp<br>換班 · huànbān · Đổi ca</p>':'',
-  help24(z,false),sample,zh27(z,r.g),contextView28(z,row)
+  contrastGuide(z),help24(z,false),sample,zh27(z,r.g),contextView28(z,row)
  ].join('')
 }
 function showWord(el){

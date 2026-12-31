@@ -31,7 +31,7 @@ function dResults(){
  let intro= q&&dn(z)!==q?'<p class="found">'+l('Kết quả gần nhất','最接近的結果','Closest match')+' · '+e(z)+'</p>':''
  html+=intro
  let title=v||known32(z)||'Chưa có nghĩa tiếng Việt trong máy'
- html+=`<article class="entry"><div class="row"><strong lang="zh-TW">${e(z)}</strong><button onclick="talk(dList[0].z)">▷ ${T20(21)}</button></div><p class="pron">${e(p)}　${e(b)}</p><h3>${e(title)}</h3>${v&&title!==v?'VI · '+e(v):''}${zh27(z,g)}${saveLink21(z)}${help24(z,false)}${detail?'<h4>'+e(detail[0])+'</h4>':''}${tip?'<p class="tip">'+e(tip)+'</p>':''}
+ html+=`<article class="entry"><div class="row"><strong lang="zh-TW">${e(z)}</strong><button onclick="talk(dList[0].z)">▷ ${T20(21)}</button></div><p class="pron">${e(p)}　${e(b)}</p><h3>${e(title)}</h3>${v&&title!==v?'VI · '+e(v):''}${contrastGuide(z)}${zh27(z,g)}${saveLink21(z)}${help24(z,false)}${detail?'<h4>'+e(detail[0])+'</h4>':''}${tip?'<p class="tip">'+e(tip)+'</p>':''}
  <h4>${l('Ví dụ trong ngữ cảnh','例句','Examples')} ${examples.length||''}</h4>${examples.map(([a,t],n)=>`<div class="ex"><button onclick="talk(this.nextElementSibling.textContent)" aria-label="${T20(21)}">▷</button><div lang="zh-TW">${light(a)}</div>${line25(a)}<small>${e(t)}</small></div>`).join('')||l('Chưa có câu mẫu cho mục này.','尚無例句。','No example available yet.')}
  ${id>=500?'<p>CC-CEDICT / HSK · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>':''}</article>`
  if(q&&!r?.v&&han33(plain))html='<section class="sentence32"><div id="meaning32" role="status"></div><div id="actions32"></div></section>'+html

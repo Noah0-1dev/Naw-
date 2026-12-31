@@ -5,6 +5,7 @@ function save(){try{nawStore().setItem('hua-v2',JSON.stringify(state))}catch{per
 const date=d=>new Date(Date.now()+28800000-d*86400000).toISOString().slice(0,10)
 function clock(){if(state.day!==date(0)){state.today=[];if(state.day!==date(1))state.streak=0}}
 function record(id,ok){
+ reviewUpdate(id,ok,false)
  if(/^[vhafm]\d+$/.test(id))stamp11(+id.slice(1))
 
  if(!ok&&/^[ahvf]\d+$/.test(id)){let errs=profile10().errors,j=id.slice(1);errs[j]=(errs[j]||0)+1}

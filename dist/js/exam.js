@@ -45,7 +45,27 @@ d.innerHTML=`<p><b>${name}</b> · ${n+1}/${list.length}</p>`+(k?`<p lang="zh-TW"
 if(!k){$k('#mkp').onclick=()=>{stop();say(q.t.replace('~','。問：'))};$k('#mkp').onclick()}$k('#mkx').onclick=close;let picked=false;
 d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked)return;picked=true;const ok=b.dataset.v===q.a;if(ok)right++;else{const w=get();if(!w.some(x=>x.t===q.t)){w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k});put(w)}}
 $k('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;$k('#mkg').onclick=()=>{n++;show()}})};show()}
-function done(){running=false;end=0;d.scrollTop=0;const total=real?35:50;drop();clearCd();clearInterval(tm);const w=get();P.forEach((p,k)=>p.forEach((q,j)=>{if(ans[k][j]!==q.a&&!w.some(x=>x.t===q.t))w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k})}));put(w);try{const g=JSON.parse(nawStore().mk_hist||'[]');g.unshift({d:Date.now(),m:real?'CAT 35 + 35':cat?'CAT 50 + 50':band?'Band '+band:'Đề cố định',s:P.map((p,k)=>p.filter((q,j)=>ans[k][j]===q.a).length+'/'+total)});nawStore().mk_hist=JSON.stringify(g.slice(0,30))}catch{}addWords(P.flatMap((p,k)=>p.filter((q,j)=>ans[k][j]!==q.a).map(q=>q.e)));score=P.map((p,k)=>p.filter((q,j)=>ans[k][j]===q.a).length);const st={};P.forEach((p,k)=>p.forEach((q,j)=>{const n=typeOf(q,k);const x=st[n]||=[0,0];x[1]++;if(ans[k][j]===q.a)x[0]++}));
+// Keep the mock exam's own notebook intact. Revisit text-only items by stable key.
+function examKey(q,k){
+ let hash=2166136261
+ for(const ch of q.t+'|'+q.a)hash=Math.imul(hash^ch.codePointAt(0),16777619)
+ return 'exam:'+k+':'+(hash>>>0)
+}
+window.examReviewCard=id=>{
+ const k=Number(id.split(':')[1])
+ const wrong=get().find(q=>q.s===k&&examKey(q,k)===id)
+ const extra=Object.values(additions27).flatMap(s=>k?[...s.g.flat(),...s.daily]:s.hear)
+ const q=wrong||[...Object.values(SETS).flatMap(set=>set[k]||[]),...extra].find(q=>examKey(q,k)===id)
+ if(!q||isPic(q))return
+ const parts=q.t.split('~')
+ return {body:k&&parts.length>1?parts[0]:'',q:k?parts.at(-1):parts.join(' '),audio:k?'':parts.join(' '),key:q.a,opts:mixA([...q.o]),note:q.e||''}
+}
+function done(){running=false;end=0;d.scrollTop=0;const total=real?35:50;drop();clearCd();clearInterval(tm);const w=get()
+ reviewSavingBatch=true
+ try{P.forEach((p,k)=>p.forEach((q,j)=>{
+  if(ans[k][j]!=null&&!isPic(q))reviewUpdate(examKey(q,k),ans[k][j]===q.a)
+ }))}finally{reviewSavingBatch=false;persistReviewLog()}
+ P.forEach((p,k)=>p.forEach((q,j)=>{if(ans[k][j]!==q.a&&!w.some(x=>x.t===q.t))w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k})}));put(w);try{const g=JSON.parse(nawStore().mk_hist||'[]');g.unshift({d:Date.now(),m:real?'CAT 35 + 35':cat?'CAT 50 + 50':band?'Band '+band:'Đề cố định',s:P.map((p,k)=>p.filter((q,j)=>ans[k][j]===q.a).length+'/'+total)});nawStore().mk_hist=JSON.stringify(g.slice(0,30))}catch{}addWords(P.flatMap((p,k)=>p.filter((q,j)=>ans[k][j]!==q.a).map(q=>q.e)));score=P.map((p,k)=>p.filter((q,j)=>ans[k][j]===q.a).length);const st={};P.forEach((p,k)=>p.forEach((q,j)=>{const n=typeOf(q,k);const x=st[n]||=[0,0];x[1]++;if(ans[k][j]===q.a)x[0]++}));
 const rows=Object.entries(st).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),an='<h3>Phân tích theo dạng</h3>'+rows.map(([n,[c,t]])=>`<p>${n}: <b>${c}/${t}</b> (${Math.round(c/t*100)}%)</p>`).join('')+(rows[0][1][0]<rows[0][1][1]?`<p>Nên luyện trước: <b>${rows[0][0]}</b>.</p><button id="mkd">Luyện 10 câu dạng này</button>`:'');
 d.innerHTML=`<div class="top29"><h2>Kết quả</h2><button class="exit29" onclick="this.closest('dialog').querySelector('#mkx').click()">${exit29('close')}</button></div><p>Nghe: <b>${score[0]}/${total}</b> · Đọc: <b>${score[1]}/${total}</b></p>${cat?'<p>Mức cuối · Nghe: <b>Band '+(path[0].at(-1)||'—')+'</b> · Đọc: <b>Band '+(path[1].at(-1)||'—')+'</b></p>'+['A','B','C'].map(b=>{const all=P.flatMap((p,k)=>p.map((q,j)=>({ok:ans[k][j]===q.a,l:path[k][j]}))).filter(x=>x.l===b);return all.length?'<p>Câu Band '+b+': '+all.filter(x=>x.ok).length+'/'+all.length+'</p>':''}).join(''):''}<p>Câu chưa làm được tính 0 điểm. Chỉ phân tích câu đã mở trong CAT. Điểm thô không quy đổi sang thang TOCFL.</p><p><button id="mkc">Ôn từ mới từ câu sai</button></p>`+an+P.map((p,k)=>p.map((q,j)=>ans[k][j]===q.a?'':`<p lang="zh-TW">${k?'Đọc':'Nghe'} ${j+1}. ${txt(q.t)}<br>Bạn: ${vis(ans[k][j])||'—'} · Đúng: <b>${vis(q.a)}</b>${q.e?'<br><i>'+q.e+'</i>':''}</p>`).join('')).join('')+'<button id="mkx">Đóng</button>';d.querySelector('#mkx').onclick=close;$k('#mkc').onclick=cards;const w0=rows[0];if(w0[1][0]<w0[1][1]&&$k('#mkd'))$k('#mkd').onclick=()=>drill(w0[0])}
 d.oncancel=e=>{e.preventDefault();pause29()};d.onclose=()=>{if(d.open)return;clearInterval(tm);stop();if(mode==='home'||mode==='testMenu')render()};

@@ -41,6 +41,8 @@ function part28(body,pos){
  for(const row of parts){if(pos<row[0].length)return row;pos-=row[0].length}
 }
 function current28(el){
+ const translated=el.closest?.('.original32')
+ if(translated)return [translated.textContent,known32(translated.textContent)||online32.get('z'+translated.textContent)?.text]
  const box=el.closest?.('.pass')
  if(!box||!document.createRange)return
  const range=document.createRange()
@@ -58,5 +60,5 @@ function contextView28(z,row){
  const label=paragraph?local20('Bản dịch cả đoạn','全文翻譯','Bản dịch cả đoạn'):local20('Bản dịch câu','句子翻譯','Bản dịch câu')
  const reveal=lang9===4?'顯示':'Xem '
  const hide=lang9===4?'隱藏':'Ẩn '
- return note+`<details class="vi28 wordTranslation"><summary><span>${reveal}</span><span>${hide}</span>${label.toLowerCase()}</summary><p lang="vi">${escapeText(translation)}</p></details>`
+ return note+(translation?`<details class="vi28 wordTranslation"><summary><span>${reveal}</span><span>${hide}</span>${label.toLowerCase()}</summary><p lang="vi">${escapeText(translation)}</p></details>`:'')
 }

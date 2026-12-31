@@ -8,6 +8,7 @@ function phrase(z){
  return `<button class="slr" data-s="${z}"><b lang="zh-TW">${z}</b><i>${p}</i><span>${meanings[lang9]}</span>${note?'<small>'+note+'</small>':''}</button>`
 }
 const d=document.getElementById('sl');let tab='Hằng ngày',ok=false
+window.spokenAllowed=()=>ok
 let round=null, playing=null
 const practiceLabel=()=>text30('Luyện nghe','Listening','Latihan menyimak','聞き取り','聽力練習')
 const backLabel=()=>text30('Danh sách câu','Phrases','Daftar ungkapan','表現一覧','回到列表')
@@ -114,6 +115,7 @@ if(b.dataset.s)return say(b.dataset.s)
 if('choice' in b.dataset&&round){
  stopVoice()
  round.choose(Number(b.dataset.choice))
+ reviewUpdate("speech:"+round.current.key,round.current.key===round.current.answer)
  draw()
  d.querySelector('[data-action="next"]')?.focus()
  return

@@ -208,24 +208,28 @@ function twVoice(vs){
 function addVoiceTools(z,el){
  const box=$('twActions'),label=$('twVoiceLabel')
  const info=()=>{const voice=twVoice(window.speechSynthesis?.getVoices()||[])
- label.textContent=voice?'臺灣華語 · '+voice.name:text30('Chưa tìm thấy giọng Đài Loan. Giọng mặc định có thể đọc khác phiên âm.','Taiwan voice unavailable. Device pronunciation may vary.','Suara Taiwan belum tersedia.','台湾の音声が見つかりません。','尚未找到臺灣華語語音。')}
+ label.textContent=voice?'臺灣華語 · '+voice.name:text30('Chưa tìm thấy giọng Đài Loan. Hãy bật giọng Trung phồn thể (Đài Loan).','Taiwan voice unavailable. Device pronunciation may vary.','Suara Taiwan belum tersedia.','台湾の音声が見つかりません。','尚未找到臺灣華語語音。')}
  info()
  if(!window.speechSynthesis)return
  window.speechSynthesis.onvoiceschanged=info
  const r=tapBank.get(z)
  box.innerHTML='<button type="button">'+text30('Nghe chậm','Slow','Lambat','ゆっくり','慢速')+'</button>'
  box.firstChild.onclick=()=>talk(z,true,$('tapMsg'))
- const sentence=el.closest('.pass,article,.opt')?.textContent.split(/[。！？]/).find(t=>t.includes(z))||r.ex
+ const sentence=el.closest('.original32,.pass,article,.opt')?.textContent.split(/[。！？]/).find(t=>t.includes(z))||r.ex
  if(sentence){const b=document.createElement('button');b.type='button';b.textContent=text30('Nghe trong câu','Listen in context','Dengar kalimat','例文を聞く','聽例句');b.onclick=()=>talk(sentence.replace(/^[A-D]/,'').split(/[^\u3400-\u9fff，、；：！？。0-9「」（）％\s]/).find(t=>t.includes(z))||z,true,$('tapMsg'));box.append(b)}
 }
 
 function talk(txt,slow=false,output=null){
- let e=output||$('error')
+ let e=output||$('error')||$('tapMsg')||{textContent:''}
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){e.textContent=lang9?T9(46):'Máy chưa hỗ trợ đọc tiếng Trung. Bạn có thể mở phần chữ bên dưới.';return}
  const synth=window.speechSynthesis;synth.cancel()
  let s=new SpeechSynthesisUtterance(txt.replaceAll('...','，'));s.lang='zh-TW';s.rate=slow?.62:.87
  const voices=synth.getVoices(),voice=twVoice(voices)
  if(voice)s.voice=voice
+ else if(voices.length){
+  e.textContent=text30('Hãy bật giọng Trung phồn thể (Đài Loan) trên thiết bị.','Enable a Taiwan Mandarin voice.','Aktifkan suara Mandarin Taiwan.','台湾華語の音声を有効にしてください。','請啟用臺灣華語語音。')
+  return
+ }
  s.onerror=ev=>{if(!['interrupted','canceled'].includes(ev.error))e.textContent=lang9?T9(46):'Không phát được. Hãy bật giọng đọc tiếng Trung trên thiết bị hoặc xem phần chữ.'}
  let played=false;s.onstart=()=>{played=true;e.textContent=''};s.onend=()=>played=true
  synth.speak(s);setTimeout(()=>{if(!played&&e.isConnected)e.textContent=lang9?T9(46):'Chưa nghe được? Kiểm tra giọng tiếng Trung trên máy và thử lại.'},5500)

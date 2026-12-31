@@ -4,7 +4,7 @@ function everyday32(s){
  const m=s.match(/^(今天|明天|後天|昨天|今晚|明晚)?(我|我們|你|你們|他|她|他們|她們)(今天|明天|後天|昨天|今晚|明晚)?(不想|想|打算|不用|不必|可以|不能|必須|要|會|不會|已經|還沒|正在)?(去|到)?(圖書館|學校|公司|超市|便利商店|醫院|車站|銀行|郵局|餐廳|市場|咖啡廳|健身房)?(看書|念書|讀書|上班|下班|值班|上課|買東西|看醫生|吃飯|吃早餐|吃午餐|吃晚餐|喝咖啡|運動|領錢|寄信|等車|請假|換班|加班|回家|考試|學中文|找工作|交作業|申請助學金|申請獎學金)?(了)?(嗎)?$/)
  if(!m)return ''
  let [,a,p,b,v,go,place,act,done,ask]=m
- if(ask&&v==="要"&&go||a&&b||!act&&!place||go&&!place&&!act||place&&!go||done&&v||done&&ask||v==='已經'&&!done&&ask||ask&&['不想','不能','不會','還沒'].includes(v))return ''
+ if(ask&&v==="要"&&go||a&&b||!act&&!place||go&&!place&&!act||place&&!go||done&&v&&v!=='已經'||done&&ask||v==='已經'&&!done&&ask||ask&&['不想','不能','不會','還沒'].includes(v))return ''
  const t={今天:'hôm nay',明天:'ngày mai',後天:'ngày kia',昨天:'hôm qua',今晚:'tối nay',明晚:'tối mai',我:'mình',我們:'chúng mình',你:'bạn',你們:'các bạn',他:'anh ấy',她:'cô ấy',他們:'họ',她們:'họ',不想:'không muốn',想:'muốn',打算:'định',不用:'không cần',不必:'không cần',可以:'có thể',不能:'không thể',必須:'phải',要:'phải',會:'sẽ',不會:'sẽ không',已經:'đã',還沒:'chưa',正在:'đang',圖書館:'thư viện',學校:'trường',公司:'công ty',超市:'siêu thị',便利商店:'cửa hàng tiện lợi',醫院:'bệnh viện',車站:'nhà ga',銀行:'ngân hàng',郵局:'bưu điện',餐廳:'nhà hàng',市場:'chợ',咖啡廳:'quán cà phê',健身房:'phòng tập',看書:'đọc sách',念書:'học bài',讀書:'học bài',上班:'đi làm',下班:'tan làm',值班:'trực',上課:'đi học',買東西:'mua đồ',看醫生:'đi khám',吃飯:'ăn cơm',吃早餐:'ăn sáng',吃午餐:'ăn trưa',吃晚餐:'ăn tối',喝咖啡:'uống cà phê',運動:'tập thể dục',領錢:'rút tiền',寄信:'gửi thư',等車:'đợi xe',請假:'xin nghỉ',換班:'đổi ca',加班:'tăng ca',回家:'về nhà',考試:'thi',學中文:'học tiếng Trung',找工作:'tìm việc',交作業:'nộp bài',申請助學金:'xin trợ cấp học tập',申請獎學金:'xin học bổng'}
  let text=[t[a||b],t[p],ask&&v!=='可以'?'có':'',v==='要'&&go?'sẽ':t[v],place?'đến':go&&!t[act]?.startsWith('đi ')?'đi':'',t[place],place?t[act]?.replace(/^đi /,''):t[act],done?'rồi':'',ask?'không':''].filter(Boolean).join(' ')
  return text[0].toUpperCase()+text.slice(1)+(ask?'?':'.')
@@ -13,6 +13,8 @@ function known32(s){
  if(!sentences32){
   sentences32=new Map()
   function add(a,b){if(typeof a==='string'&&typeof b==='string'&&b.trim()&&/[一-鿿]/.test(a))sentences32.set(key32(a),b)}
+  for(const examples of localExamples.values())for(const [a,v] of examples)add(a,v)
+  for(const [,,,,a,v] of grammarGuides)add(a,v)
   for(let w of words.concat(dMore))add(w[3],w[4])
   for(let w of dExtra.concat(rows26))add(w[0],w[1])
   for(let w of patterns)add(w[2],w[3])
@@ -29,7 +31,7 @@ function known32(s){
    ['請問這個多少錢','Cho mình hỏi cái này bao nhiêu tiền ạ?'],['你好','Xin chào!'],['謝謝你','Cảm ơn bạn!']
   ])add(a,b)
  }
- const parts=s.match(/[^。！？!?\n]+[。！？!?]*/gu)||[], vi=parts.filter(x=>x.trim()).map(x=>sentences32.get(key32(x))||everyday32(key32(x)))
+ const parts=s.match(/[^。！？!?\n]+[。！？!?]*/gu)||[], vi=parts.filter(x=>x.trim()).map(x=>sentences32.get(key32(x))||(/[？?]$/.test(x)?'':linkedTranslation(key32(x)))||everyday32(key32(x))||translateStatement(x))
  return sentences32.get(key32(s))||(vi.length&&vi.every(Boolean)?vi.join(' '):'')
 }
 function label32(vi,zh,en){return local20(vi,zh,en)}
@@ -89,7 +91,7 @@ function sentence32(q,force=false){
  return true
 }
 function study33(s){
- return '<small>'+label32('Chạm chữ Trung để xem nghĩa và lưu từ.','點選詞語查義或加入複習。','Tap Chinese words for definitions and review.')+'</small><details class="parts33"><summary>Pinyin · '+label32('tham khảo','參考','reference')+'</summary><span>'+escapeText(py25(s))+'</span></details>'+hint33(s)
+ return grammarView(s)+'<small>'+label32('Chạm chữ Trung để xem nghĩa và lưu từ.','點選詞語查義或加入複習。','Tap Chinese words for definitions and review.')+'</small><details class="parts33"><summary>Pinyin · '+label32('tham khảo','參考','reference')+'</summary><span>'+escapeText(py25(s))+'</span></details>'+hint33(s)
 }
 function link32(s,zh){
  return '<a target="_blank" rel="noopener noreferrer" href="https://translate.google.com/?sl='+(zh?'zh-TW':'vi')+'&amp;tl='+(zh?'vi':'zh-TW')+'&amp;op=translate&amp;text='+encodeURIComponent(s)+'">'+label32('Mở Google Dịch','用 Google 翻譯開啟','Open Google Translate')+' ↗</a>'

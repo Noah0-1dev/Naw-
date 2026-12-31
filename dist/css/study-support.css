@@ -1,0 +1,9 @@
+#reviewQueue{box-sizing:border-box;width:min(94vw,650px);max-height:88dvh;overflow:auto;background:var(--surface);color:var(--ink);padding:18px;overscroll-behavior:contain}
+#reviewQueue .row{position:sticky;top:-18px;background:var(--surface);z-index:2;padding:12px 0}
+#reviewQueue article,#reviewQueue p{white-space:pre-line;line-height:1.75}
+#reviewQueue progress,#reviewQueue .review-option,.due-link{width:100%;margin:6px 0}
+#reviewQueue .review-option{text-align:left;padding:12px;opacity:1;color:var(--ink);background:var(--surface)}
+#reviewQueue .review-result,.study-guide{line-height:1.65;overflow-wrap:anywhere}
+.study-guide{margin:12px 0;padding:12px;border-left:4px solid #15947e;background:rgba(35,170,145,.09);border-radius:8px}
+.study-guide summary{font-weight:700;cursor:pointer}
+.study-guide p{margin:8px 0}

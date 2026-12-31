@@ -173,3 +173,52 @@ vm.runInContext(`
  console.log('OK spoken phrases, language swaps, sessions and timers')
 }
 `,ctx)
+
+vm.runInContext(`
+{
+ const backup=JSON.stringify(state),clockNow=Date.now
+ Date.now=()=>Date.parse('2026-12-31T15:59:00Z')
+ state.revisit={}
+ state.wrong={}
+ reviewUpdate('v1',false)
+ assert.equal(reviewLog().v1.due,'2027-01-01')
+ reviewUpdate('v1',true)
+ assert.equal(reviewLog().v1.stage,0)
+ for(const days of [1,3,7,14,30]){
+  const now=Date.now()
+  Date.now=()=>now+86400000*days
+  assert.equal(reviewLog().v1.due,date(0))
+  assert(reviewLink(true))
+  reviewUpdate('v1',true)
+ }
+ assert(!reviewLog().v1)
+ reviewUpdate('v1',false)
+ reviewUpdate('v1',false)
+ assert.equal(reviewList().length,1)
+ for(const id of ['v0','f1','h2','a3','s0','d0','g0','r0_0','speech:不好意思',newsKey(feed27[0],2)]){
+  const card=reviewCard(id)
+  assert(card.opts.includes(card.key),id)
+ }
+ assert(reviewCard('speech:幹！').locked)
+ Date.now=clockNow
+ state=JSON.parse(backup)
+ assert.equal(known32('我今天已經下班了。'),'Hôm nay mình đã tan làm rồi.')
+ assert.equal(known32('如果明天下雨，我就搭捷運。'),'Nếu ngày mai trời mưa, mình sẽ đi tàu điện.')
+ assert.equal(known32('我還沒收到通知。'),'Mình vẫn chưa nhận được thông báo.')
+ assert.equal(known32('如果下雨，我就看不懂這個詞。'),'')
+ for(const [pattern,name,,,example,vi] of grammarGuides){
+  assert(pattern.test(example),name)
+  assert.equal(known32(example),vi,name)
+  assert(grammarView(example).includes(name))
+ }
+ for(const [z,r] of quickVI){
+  assert(r.v&&r.p,z)
+  assert(list25(z).some(([a,b])=>a&&b),z)
+ }
+ for(const [z,rows] of localExamples)for(const [a,v] of rows){
+  assert(a.includes(z)&&v&&fixed25.has(a),a)
+ }
+ assert(tapInfo('預告',['勞動部預告修法草案。','Bộ Lao động công bố dự thảo.']).includes('lấy ý kiến'))
+ console.log('OK review schedules, grammar patterns',grammarGuides.length,'and bilingual entries',quickVI.size)
+}
+`,ctx)
