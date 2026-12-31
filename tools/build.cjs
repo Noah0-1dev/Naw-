@@ -1,20 +1,43 @@
 const fs=require('node:fs'),z=require('node:zlib')
 process.chdir(__dirname+'/..')
-const files={}
+const files={}, revisions={}
+const hash=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,24)
 const types={js:'text/javascript',css:'text/css',html:'text/html',png:'image/png',webp:'image/webp',woff2:'font/woff2',webmanifest:'application/manifest+json'}
 for(const file of fs.readdirSync('dist',{recursive:true})){
  if(/^(server|\.openai)\//.test(file)||!fs.statSync('dist/'+file).isFile())continue
  const type=types[file.split('.').pop()]
  if(!type)throw Error(file)
- files['/'+file]=[type,z.gzipSync(fs.readFileSync('dist/'+file)).toString('base64')]
+ const bytes=fs.readFileSync('dist/'+file)
+ files['/'+file]=[type,z.gzipSync(bytes).toString('base64')]
+ if(!['index.html','sw.js'].includes(file))revisions['/'+file]=hash(bytes)
 }
 // Only the anonymous shell and packaged resources may enter the offline cache.
-files['/offline.html']=files['/index.html']
-const publicPaths=Object.keys(files).filter(path=>!['/index.html','/sw.js'].includes(path))
-const version=require('node:crypto').createHash('sha256').update(JSON.stringify(files)).digest('hex').slice(0,20)
+// A newer page can request new scripts even while the previous worker controls it.
+// Keep source files separate. Bundle adjacent unlabelled styles in document order.
+// Links controlled by the interface (skin34 and fix1) stay independent.
+const source=fs.readFileSync('dist/index.html','utf8')
+const groups=[]
+let group
+const page=source.replace(/<link rel="stylesheet"([^>]*) href="(css\/[^"]+)">/g,(tag,attrs,file)=>{
+ if(attrs.trim()){group=null;return tag}
+ const first=!group
+ if(first){group={url:'/css/group-'+groups.length+'.css',parts:[]};groups.push(group)}
+ group.parts.push(fs.readFileSync('dist/'+file,'utf8'))
+ delete files['/'+file]
+ delete revisions['/'+file]
+ return first?'<link rel="stylesheet" href="'+group.url.slice(1)+'">':''
+})
+for(const {url,parts} of groups){
+ const css=parts.join('\n')
+ files[url]=['text/css',z.gzipSync(css).toString('base64')]
+ revisions[url]=hash(css)
+}
+const html=page.replace(/(src|href)="(?:\.\/)?([^"]+)"/g,(tag,key,file)=>
+ revisions['/'+file] ? key+'="'+file+'?v='+revisions['/'+file]+'"' : tag)
+files['/offline.html']=files['/index.html']=['text/html',z.gzipSync(html).toString('base64')]
+revisions['/offline.html']=hash(html)
 const sw=fs.readFileSync('dist/sw.js','utf8')
- .replace("'__BUILD__'",JSON.stringify(version))
- .replace('/*PUBLIC_FILES*/[]',JSON.stringify(publicPaths))
+ .replace('/*REVISIONS*/{}',JSON.stringify(revisions))
 files['/sw.js']=['text/javascript',z.gzipSync(sw).toString('base64')]
 for(const dir of ['server','.openai'])fs.mkdirSync('dist/'+dir,{recursive:true})
 const cfg={r2:'BUCKET',d1:null}

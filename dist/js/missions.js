@@ -135,16 +135,6 @@ function neg8(){
  begin(mix(qs).sort((a,b)=>(state.wrong[b.id]||0)-(state.wrong[a.id]||0)||rankQ11(a)-rankQ11(b)).slice(0,6),'neg8')
 }
 
-function panel10(){
- restore10()
- let p=profile10(),r=p.round,active=r&&r.i<r.ids.length,done=r&&!active&&r.type==='day'&&r.day===date(0),a=quests().slice(0,2).find(x=>x.v>=x.n&&!island.claims.includes(x.id)),total=active||done?r.ids.length:10,n=active||done?r.i:0
- return `<div class="task7"><div class="between7"><span class="badge7">${ranks[p.rank]} · ${tr10(5+p.goal)}</span><b>★ ${state.xp}</b></div>
- <h2>${done?tr10(38):active&&r.type!=='day'?tr10(30):tr10(26)}</h2>
- <div class="meter7"><div>${Array.from({length:total},(_,j)=>'<i class="'+(n>j?'full7':'')+'"></i>').join('')}</div><b>${n}/${total}</b></div>
- <div class="goal7">${tr10(33)} · ${tr10(weak10()+11)}</div>
- <div class="between7 actions7"><button class="go7" onclick="${active?"open10('round')":"run10()"}">${active?tr10(10):done?tr10(39):tr10(47)} →</button>
- ${a?`<button class="box7 can7" aria-label="+${a.c}" onclick="claim(${quests().findIndex(x=>x.id===a.id)})">${art7(2)}<b>+${a.c}</b></button>`:''}</div>${link10()}</div>`
-}
 function home(){return home30()}
 
 

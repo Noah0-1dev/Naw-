@@ -1,8 +1,5 @@
 let me5=null,room5='',match5=null,cloudBusy=false
 async function api5(op,params={}){throw Error("Chế độ offline · Online features require the website.");
- let r=await fetch('/api',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({op,...params})})
- if(!r.headers.get('content-type')?.includes('json'))throw Error('Tính năng này chỉ hoạt động trên website đã xuất bản.')
- let b=await r.json();if(!r.ok)throw Error(b.error||'Không kết nối được');if(b.guest&&op!=='who')throw Error('Hãy đăng nhập lại.');return b
 }
 function social(){
  return bar('Đồng bộ')+'<div id="club"><p>Đang kết nối…</p></div><p role="status" id="netmsg"></p>'
@@ -31,7 +28,6 @@ async function loadClub(){
 
  }catch{b.innerHTML='<p>Chưa kết nối được máy chủ. Bạn vẫn có thể học trên máy này.</p><button onclick="go(\'social\')">Thử lại</button>'}
 }
-function setNick(){perform(async()=>{await api5('profile',{body:$('nick5').value.trim()});go('social')})}
 function peer(op,to){perform(async()=>{await api5(op,{to});go('social')})}
 function cloudAction(push){
  perform(async()=>{
@@ -46,7 +42,6 @@ function cloudAction(push){
  }
  })
 }
-function openRoom(c){room5=c;go('roomView')}
 function roomView(){return bar('Phòng bạn học')+`<button class="unit" onclick="go('social')">Về cộng đồng</button><p>Hai bạn làm riêng cùng 8 câu. Có thể chơi khác giờ. Mỗi lượt 90 giây.</p><button class="next" onclick="invite5()">Mời đấu từ vựng</button><div id="duels"></div><h3>Tin nhắn · ${escapeText(room5)}</h3><div id="msgs" role="log"></div><input id="txt5" maxlength="250" placeholder="Nhắn cho bạn học"><button onclick="send5()">Gửi</button><p id="netmsg"></p>`}
 async function updateRoom(){
  let b=$('msgs')

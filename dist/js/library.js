@@ -14,7 +14,6 @@ let language20=-1,page20=0,data20,query20='',tab20=15,filter20=-1,cap20=25,cache
 const L20=()=>language20<0?lang9:language20,T20=n=>ui20[L20()][n],local20=(vi,zh,en)=>L20()===0?vi:L20()===4?zh:en
 const stats20=()=>state.u20??={events:[],marks:[],miss:[],tests:[],jobs:[],style:1,best:0}
 const btn20=(n,f,x='')=>button9(typeof n==='number'?T20(n):n,f,x),cta20=(n,f)=>'<button class="next" onclick="'+f+'">'+(typeof n==='number'?T20(n):n)+' →</button>'
-function launch20(){return dLaunch()+training21()}
 function training21(){return '<button class="open20" onclick="hub20(0)"><b>學</b><strong>'+ui20[lang9][1]+'</strong><span>華語島　›</span></button>'}
 let parent21=0,first21=0
 function back21(){

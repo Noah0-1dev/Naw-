@@ -21,12 +21,6 @@ function recommendation21(){
  if(state.today.length>=10&&reached()<46)return [lesson13(reached()),n21(11),n21(10),'openUnit('+reached()+')']
  return null
 }
-function primary21(normal){
- const item=recommendation21()
- if(!item)return normal
- let [title,info,action,fn]=item
- return `<div class="task7 next21"><div class="between7"><span class="badge7">${n21(0)} · ${info}</span><b>★ ${state.xp}</b></div><h2>${title}</h2><div class="actions7"><button class="go7" onclick="${fn}">${action} →</button></div><details><summary>${lang9?T9(7):'Thử thách hằng ngày'}</summary>${normal}</details></div>`
-}
 function due21(){
  filter=0;cur=null
  if(!lang9)return navigate('spaced')
@@ -45,10 +39,6 @@ function summary29(){
  return `<button class="exam29" onclick="openExam29()"><span>試</span><div><strong>${h}</strong><small>${desc}</small></div><b>›</b></button>`
 }
 
-function side21(j){
- const n=due().length,m=lang9?Object.keys(state.wrong).filter(x=>/^[vhafm]\d+$/.test(x)).length+miss9(true).length:errorCount()
- return `<div class="side7 quick21"><div class="shortcut21">${dLaunch()}<button class="coach21" onclick="hub20(0)" aria-label="${T20(1)}"><b>學</b>${T20(1)}</button></div>${summary29()}<div class="pair7"><button class="note7" onclick="${lang9?'go9(3)':m?'review()':'neg8()'}">${art7(0)}<strong>${lang9?T9(5):m?'Sổ sai':'Bẫy phủ định'}</strong><small>${lang9?m+' · '+T9(30):m?m+' câu cần ôn':'6 câu đọc kỹ đề'}</small></button><button class="deck7" onclick="${n?'due21()':lang9?'quiz9(12)':"filter=0;navigate('spaced')"}">${art7(1)}<strong>${lang9?T9(12):'Ôn thẻ'}</strong><small>${n} · ${n21(6)}</small></button></div>${card21(j)}${!lang9&&msg?'<article role="status">'+msg+'</article>':''}${!persist?'<p>'+(lang9?T9(50):'Trình duyệt đang chặn lưu tiến độ.')+'</p>':''}</div>`
-}
 function saved23(){
  if(!Array.isArray(state.saved23))state.saved23=[]
  return state.saved23

@@ -75,9 +75,3 @@ function word7(){
  let pool=level==='Ôn tập'?words.slice(0,144):pools[level==='B2'?4:5]
  return pool[Math.floor((Date.now()+28800000)/86400000)%pool.length]
 }
-function scenery7(){
- let phase=phase7()
- return `<div class="sky7 ${phase}"><div class="city7 ${diary8().skin?"skin8":""}" ${diary8().skin?pic8(diary8().skin-1):""}></div><div class="stars7"></div>
- <span class="place7">${lineIcon('M12 22S4 14 4 9A8 8 0 1 1 20 9Q20 14 12 22M15 9A3 3 0 1 1 9 9A3 3 0 1 1 15 9')} Cao Hùng · 高雄</span>
- <button class="pal7" aria-label="Nghe lời chào tiếng Trung" onclick="talk(hour7()<11?'早安！一起學中文吧！':hour7()>=18?'晚上好！一起學中文吧！':'你好！一起學中文吧！')">${pet7()}</button></div>`
-}
