@@ -2,6 +2,69 @@
 const feed27=[
 // NEWS27
   {
+    "date": "2026-12-30",
+    "title": "元旦連假加開兩班車，哪一班適合你？",
+    "vi": "Tết Dương lịch có thêm hai chuyến tàu, bạn đi chuyến nào?",
+    "source": "https://www.cna.com.tw/news/ahel/202612300212.aspx",
+    "lessons": [
+      // A1
+      [
+        "「媽，我一月三日從台東坐火車回台北。」「好，我去車站接你。」",
+        "媽媽要去哪裡接人？",
+        "火車站|學校|機場",
+        "孩子坐火車回來，媽媽說要去車站接人。",
+        "Con về bằng tàu hỏa nên mẹ sẽ ra ga đón.",
+        "“Mẹ ơi, ngày 3/1 con đi tàu từ Đài Đông về Đài Bắc nhé.” “Ừ, mẹ ra ga đón con.”"
+      ],
+      // A2
+      [
+        "阿文想搭一月三日加開的火車。他下午一點十五分從台東出發，五點四十分到台北。朋友問：「六點在台北車站見，好嗎？」阿文說：「好啊！」",
+        "如果火車準時到，阿文要等多久才到約好的時間？",
+        "二十分鐘|四十分鐘|一個小時",
+        "下午五點四十分到六點，中間有二十分鐘。",
+        "Tàu đến lúc 17 giờ 40, còn 20 phút nữa mới tới giờ hẹn.",
+        "Văn định đi chuyến tàu tăng cường ngày 3/1, rời Đài Đông lúc 13 giờ 15 và đến Đài Bắc lúc 17 giờ 40. Bạn cậu hỏi “Sáu giờ tối gặp nhau ở ga Đài Bắc nhé?” Văn đáp “Ừ, được đấy!”"
+      ],
+      // B1
+      [
+        "十二月三十日晚上，小安在台鐵官網查到元旦連假加開的兩班新自強號，卻還不能訂票。她打算去超商試試。室友提醒她：「這兩班車要到十二月三十一日凌晨零時才開放訂票。用手機、上網、去超商或打語音電話，都是同一時間開始。」",
+        "室友為什麼提醒小安？",
+        "改去超商也不能提早訂票|超商只賣當天的車票|這兩班車的票已經賣完了|官網還沒公布這兩班車的時間",
+        "查得到班次，不等於已經開賣。各種訂票方式同時開放。",
+        "Xem được lịch tàu chưa có nghĩa là đã đặt vé được. Các kênh đều mở cùng lúc nên ra cửa hàng cũng không mua sớm hơn được.",
+        "Tối 30/12, An đã thấy lịch hai chuyến Tự Cường đời mới chạy thêm dịp Tết Dương lịch trên trang web của Đường sắt Đài Loan, nhưng vẫn chưa đặt được vé. An định ra cửa hàng tiện lợi thử xem. Bạn cùng phòng nhắc “Phải đến 0 giờ ngày 31/12 mới đặt được vé hai chuyến này đấy. Dùng ứng dụng, lên mạng, ra cửa hàng tiện lợi hay gọi tổng đài tự động thì cũng mở cùng một giờ thôi.”"
+      ],
+      // B2
+      [
+        "台鐵在東線加開兩班列車。一月三日的5239次從台東開往樹林，下午五點四十分抵達台北。隔天的5238次則從樹林開往台東，上午九點四十分從台北開出，下午兩點半到台東。小林住在台北，一月四日下午三點要在台東車站附近開會。他看了時刻表，決定搭其中一班，並請同事在台東站接他。",
+        "假設列車準點，小林傳給同事的訊息最可能是哪一則？",
+        "我搭5238次，到站後離開會還有半小時。|我搭5239次，下午五點四十分到台東。|我四日早上九點四十分在樹林搭5238次。|我三日先搭5239次南下，隔天再開會。",
+        "四日往台東的是5238次。九點四十分是台北的開車時間，並非樹林的。兩點半到站，離三點開會還有三十分鐘。",
+        "Chuyến 5238 đi Đài Đông ngày 4/1. 9 giờ 40 là giờ tàu rời Đài Bắc, không phải ga Thụ Lâm. Tàu đến lúc 14 giờ 30, còn nửa tiếng trước cuộc họp.",
+        "Đường sắt Đài Loan chạy thêm hai chuyến trên tuyến phía đông. Ngày 3/1, chuyến 5239 từ Đài Đông đi Thụ Lâm đến Đài Bắc lúc 17 giờ 40. Hôm sau, chuyến 5238 đi chiều ngược lại, từ Thụ Lâm về Đài Đông. Tàu rời Đài Bắc lúc 9 giờ 40 và đến Đài Đông lúc 14 giờ 30. Lâm sống ở Đài Bắc, chiều 4/1 có cuộc họp lúc 3 giờ gần ga Đài Đông. Xem xong lịch tàu, anh chọn một trong hai chuyến rồi nhờ đồng nghiệp ra ga Đài Đông đón."
+      ],
+      // C1
+      [
+        "有人把台鐵加開東線列車的消息轉貼到群組，順手寫了句「來回都有車，當天往返剛剛好」。群組裡一位常搭火車的乘客回了一句：「你說的『當天』，是哪一天？」原來，從台東出發、經台北到樹林的那班車，一月三日才開。從樹林出發、經台北回台東的另一班，則排在一月四日。兩班車雖然同時開放訂票，行駛日期卻相差一天。至於原有的班次，這則加開消息並未逐一列出。",
+        "那位乘客用問句回應，主要想指出什麼？",
+        "把兩個方向都有加班車誤當成同一天就能搭這兩班車來回。|兩班車雖在同一天行駛，卻分兩天開放訂票。|台鐵既然加開列車，就應取消原有的班次。|兩地之間不論搭哪一班車，都不可能當天往返。",
+        "反問凸顯的是兩班加班車分屬不同日期。文中沒有完整班表，不能據此排除搭其他車次當天往返的可能。",
+        "Câu hỏi vặn lại nhắm vào hai chuyến tăng cường chạy khác ngày. Đoạn tin không liệt kê hết lịch tàu nên vẫn có thể có cách đi về trong ngày bằng chuyến khác.",
+        "Có người chia sẻ tin đường sắt chạy thêm tàu trên tuyến phía đông vào nhóm chat, tiện tay viết “Có cả chiều đi lẫn chiều về, vừa đẹp để đi về trong ngày.” Một người hay đi tàu hỏi lại “Thế ‘trong ngày’ là ngày nào vậy?” Hóa ra chuyến từ Đài Đông qua Đài Bắc đến Thụ Lâm chạy ngày 3/1, còn chuyến từ Thụ Lâm qua Đài Bắc về Đài Đông lại chạy ngày 4/1. Hai chuyến mở bán vé cùng lúc nhưng chạy cách nhau một ngày. Bản tin chỉ nói về tàu tăng cường, không liệt kê hết các chuyến thường lệ."
+      ],
+      // C2
+      [
+        "「多開兩班，買票就容易了吧？」這句話聽來順理成章，卻省略了最要緊的幾個字：對誰而言？台鐵為了疏運元旦連假的旅客，在東線增開一月三日由台東開往樹林、四日由樹林開往台東的列車各一班。若把兩天、兩個方向的座位合在一起算，運能確實增加了。然而，對於非得在三日從台北趕回台東的人來說，四日南下的空位再多，也補不了前一天的缺口。反過來說，倘若有人因此把行程延後一天，原先打算搭的那班車，說不定就少了一個人搶票。要判斷誰實際受惠，光看加開幾班還不夠。",
+        "假如要檢驗文末所說的間接效果，哪項資料最有用？",
+        "四日新增班次的乘客中，有多少人原本打算三日南下，後來因加開而改期。|兩班加開列車的座位總數占全線座位數的比例。|三日北上列車抵達台北時，車上還有多少空位。|四日南下的旅客當中，使用手機訂票的人數是否多於到超商訂票的人數。",
+        "間接效果來自原本會在三日競爭座位的旅客改搭四日的車。只有掌握原定日期、方向和改期原因，才能辨認需求是否轉移。",
+        "Tác động gián tiếp nằm ở việc người vốn định đi ngày 3/1 chuyển sang ngày 4/1, nhờ đó bớt người tranh vé ngày 3/1. Muốn kiểm tra điều này phải biết cả lịch dự định, chiều đi lẫn lý do đổi ngày.",
+        "“Chạy thêm hai chuyến thì chắc dễ mua vé hơn rồi nhỉ?” Nghe có lý, nhưng câu này lại bỏ sót mấy chữ quan trọng nhất. Dễ hơn cho ai? Để phục vụ khách đi lại dịp Tết Dương lịch, Đường sắt Đài Loan bổ sung hai chuyến trên tuyến phía đông, một chuyến từ Đài Đông đi Thụ Lâm ngày 3/1 và một chuyến chiều ngược lại ngày 4/1. Cộng số ghế của cả hai chiều trong hai ngày thì đúng là chở được nhiều khách hơn. Nhưng với người nhất định phải từ Đài Bắc về Đài Đông ngay ngày 3/1, chuyến đi về phía nam hôm sau có trống bao nhiêu chỗ cũng chẳng giúp họ có thêm ghế hôm trước. Mặt khác, nếu nhờ có thêm tàu mà ai đó lùi ngày đi, biết đâu những người đi chuyến cũ lại bớt được một người tranh vé. Muốn biết ai thực sự được lợi thì chỉ đếm số chuyến tăng cường là chưa đủ."
+      ]
+    ]
+  },
+
+  {
     "date": "2026-12-29",
     "title": "徵才廣告上的「五萬元」是什麼意思？",
     "vi": "Mốc 50.000 Đài tệ trong tin tuyển dụng có ý nghĩa gì?",

@@ -24,7 +24,127 @@ fixed25.set("我去車站領回了背包。","Wǒ qù chēzhàn lǐnghuí le bē
 fixed25.set("請問失物招領處在哪裡？","Qǐngwèn shīwù zhāolǐng chù zài nǎlǐ?")
 fixed25.set("忘了打卡可以補打卡嗎？","Wàng le dǎkǎ kěyǐ bǔ dǎkǎ ma?")
 fixed25.set("這門課額滿了，只能先登記候補。","Zhè mén kè émǎn le, zhǐ néng xiān dēngjì hòubǔ.")
+fixed25.set("媽，我到家了。","Mā, wǒ dào jiā le.")
+fixed25.set("我在台東念書。","Wǒ zài Táidōng niànshū.")
+fixed25.set("他昨天回台北了。","Tā zuótiān huí Táiběi le.")
+fixed25.set("這班車開到樹林。","Zhè bān chē kāi dào Shùlín.")
+fixed25.set("我常搭台鐵去上班。","Wǒ cháng dā Táitiě qù shàngbān.")
+fixed25.set("假日會加開兩班車。","Jiàrì huì jiākāi liǎng bān chē.")
+fixed25.set("你幾點出發？","Nǐ jǐ diǎn chūfā?")
+fixed25.set("好啊，一起去！","Hǎo a, yìqǐ qù!")
+fixed25.set("官網上有最新消息。","Guānwǎng shàng yǒu zuì xīn de xiāoxí.")
+fixed25.set("元旦那天我放假。","Yuándàn nà tiān wǒ fàngjià.")
+fixed25.set("連假你要回家嗎？","Liánjià nǐ yào huí jiā ma?")
+fixed25.set("我訂了新自強號的票。","Wǒ dìng le Xīn Zìqiáng Hào de piào.")
+fixed25.set("我可以先訂票嗎？","Wǒ kěyǐ xiān dìngpiào ma?")
+fixed25.set("我去超商領包裹。","Wǒ qù chāoshāng lǐng bāoguǒ.")
+fixed25.set("室友還沒回來。","Shìyǒu hái méi huílái.")
+fixed25.set("他凌晨三點才睡。","Tā língchén sān diǎn cái shuì.")
+fixed25.set("明天零時開賣。","Míngtiān língshí kāimài.")
+fixed25.set("我的手機快沒電了。","Wǒ de shǒujī kuài méi diàn le.")
+fixed25.set("我上網查一下。","Wǒ shàngwǎng chá yíxià.")
+fixed25.set("我晚點打給你。","Wǒ wǎn diǎn dǎ gěi nǐ.")
+fixed25.set("請依照語音指示操作。","Qǐng yīzhào yǔyīn zhǐshì cāozuò.")
+fixed25.set("東線又加開了一班車。","Dōngxiàn yòu jiākāi le yì bān chē.")
+fixed25.set("列車即將進站。","Lièchē jíjiāng jìnzhàn.")
+fixed25.set("這班車開往哪裡？","Zhè bān chē kāiwǎng nǎlǐ?")
+fixed25.set("我們準時抵達車站。","Wǒmen zhǔnshí dǐdá chēzhàn.")
+fixed25.set("我隔天才看到訊息。","Wǒ gétiān cái kàn dào xùnxí.")
+fixed25.set("先看一下時刻表吧。","Xiān kàn yíxià shíkèbiǎo ba.")
+fixed25.set("主管正在開會。","Zhǔguǎn zhèngzài kāihuì.")
+fixed25.set("她把公告轉貼到群組裡。","Tā bǎ gōnggào zhuǎntiē dào qúnzǔ lǐ.")
+fixed25.set("我把照片傳到群組了。","Wǒ bǎ zhàopiàn chuán dào qúnzǔ le.")
+fixed25.set("出門時請順手關燈。","Chūmén shí qǐng shùnshǒu guān dēng.")
+fixed25.set("這雙鞋大小剛剛好。","Zhè shuāng xié dàxiǎo gānggāng hǎo.")
+fixed25.set("兩班車只相差五分鐘。","Liǎng bān chē zhǐ xiāngchā wǔ fēnzhōng.")
+fixed25.set("請逐一核對姓名。","Qǐng zhúyī héduì xìngmíng.")
+fixed25.set("請列出需要的資料。","Qǐng lièchū xūyào de zīliào.")
+fixed25.set("這個辦法聽來不錯。","Zhè ge bànfǎ tīng lái búcuò.")
+fixed25.set("他接任隊長是順理成章的事。","Tā jiērèn duìzhǎng shì shùnlǐchéngzhāng de shì.")
+fixed25.set("這一步不能省略。","Zhè yí bù bù néng shěnglüè.")
+fixed25.set("先處理最要緊的事。","Xiān chǔlǐ zuì yàojǐn de shì.")
+fixed25.set("對我而言，時間更重要。","Duì wǒ ér yán, shíjiān gèng zhòngyào.")
+fixed25.set("週末增開一班公車。","Zhōumò zēngkāi yì bān gōngchē.")
+fixed25.set("我們搭錯方向了。","Wǒmen dā cuò fāngxiàng le.")
+fixed25.set("兩筆費用合在一起算。","Liǎng bǐ fèiyòng hé zài yìqǐ suàn.")
+fixed25.set("增加班次能提升運能。","Zēngjiā bāncì néng tíshēng yùnnéng.")
+fixed25.set("我非得今天走嗎？","Wǒ fēiděi jīntiān zǒu ma?")
+fixed25.set("我得趕回學校上課。","Wǒ děi gǎnhuí xuéxiào shàngkè.")
+fixed25.set("明天我要南下出差。","Míngtiān wǒ yào nánxià chūchāi.")
+fixed25.set("靠窗還有空位嗎？","Kào chuāng hái yǒu kòngwèi ma?")
+fixed25.set("這筆錢補不了經費缺口。","Zhè bǐ qián bǔ bù liǎo jīngfèi quēkǒu.")
+fixed25.set("會議延後半小時。","Huìyì yánhòu bàn xiǎoshí.")
+fixed25.set("說不定還有票。","Shuōbudìng hái yǒu piào.")
+fixed25.set("我一早就起來搶票。","Wǒ yì zǎo jiù qǐlái qiǎngpiào.")
+fixed25.set("新路線讓通勤族受惠。","Xīn lùxiàn ràng tōngqínzú shòuhuì.")
+fixed25.set("現在還很難判斷。","Xiànzài hái hěn nán pànduàn.")
+fixed25.set("再等十分鐘。","Zài děng shí fēnzhōng.")
+fixed25.set("列車五點四十分到站。","Lièchē wǔ diǎn sìshí fēn dào zhàn.")
+fixed25.set("末班車剛開出。","Mòbānchē gāng kāichū.")
+fixed25.set("來回都搭火車。","Láihuí dōu dā huǒchē.")
+fixed25.set("實際人數比預期多。","Shíjì rénshù bǐ yùqī duō.")
+fixed25.set("我用語音電話訂票。","Wǒ yòng yǔyīn diànhuà dìngpiào.")
 const newsWords27=[
+  ["媽","mā","對母親的稱呼。","Mẹ, má","媽，我到家了。","Mẹ ơi, con về rồi.","ㄇㄚ"],
+  ["台東","tái dōng","位於臺灣東南部的地名。","Đài Đông","我在台東念書。","Mình học ở Đài Đông.","ㄊㄞˊ ㄉㄨㄥ"],
+  ["台北","tái běi","位於臺灣北部的地名。","Đài Bắc","他昨天回台北了。","Hôm qua anh ấy về Đài Bắc rồi.","ㄊㄞˊ ㄅㄟˇ"],
+  ["樹林","shù lín","本文指新北市的地名，也是車站名。","Thụ Lâm, tên ga và địa danh ở Tân Bắc","這班車開到樹林。","Chuyến này chạy đến Thụ Lâm.","ㄕㄨˋ ㄌㄧㄣˊ"],
+  ["台鐵","tái tiě","臺灣鐵路公司的簡稱。","Đường sắt Đài Loan","我常搭台鐵去上班。","Tôi thường đi làm bằng tàu của Đường sắt Đài Loan.","ㄊㄞˊ ㄊㄧㄝˇ"],
+  ["加開","jiā kāi","在原有班次之外再安排車次。","Chạy thêm chuyến","假日會加開兩班車。","Ngày nghỉ sẽ có thêm hai chuyến.","ㄐㄧㄚ ㄎㄞ"],
+  ["出發","chū fā","離開原地前往目的地。","Khởi hành","你幾點出發？","Mấy giờ bạn lên đường?","ㄔㄨ ㄈㄚ"],
+  ["啊","a","放在句尾，讓語氣更自然。","Nhé, chứ, đấy… tùy giọng điệu","好啊，一起去！","Ừ, đi cùng nhau nhé!","ㄚ"],
+  ["官網","guān wǎng","機關或公司設立的正式網站。","Trang web chính thức","官網上有最新消息。","Tin mới nhất có trên trang web chính thức.","ㄍㄨㄢ ㄨㄤˇ"],
+  ["元旦","yuán dàn","國曆一月一日。","Ngày đầu năm dương lịch","元旦那天我放假。","Tết Dương lịch mình được nghỉ.","ㄩㄢˊ ㄉㄢˋ"],
+  ["連假","lián jià","連續幾天的假期。","Kỳ nghỉ dài nhiều ngày liền","連假你要回家嗎？","Đợt nghỉ này bạn có về nhà không?","ㄌㄧㄢˊ ㄐㄧㄚˋ"],
+  ["新自強號","xīn zì qiáng hào","台鐵以新型列車行駛的自強號。","Tàu Tự Cường thế hệ mới","我訂了新自強號的票。","Mình đặt vé tàu Tự Cường đời mới rồi.","ㄒㄧㄣ ㄗˋ ㄑㄧㄤˊ ㄏㄠˋ"],
+  ["訂票","dìng piào","事先預訂車票、入場券等。","Đặt vé","我可以先訂票嗎？","Tôi đặt vé trước được không?","ㄉㄧㄥˋ ㄆㄧㄠˋ"],
+  ["超商","chāo shāng","便利商店的簡稱。","Cửa hàng tiện lợi","我去超商領包裹。","Mình ra cửa hàng tiện lợi nhận hàng.","ㄔㄠ ㄕㄤ"],
+  ["室友","shì yǒu","住在同一間房或同一個住處的人。","Bạn cùng phòng","室友還沒回來。","Bạn cùng phòng chưa về.","ㄕˋ ㄧㄡˇ"],
+  ["凌晨","líng chén","午夜過後到天亮前的時段。","Rạng sáng, sau nửa đêm","他凌晨三點才睡。","Ba giờ sáng anh ấy mới ngủ.","ㄌㄧㄥˊ ㄔㄣˊ"],
+  ["零時","líng shí","新的一天剛開始的時刻。","0 giờ, đúng nửa đêm bước sang ngày mới","明天零時開賣。","Đúng 0 giờ ngày mai bắt đầu mở bán.","ㄌㄧㄥˊ ㄕˊ"],
+  ["手機","shǒu jī","可隨身攜帶的電話。","Điện thoại di động","我的手機快沒電了。","Điện thoại mình sắp hết pin.","ㄕㄡˇ ㄐㄧ"],
+  ["上網","shàng wǎng","連上網際網路。","Lên mạng","我上網查一下。","Để mình lên mạng xem thử.","ㄕㄤˋ ㄨㄤˇ"],
+  ["打","dǎ","這裡指撥電話。","Gọi điện","我晚點打給你。","Lát nữa mình gọi cho bạn.","ㄉㄚˇ"],
+  ["語音","yǔ yīn","以說話的聲音傳遞訊息。","Giọng nói, lời thoại ghi âm","請依照語音指示操作。","Vui lòng làm theo hướng dẫn bằng giọng nói.","ㄩˇ ㄧㄣ"],
+  ["東線","dōng xiàn","本文指行經臺灣東部的鐵路線。","Tuyến đường sắt phía đông","東線又加開了一班車。","Tuyến phía đông lại có thêm một chuyến tàu.","ㄉㄨㄥ ㄒㄧㄢˋ"],
+  ["列車","liè chē","在軌道上行駛的火車等車輛。","Đoàn tàu","列車即將進站。","Tàu sắp vào ga.","ㄌㄧㄝˋ ㄔㄜ"],
+  ["開往","kāi wǎng","朝某個目的地行駛。","Chạy đến, đi về hướng","這班車開往哪裡？","Chuyến này đi đâu vậy?","ㄎㄞ ㄨㄤˇ"],
+  ["抵達","dǐ dá","到達某個地方。","Đến nơi, tới","我們準時抵達車站。","Chúng tôi đến ga đúng giờ.","ㄉㄧˇ ㄉㄚˊ"],
+  ["隔天","gé tiān","某一天的下一天。","Hôm sau","我隔天才看到訊息。","Mãi hôm sau mình mới đọc được tin nhắn.","ㄍㄜˊ ㄊㄧㄢ"],
+  ["時刻表","shí kè biǎo","列出各班車到站或發車時間的表。","Bảng giờ tàu xe","先看一下時刻表吧。","Xem lịch tàu trước đã nhé.","ㄕˊ ㄎㄜˋ ㄅㄧㄠˇ"],
+  ["開會","kāi huì","一起討論事情。","Họp","主管正在開會。","Quản lý đang họp.","ㄎㄞ ㄏㄨㄟˋ"],
+  ["轉貼","zhuǎn tiē","把別處看到的內容貼到另一處。","Chia sẻ lại bài đăng","她把公告轉貼到群組裡。","Cô ấy chia sẻ thông báo vào nhóm chat.","ㄓㄨㄢˇ ㄊㄧㄝ"],
+  ["群組","qún zǔ","通訊軟體中多人交流的空間。","Nhóm trò chuyện","我把照片傳到群組了。","Mình gửi ảnh vào nhóm rồi.","ㄑㄩㄣˊ ㄗㄨˇ"],
+  ["順手","shùn shǒu","做某件事時順便做另一件事。","Tiện tay, tiện thể","出門時請順手關燈。","Lúc ra ngoài nhớ tiện tay tắt đèn nhé.","ㄕㄨㄣˋ ㄕㄡˇ"],
+  ["剛剛好","gāng gāng hǎo","恰到好處，沒有多也沒有少。","Vừa khéo, vừa đẹp","這雙鞋大小剛剛好。","Đôi giày này vừa khít chân.","ㄍㄤ ㄍㄤ ㄏㄠˇ"],
+  ["相差","xiāng chā","兩者之間有一段差距。","Chênh nhau, cách nhau","兩班車只相差五分鐘。","Hai chuyến chỉ cách nhau năm phút.","ㄒㄧㄤ ㄔㄚ"],
+  ["逐一","zhú yī","按照順序一個一個地做。","Lần lượt từng cái một","請逐一核對姓名。","Hãy kiểm tra lần lượt từng họ tên.","ㄓㄨˊ ㄧ"],
+  ["列出","liè chū","把各項內容寫出來。","Liệt kê","請列出需要的資料。","Vui lòng liệt kê những thông tin cần thiết.","ㄌㄧㄝˋ ㄔㄨ"],
+  ["聽來","tīng lái","聽了之後給人的感覺。","Nghe có vẻ","這個辦法聽來不錯。","Cách này nghe có vẻ hay đấy.","ㄊㄧㄥ ㄌㄞˊ"],
+  ["順理成章","shùn lǐ chéng zhāng","事情合乎道理，自然就有這樣的結果。","Hợp lẽ, nghe có vẻ đương nhiên","他接任隊長是順理成章的事。","Việc anh ấy tiếp quản vị trí đội trưởng là điều dễ hiểu.","ㄕㄨㄣˋ ㄌㄧˇ ㄔㄥˊ ㄓㄤ"],
+  ["省略","shěng lüè","略去部分內容。","Lược bỏ, bỏ qua","這一步不能省略。","Không thể bỏ qua bước này.","ㄕㄥˇ ㄌㄩㄝˋ"],
+  ["要緊","yào jǐn","重要，不能忽略。","Quan trọng, hệ trọng","先處理最要緊的事。","Cứ giải quyết việc quan trọng nhất trước.","ㄧㄠˋ ㄐㄧㄣˇ"],
+  ["而言","ér yán","接在對象後，表示從該角度來說。","Xét từ góc độ của ai đó","對我而言，時間更重要。","Với tôi, thời gian quan trọng hơn.","ㄦˊ ㄧㄢˊ"],
+  ["增開","zēng kāi","額外增加班次。","Bổ sung chuyến","週末增開一班公車。","Cuối tuần có thêm một chuyến xe buýt.","ㄗㄥ ㄎㄞ"],
+  ["方向","fāng xiàng","行進的方位。","Hướng đi, chiều đi","我們搭錯方向了。","Mình lên nhầm chiều rồi.","ㄈㄤ ㄒㄧㄤˋ"],
+  ["合在一起","hé zài yì qǐ","把分開的部分放在一塊。","Gộp chung lại","兩筆費用合在一起算。","Hai khoản này cứ tính gộp lại.","ㄏㄜˊ ㄗㄞˋ ㄧˋ ㄑㄧˇ"],
+  ["運能","yùn néng","交通工具在一定時間內能載運的人數或貨量。","Năng lực vận chuyển","增加班次能提升運能。","Tăng số chuyến giúp chở được nhiều khách hơn.","ㄩㄣˋ ㄋㄥˊ"],
+  ["非得","fēi děi","一定要，沒有別的選擇。","Nhất định phải, buộc phải","我非得今天走嗎？","Tôi nhất thiết phải đi hôm nay sao?","ㄈㄟ ㄉㄟˇ"],
+  ["趕回","gǎn huí","為了及時到達而急忙返回。","Vội về cho kịp","我得趕回學校上課。","Mình phải về trường cho kịp giờ học.","ㄍㄢˇ ㄏㄨㄟˊ"],
+  ["南下","nán xià","往南方去。","Đi về phía nam","明天我要南下出差。","Mai tôi vào phía nam công tác.","ㄋㄢˊ ㄒㄧㄚˋ"],
+  ["空位","kòng wèi","沒有人坐的位子。","Chỗ trống, ghế trống","靠窗還有空位嗎？","Còn ghế trống cạnh cửa sổ không ạ?","ㄎㄨㄥˋ ㄨㄟˋ"],
+  ["缺口","quē kǒu","需要的數量和現有數量之間的差額。","Phần còn thiếu so với nhu cầu","這筆錢補不了經費缺口。","Khoản tiền này chưa đủ bù phần kinh phí còn thiếu.","ㄑㄩㄝ ㄎㄡˇ"],
+  ["延後","yán hòu","把時間往後移。","Lùi lại, dời sang lúc muộn hơn","會議延後半小時。","Cuộc họp lùi lại nửa tiếng.","ㄧㄢˊ ㄏㄡˋ"],
+  ["說不定","shuō bu dìng","表示有這種可能，但不能確定。","Biết đâu, có khi","說不定還有票。","Biết đâu vẫn còn vé.","ㄕㄨㄛ ˙ㄅㄨ ㄉㄧㄥˋ"],
+  ["搶票","qiǎng piào","許多人同時爭著買有限的票。","Tranh nhau mua vé, săn vé","我一早就起來搶票。","Mình dậy sớm để săn vé.","ㄑㄧㄤˇ ㄆㄧㄠˋ"],
+  ["受惠","shòu huì","從某項措施中得到好處。","Được hưởng lợi","新路線讓通勤族受惠。","Tuyến mới giúp người đi làm hằng ngày đi lại thuận tiện hơn.","ㄕㄡˋ ㄏㄨㄟˋ"],
+  ["判斷","pàn duàn","根據資料或情況做出決定。","Nhận định, đánh giá","現在還很難判斷。","Lúc này vẫn khó mà đánh giá được.","ㄆㄢˋ ㄉㄨㄢˋ"],
+  ["十分鐘","shí fēn zhōng","相當於六百秒的時間。","Mười phút","再等十分鐘。","Đợi thêm mười phút nữa nhé.","ㄕˊ ㄈㄣ ㄓㄨㄥ"],
+  ["四十分","sì shí fēn","用在鐘點後，表示過了四十分鐘。","Bốn mươi phút, khi đọc giờ","列車五點四十分到站。","Tàu đến ga lúc 5 giờ 40.","ㄙˋ ㄕˊ ㄈㄣ"],
+  ["開出","kāi chū","車輛從車站出發。","Rời ga, xuất bến","末班車剛開出。","Chuyến cuối vừa rời ga.","ㄎㄞ ㄔㄨ"],
+  ["來回","lái huí","去和回兩個方向。","Cả chiều đi lẫn chiều về","來回都搭火車。","Cả đi lẫn về mình đều đi tàu.","ㄌㄞˊ ㄏㄨㄟˊ"],
+  ["實際","shí jì","真實的情況。","Thực tế, trên thực tế","實際人數比預期多。","Số người thực tế đông hơn dự kiến.","ㄕˊ ㄐㄧˋ"],
+  ["語音電話","yǔ yīn diàn huà","這裡指撥電話後依自動語音提示操作的服務。","Tổng đài điện thoại tự động","我用語音電話訂票。","Mình đặt vé qua tổng đài tự động.","ㄩˇ ㄧㄣ ㄉㄧㄢˋ ㄏㄨㄚˋ"],
   ["通勤族","tōng qín zú","每天往返住處和工作地點的一群人。","Những người thường xuyên đi từ nhà đến chỗ làm rồi về","不少通勤族搭捷運上班。","Nhiều người đi làm hằng ngày bằng tàu điện ngầm.","ㄊㄨㄥ ㄑㄧㄣˊ ㄗㄨˊ"],
   ["通勤","tōng qín","固定往返住家與工作地點。","Đi lại giữa nhà và nơi làm việc","我每天通勤要花一個小時。","Mỗi ngày mình mất một tiếng đi lại giữa nhà và chỗ làm.","ㄊㄨㄥ ㄑㄧㄣˊ"],
   ["雨傘","yǔ sǎn","下雨時用來遮雨的傘。","Ô, dù che mưa","出門記得帶雨傘。","Ra ngoài nhớ mang ô nhé.","ㄩˇ ㄙㄢˇ"],
