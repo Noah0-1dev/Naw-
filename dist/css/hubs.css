@@ -133,3 +133,8 @@ html body #app .nawHub .learner .pet7{height:86px;pointer-events:none}
 }
 html body[data-layout] main #app>section.nawHub{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
 html body[data-layout=classic] main #app>section.nawHub{padding:12px!important;background:var(--surface)!important}
+
+.profileHub .shareNaw{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;text-align:center;padding:14px 4px}
+.profileHub .shareNaw img{max-width:100%;height:auto;margin:auto;border-radius:10px;background:white;filter:none}
+.profileHub .shareNaw a{color:inherit;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;font-size:15px}
+.profileHub .shareNaw [role=status]:empty{display:none}
