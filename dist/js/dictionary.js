@@ -26,18 +26,49 @@ function dBuild(){
  for(const [z,r] of quickVI)add(z,r.p,r.v,r.b,'',-10000)
 }
 function dLaunch(){return '<button class="open20" onclick="dOpen()"><b>字</b><strong>'+dTitle[L20()]+'</strong><span>漢字 · Pinyin　›</span></button>'}
-function dOpen(){dFrom=mode==='extras'||lang9&&view9===4?-4:mode==='v20'?page20:mode==='learn'||lang9&&view9===2?-2:-1;hub20(15)}
-function dBack(){if(dFrom===-4)return tab30(4);if(dFrom<0){if(lang9)go9(dFrom===-2?2:0);else go(dFrom===-2?'learn':'home')}else hub20(dFrom)}
+function lessonDictionary(){
+ if($('lessonLookup'))return
+ const dialog=document.createElement('dialog')
+ dialog.id='lessonLookup'
+ dialog.setAttribute('aria-label',dTitle[L20()])
+ dialog.innerHTML='<div class="u20"><div class="lookupReturn"><button type="button" autofocus>← '+
+  text30('Trở lại bài','Back to lesson','Kembali ke pelajaran','学習に戻る','返回練習')+'</button></div>'+dView()+'</div>'
+ const y=window.scrollY
+ dialog.querySelector('button').onclick=()=>dialog.close()
+ dialog.onclose=()=>{
+  clearTimeout(dTimer)
+  pending32?.abort()
+  window.speechSynthesis?.cancel()
+  dialog.remove()
+  window.scrollTo({top:y,behavior:'instant'})
+ }
+ document.body.append(dialog)
+ dialog.showModal()
+ dResults()
+}
+function clearLookup(){
+ const field=$('dFind')
+ field.value=''
+ field.dispatchEvent(new Event('input'))
+ clearTimeout(dTimer)
+ dResults()
+ field.focus()
+}
+function dOpen(){
+ if(['practice','quiz','match','cards','spaced','path10','previewUnit','setupMenu'].includes(mode)||
+    (mode==='home'&&session9))return lessonDictionary()
+ dFrom=mode==='testMenu'||(mode==='home'&&lang9&&view9===6)?-3:mode==='extras'||lang9&&view9===4?-4:mode==='v20'?page20:mode==='learn'||lang9&&view9===2?-2:-1;hub20(15)}
+function dBack(){if(dFrom===-3)return tab30(3);if(dFrom===-4)return tab30(4);if(dFrom<0){if(lang9)go9(dFrom===-2?2:0);else go(dFrom===-2?'learn':'home')}else hub20(dFrom)}
 function dView(){
  dBuild()
- if(!data20)fetch20().then(()=>{if(mode==='v20'&&page20===15){dBuild();dResults()}})
- return `<section class="dict"><div class="lookupPanel"><div class="hubTitle"><h2>${dTitle[L20()]}</h2><span lang="zh-TW">字典</span></div>${directionPicker()}<form onsubmit="event.preventDefault();submit32()"><textarea rows="2" id="dFind" aria-label="${dTitle[L20()]}" placeholder="${local20('Nhập từ, Pinyin hoặc câu Trung / Việt','輸入中文、越南文或拼音','Enter a word, Pinyin or a Chinese sentence')}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="1500" onkeydown="if(event.key==='Enter'&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){event.preventDefault();submit32()}" oncompositionend="this.dispatchEvent(new Event('input'))" oninput="if(event.isComposing)return;pending32?.abort();dQuery=this.value;dCap=10;dChosen='';clearTimeout(dTimer);$('dOutput').innerHTML='';dTimer=setTimeout(dResults,240)">${escapeText(dQuery)}</textarea><button>${T20(18)}</button></form><label class="lookupConsent"><input id="ask33" type="checkbox" style="flex:none;width:20px;height:20px;min-width:20px;padding:0">${local20('Cho phép gửi nội dung chưa có bản dịch tới Google hoặc MyMemory khi bấm Tra.','按下搜尋時，允許將未收錄的內容傳給 Google 或 MyMemory 翻譯。','Allow Google or MyMemory translation of missing results on Search.')}</label></div><div id="dOutput" aria-live="polite"></div></section>`
+ if(!data20)fetch20().then(()=>{if($('dFind')){dBuild();dResults()}})
+ return `<section class="dict"><div class="lookupPanel"><div class="hubTitle"><h2>${dTitle[L20()]}</h2><button type="button" class="clearLookup" onclick="clearLookup()">× ${text30('Xóa','Clear','Hapus','クリア','清除')}</button></div>${directionPicker()}<form onsubmit="event.preventDefault();submit32()"><textarea rows="2" id="dFind" aria-label="${dTitle[L20()]}" placeholder="${local20('Nhập từ, Pinyin hoặc câu Trung / Việt','輸入中文、越南文或拼音','Enter a word, Pinyin or a Chinese sentence')}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="1500" onkeydown="if(event.key==='Enter'&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){event.preventDefault();submit32()}" oncompositionend="this.dispatchEvent(new Event('input'))" oninput="if(event.isComposing)return;pending32?.abort();dQuery=this.value;dCap=10;dChosen='';clearTimeout(dTimer);$('dOutput').innerHTML='';dTimer=setTimeout(dResults,240)">${escapeText(dQuery)}</textarea><button>${T20(18)}</button></form><label class="lookupConsent"><input id="ask33" type="checkbox" style="flex:none;width:20px;height:20px;min-width:20px;padding:0">${local20('Cho phép gửi nội dung chưa có bản dịch tới Google hoặc MyMemory khi bấm Tra.','按下搜尋時，允許將未收錄的內容傳給 Google 或 MyMemory 翻譯。','Allow Google or MyMemory translation of missing results on Search.')}</label></div><div id="dOutput" aria-live="polite"></div></section>`
 }
 function dPick(i,keep=false){
  let r=dList[i];if(!r)return
  dChosen=r.z; if(!keep)dQuery=r.z;dRecent=[r.z,...dRecent.filter(x=>x!==r.z)].slice(0,8)
  try{nawStore().setItem('hua-dict',JSON.stringify(dRecent))}catch{}
- $('dFind').value=dQuery;$('dFind').blur();dResults();load27('dOutput',r.z);window.scrollTo(0,0)
+ $('dFind').value=dQuery;$('dFind').blur();dResults();load27('dOutput',r.z);if($('lessonLookup'))$('lessonLookup').scrollTop=0;else window.scrollTo(0,0)
 }
 function dChip(z){let i=dList.findIndex(r=>r.z===z);return i<0?'':`<button onclick="dPick(${i})">${escapeText(z)}</button>`}
 function dRank(r,q){

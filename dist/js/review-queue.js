@@ -60,10 +60,14 @@ function reviewCard(id){
 function openReview(){
  const d=$('reviewQueue'),log=reviewLog(),ids=reviewList(),today=date(0)
  const queue=ids.filter(id=>log[id].due<=today)
- let total=0,locked=0,missing=0
+ let correct=0,total=0,locked=0,missing=0
  const e=escapeText
  const top='<div class="row"><strong>'+reviewTitle()+'</strong><button class="exit29" onclick="this.closest(\'dialog\').close()">'+exit29('close')+'</button></div>'
  d.onclose=()=>{window.speechSynthesis?.cancel();render()}
+ function counts(){
+  return '<div class="reviewCounts" aria-live="polite"><span>✓ '+text30('Đúng','Correct','Benar','正解','答對')+' · '+correct+
+   '</span><span>✗ '+text30('Cần ôn','To review','Perlu diulang','要復習','待複習')+' · '+(total-correct)+'</span></div>'
+ }
  function draw(){
   let card
   while(queue.length){
@@ -74,7 +78,7 @@ function openReview(){
   }
   if(!queue.length){
    const future=reviewList().filter(id=>log[id].due>today)
-   d.innerHTML=top+'<p>'+text30('Đã ôn','Reviewed','Selesai','復習済み','已複習')+' · '+total+'</p>'+
+   d.innerHTML=top+counts()+'<p>'+text30('Đã ôn','Reviewed','Selesai','復習済み','已複習')+' · '+total+'</p>'+
     (missing?'<p>'+text30('Không tìm thấy câu gốc','Unavailable items','Tidak tersedia','元の問題なし','找不到原題')+' · '+missing+'</p>':'')+
     (locked?'<p>'+text30('Mở 口語 và xác nhận tuổi để ôn nhóm nhạy cảm.','Confirm your age in Speak first.','Konfirmasi usia di Lisan.','会話で年齢を確認してください。','請先在口語確認年齡。')+'</p>':'')+
     '<p>'+text30('Lịch ôn sau mỗi lần nhớ đúng','Review intervals','Jarak pengulangan','復習間隔','複習間隔')+' · 1 → 3 → 7 → 14 → 30 '+text30('ngày','days','hari','日','天')+'</p>'+
@@ -83,7 +87,7 @@ function openReview(){
    return
   }
   const id=queue[0]
-  d.innerHTML=top+'<progress value="'+total+'" max="'+(total+queue.length)+'"></progress>'+
+  d.innerHTML=top+counts()+'<progress value="'+total+'" max="'+(total+queue.length)+'"></progress>'+
    (card.body?'<article lang="zh-TW">'+e(card.body)+'</article>':'')+
    (card.audio?'<button data-hear>▷ '+T20(21)+'</button><p role="status"></p><details><summary>文字</summary>'+e(card.q)+'</details>':'<h3>'+e(card.q)+'</h3>')+
    card.opts.map((o,n)=>'<button class="review-option">'+String.fromCharCode(65+n)+' · '+e(o)+'</button>').join('')+
@@ -95,16 +99,23 @@ function openReview(){
    if(b.disabled)return
    const ok=card.opts[i]===card.key
    buttons.forEach((el,j)=>{el.disabled=true;if(card.opts[j]===card.key)el.prepend('✓ ');else if(j===i)el.prepend('✗ ')})
-   if(ok)delete state.wrong[id]
+   if(ok){correct++;delete state.wrong[id]}
    reviewUpdate(id,ok)
    total++
+   d.querySelector('progress').value=total
+   d.querySelector('.reviewCounts').outerHTML=counts()
+   buttons.forEach((el,j)=>{
+    if(card.opts[j]===card.key)el.dataset.grade='right'
+    else if(j===i)el.dataset.grade='miss'
+   })
    const result=d.querySelector('.review-result')
    result.innerHTML='<b>'+(ok?'✓ ':'✗ ')+e(card.key)+'</b><p>'+e(card.note||'')+'</p><p>'+
     (log[id]?text30('Ôn lại','Next review','Ulangi','次の復習','下次複習')+' · '+e(log[id].due):'✓ '+text30('Hoàn thành','Completed','Selesai','完了','完成'))+
     '</p><button class="next">'+(queue.length===1?text30('Kết quả','Results','Hasil','結果','結果'):text30('Tiếp','Next','Lanjut','次へ','下一題'))+' →</button>'
    const next=result.querySelector('button')
    next.onclick=()=>{queue.shift();draw()}
-   next.focus()
+   next.focus({preventScroll:true})
+   result.scrollIntoView({block:'nearest'})
   })
  }
  draw()

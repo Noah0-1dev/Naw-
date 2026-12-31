@@ -4,8 +4,8 @@ function dock21(idx){
  return navItems.map(([k,t,d],j)=>'<button '+(idx===j?'class="active" aria-current="page"':'')+' onclick="tab30('+j+')">'+lineIcon(j===1?navItems[2][2]:j===2?'M4 16L16 4L20 8L8 20H4ZM13 7L17 11M13 20H21':d)+label30(j)+'</button>').join('')
 }
 function tab30(j){
- if(mode==="home"&&session9)session9=null
  if(j===1){if(mode==='v20'&&page20===15)return;return dOpen()}
+ if(mode==="home"&&session9)session9=null
  if(lang9)return go9([0,1,2,6,4][j])
  navigate(navItems[j][0])
 }

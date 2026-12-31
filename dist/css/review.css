@@ -10,3 +10,10 @@ html body dialog#deck23{color:var(--ink);background:var(--surface);max-height:82
 #deck23 .readas{font-size:18px;color:var(--brand)}
 #deck23 .meaning{font-size:19px}
 html body #save23[aria-pressed=true],html body #keep23[aria-pressed=true]{background:#ccefe1;color:#114636}
+
+#reviewQueue .reviewCounts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+#reviewQueue .reviewCounts span{flex:auto;text-align:center;padding:8px;font-weight:700;border-radius:12px}
+#reviewQueue .reviewCounts span:first-child,html body #reviewQueue .review-option[data-grade=right]{background:#daf5e7!important;color:#13573b!important}
+#reviewQueue .reviewCounts span:last-child,html body #reviewQueue .review-option[data-grade=miss]{background:#ffebe0!important;color:#8c3817!important}
+#reviewQueue progress{accent-color:var(--brand)}
+#reviewQueue .review-result{scroll-margin-top:78px}

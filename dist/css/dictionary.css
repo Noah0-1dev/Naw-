@@ -26,3 +26,17 @@
 #app .dict .entry h4{margin:18px 0 8px;line-height:1.5}
 @media(max-width:520px){#app .dict .lookupPanel{padding:16px 12px}
 #app .dict #dFind{padding:10px 8px;font-size:16px}}
+
+html body dialog#lessonLookup{
+ box-sizing:border-box;width:min(96vw,680px);max-height:89dvh;margin:auto;
+ background:var(--surface);color:var(--ink);padding:0 14px 18px;
+ border:1px solid var(--border);border-radius:20px;overflow:auto;overscroll-behavior:contain
+}
+#lessonLookup::backdrop{background:#10182988}
+#lessonLookup .lookupReturn{position:sticky;top:0;z-index:5;background:var(--surface);padding:10px 0}
+#lessonLookup .u20{padding:0;margin:0;overflow:visible}
+#lessonLookup .lookupReturn button,html body .dict .lookupPanel .clearLookup{
+ min-height:44px;padding:7px 13px;border-radius:12px;border:1px solid var(--border);
+ background:var(--surface)!important;color:var(--ink)!important;width:auto;flex:none;font-size:15px
+}
+.dict .lookupPanel .hubTitle{flex-wrap:wrap;gap:5px}
