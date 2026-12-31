@@ -16,32 +16,92 @@ const tutorInstruction=[
  'Return plain text, no Markdown. Use four short lines labelled 繁中, Pinyin (tone marks), Tiếng Việt, Ghi chú (in Vietnamese).',
  'For the note explain a useful phrase or grammar point in context. Add a short everyday example with Pinyin and Vietnamese. If ambiguous give alternatives. Do not claim official exam grading.'
 ].join(' ')
-async function reserveTutor(bucket,id){
- const now=Date.now(),day=new Date(now+28800000).toISOString().slice(0,10)
- // Single compare-and-swap object. Only counts and last request times are retained.
- const key='quota/gemini.json',user='u:'+id
- for(let n=0;n<3;n++){
-  const prev=await bucket.get(key)
-  const prior=prev&&await prev.json()
-  const record=prior?.day===day?prior:{day,total:0,users:{}}
-  const who=record.users[user]||{count:0,last:0}
-  if(record.total>=50||who.count>=10)return 'daily'
-  if(now-who.last<5000)return 'slow'
-  record.users[user]={count:who.count+1,last:now}
-  record.total++
-  if(await bucket.put(key,JSON.stringify(record),{onlyIf:prev?{etagMatches:prev.etag}:{etagDoesNotMatch:'*'}}))return ''
+// Keep policy and quota in the same conditional write. A revoked grant cannot
+// win a race against an admission based on an older policy.
+const quotaKey='quota/gemini.json'
+const roles=['member','student','vip']
+const emailOf=req=>(req.headers.get('oai-authenticated-user-email')||'').trim().toLowerCase()
+const ownerOf=env=>(env.NAW_TUTOR_EMAIL||'').trim().toLowerCase()
+const validEmail=email=>email.length<=254&&/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email)
+const validLimit=(n,max)=>Number.isInteger(n)&&n>=1&&n<=max
+function normalizeQuota(record,now){
+ const day=new Date(now+28800000).toISOString().slice(0,10)
+ if(record.day!==day)Object.assign(record,{day,total:0,users:{}})
+ record.policy??={enabled:true,limit:50,ownerLimit:10,version:0,entries:{}}
+ return record
+}
+function accessView(record,env,id,email,now){
+ const p=record.policy,admin=email===ownerOf(env)&&!!email
+ const member=p.entries[email]
+ const expired=!!member?.until&&member.until<=now
+ const state=admin?'admin':!member?'none':member.pending?'pending':expired?'expired':member.id&&member.id!==id?'none':'granted'
+ const used=uid=>record.users['u:'+uid]?.count||0
+ const limit=admin?p.ownerLimit:state==='granted'?member.limit:0
+ const enabled=!!(p.enabled&&env.GEMINI_API_KEY&&ownerOf(env))
+ const view={state,enabled,allowed:enabled&&limit>0,limit,used:used(id),until:member?.until||0}
+ if(admin)Object.assign(view,{version:p.version,enabledSetting:p.enabled,total:record.total,cap:p.limit,
+  entries:Object.entries(p.entries).map(([address,row])=>({
+   email:address,role:row.role,limit:row.limit,until:row.until,pending:!!row.pending,
+   expired:!!row.until&&row.until<=now,used:row.id?used(row.id):0
+  }))})
+ return view
+}
+async function tutorAccess(req,env,id,action,data={}){
+ const email=emailOf(req),admin=email===ownerOf(env)
+ if(!id||!validEmail(email))return reply(401)
+ if(!admin&&!['read','request','use'].includes(action))return reply(403)
+ for(let attempt=0;attempt<4;attempt++){
+  const prev=await env.BUCKET.get(quotaKey)
+  const now=Date.now(),record=normalizeQuota(prev?await prev.json():{},now)
+  const p=record.policy,list=p.entries
+  if(action==='read')return reply(200,accessView(record,env,id,email,now))
+  if(action==='use'){
+   const entry=list[email],user='u:'+id
+   if(!p.enabled||!ownerOf(env)||!env.GEMINI_API_KEY||(!admin&&(!entry||entry.pending||entry.until&&entry.until<=now||entry.id&&entry.id!==id)))return reply(503,{error:'disabled'})
+   const who=record.users[user]||{count:0,last:0}
+   if(record.total>=p.limit||who.count>=(admin?p.ownerLimit:entry.limit))return reply(429,{error:'daily'})
+   if(now-who.last<5000)return reply(429,{error:'slow'})
+   if(!admin&&!entry.id)entry.id=id
+   record.users[user]={count:who.count+1,last:now}
+   record.total++
+  }else if(action==='request'){
+   if(admin||data.adultConsent!==true)return reply(403)
+   const old=list[email]
+   if(old?.id&&old.id!==id)return reply(403)
+   if(old&&(old.pending||!old.until||old.until>now))return reply(200,accessView(record,env,id,email,now))
+   if(!old&&Object.keys(list).length>=1000)return reply(429)
+   list[email]={pending:true,id}
+   p.version++
+  }else{
+   if(data.version!==p.version)return reply(409)
+   if(action==='settings'){
+    if(typeof data.enabled!=='boolean'||!validLimit(data.cap,10000)||!validLimit(data.ownerLimit,1000))return reply(400)
+    Object.assign(p,{enabled:data.enabled,limit:data.cap,ownerLimit:data.ownerLimit})
+   }else{
+    const address=typeof data.email==='string'?data.email.trim().toLowerCase():''
+    if(!validEmail(address)||address===ownerOf(env))return reply(400)
+    if(action==='remove')delete list[address]
+    else if(action==='grant'){
+     const old=list[address]
+     if(!old&&Object.keys(list).length>=1000)return reply(429)
+     if(!roles.includes(data.role)||!validLimit(data.limit,1000)||![0,7,30,'keep'].includes(data.days))return reply(400)
+     if(data.days==='keep'&&(!old||old.pending||old.until&&old.until<=now))return reply(400)
+     list[address]={id:old?.id||'',role:data.role,limit:data.limit,until:data.days==='keep'?old.until:data.days?now+data.days*86400000:0}
+    }else return reply(400)
+   }
+   p.version++
+  }
+  if(await env.BUCKET.put(quotaKey,JSON.stringify(record),{onlyIf:prev?{etagMatches:prev.etag}:{etagDoesNotMatch:'*'}}))
+   return action==='use'?null:reply(200,accessView(record,env,id,email,now))
  }
- return 'slow'
+ return reply(429,{error:'slow'})
 }
-function tutorEnabled(env,id,req){
- const email=req.headers.get('oai-authenticated-user-email')?.trim().toLowerCase()
- return !!(id&&email&&env.GEMINI_API_KEY&&env.NAW_TUTOR_EMAIL===email)
-}
-async function tutorResponse(req,env,id){
- if(req.method!=='POST')return reply(405)
+async function tutorResponse(req,env,id,manage=false){
  if(!id)return reply(401)
+ if(manage&&req.method==='GET')return tutorAccess(req,env,id,'read')
+ if(req.method!=='POST')return reply(405)
  if(req.headers.get('origin')!==new URL(req.url).origin||req.headers.get('content-type')!=='application/json')return reply(403)
- if(!tutorEnabled(env,id,req))return reply(503,{error:'disabled'})
+ if(!manage&&!env.GEMINI_API_KEY)return reply(503,{error:'disabled'})
  if(!req.body||Number(req.headers.get('content-length'))>4096)return reply(413)
  let payload
  try{
@@ -56,11 +116,15 @@ async function tutorResponse(req,env,id){
   }
   payload=JSON.parse(body+decoder.decode())
  }catch{return reply(400)}
+ if(manage){
+  if(!['grant','settings','request','remove'].includes(payload?.action))return reply(400)
+  return tutorAccess(req,env,id,payload.action,payload)
+ }
  if(payload?.adultConsent!==true)return reply(403)
  const text=typeof payload.text==='string'?payload.text.trim():''
  if(!text||text.length>400)return reply(400)
- const reason=await reserveTutor(env.BUCKET,id)
- if(reason)return reply(429,{error:reason})
+ const denied=await tutorAccess(req,env,id,'use')
+ if(denied)return denied
  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),18000)
  try{
   const res=await fetch(geminiURL,{method:'POST',signal:ctrl.signal,redirect:'error',
@@ -81,6 +145,7 @@ export default {async fetch(req,env){
  const id=req.headers.get('oai-authenticated-user-id')||''
  const key='progress/'+encodeURIComponent(id)+'.json'
  try{
+ if(path==='/api/tutor-access')return await tutorResponse(req,env,id,true)
  if(path==='/api/tutor')return await tutorResponse(req,env,id)
  if(path==='/api/progress'){
   if(!id)return reply(401)
@@ -105,7 +170,16 @@ export default {async fetch(req,env){
  if(path==='/offline.html')return new Response(req.method==='HEAD'?null:stream,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}})
  if(type!=='text/html')return new Response(req.method==='HEAD'?null:stream,{headers:{'Content-Type':type,'Cache-Control':'public,max-age=0,must-revalidate','X-Content-Type-Options':'nosniff'}})
  const obj=id?await env.BUCKET.get(key):null
- const data={id,tutor:tutorEnabled(env,id,req),email:req.headers.get('oai-authenticated-user-email')||'',etag:obj?.etag||'',values:obj?await obj.json():{}}
+ const admin=!!(id&&emailOf(req)&&ownerOf(env)===emailOf(req))
+ let tutor=false
+ if(id&&env.GEMINI_API_KEY&&validEmail(emailOf(req))){
+  try{
+   const quota=await env.BUCKET.get(quotaKey),now=Date.now()
+   const record=normalizeQuota(quota?await quota.json():{},now)
+   tutor=accessView(record,env,id,emailOf(req),now).allowed
+  }catch{} // Unavailable AI must not block the learner's account.
+ }
+ const data={id,tutor,admin,email:req.headers.get('oai-authenticated-user-email')||'',etag:obj?.etag||'',values:obj?await obj.json():{}}
  const html=(await new Response(stream).text()).replace('content="NAW_BOOT"','content="'+encoded(data)+'"')
  return new Response(req.method==='HEAD'?null:html,{headers:{...headers,'Content-Type':'text/html; charset=utf-8'}})
  }catch{

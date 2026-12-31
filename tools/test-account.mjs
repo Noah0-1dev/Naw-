@@ -93,3 +93,86 @@ console.log('OK guest, two identities, stale write, cross-account, assets')
   console.log('OK Gemini simulated response, disabled state, user consent, quotas, redaction')
  }finally{globalThis.fetch=original}
 }
+
+// Exercise the real Worker routes against an isolated in-memory R2 binding.
+{
+ const db=new Map()
+ const env={NAW_TUTOR_EMAIL:'owner@example.org',GEMINI_API_KEY:crypto.randomUUID(),BUCKET:{
+  get:k=>db.get(k),
+  put(k,v,{onlyIf}){
+   if(onlyIf.etagMatches!==db.get(k)?.etag)return null
+   const next={etag:crypto.randomUUID(),json:()=>JSON.parse(v)}
+   db.set(k,next);return next
+  }
+ }}
+ const real=globalThis.fetch,clock=Date.now
+ let now=Date.parse('2027-01-01T15:59:00Z'),calls=0
+ Date.now=()=>now
+ globalThis.fetch=async()=>{calls++;return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:'ok'}]}}]})}
+ const callAI=async(who,body,status=200,path='/api/tutor-access',email=who,site=origin)=>{
+  const res=await app.fetch(new Request(origin+path,{method:body?'POST':'GET',headers:{
+   origin:site,'content-type':'application/json','oai-authenticated-user-id':who,
+   'oai-authenticated-user-email':email+'@example.org'},body:body&&JSON.stringify(body)}),env)
+  assert.equal(res.status,status,who+' '+path+' '+body?.action)
+  assert.match(res.headers.get('cache-control'),/no-store/)
+  const data=await res.json()
+  assert(!JSON.stringify(data).includes(env.GEMINI_API_KEY))
+  return data
+ }
+ const admin=(body,status)=>callAI('owner',body,status)
+ const use=(who,status,email)=>callAI(who,{adultConsent:true,text:'請問'},status,'/api/tutor',email)
+ const grant={action:'grant',email:'Test@EXAMPLE.ORG',role:'student',days:7,limit:1,version:0}
+ try{
+  await callAI('',undefined,401)
+  await callAI('test',grant,403)
+  await callAI('test',{action:'settings'},403)
+  await callAI('test',{action:'use'},400)
+  await callAI('owner',grant,403,undefined,'owner','https://other.example')
+  await admin({...grant,email:'owner@example.org'},400)
+  await admin({...grant,role:'admin'},400)
+  await admin({...grant,limit:-1},400)
+  await use('test',503)
+  await callAI('test',{action:'request'},403)
+  const pending=await callAI('test',{action:'request',adultConsent:true,email:'stranger@example.org'})
+  assert.equal(pending.state,'pending')
+  assert(!pending.entries)
+  const p=await admin()
+  assert.equal(p.entries[0].email,'test@example.org')
+  await admin(grant,409)
+  const allowed=await admin({...grant,version:p.version})
+  const expiry=allowed.entries[0].until
+  assert.equal(expiry,now+7*86400000)
+  await use('other',503,'test')
+  await use('test',200)
+  now+=6000
+  await use('test',429)
+  assert.equal((await admin()).entries[0].used,1)
+  now+=60000
+  assert.equal((await admin()).entries[0].used,0)
+  await use('test',200)
+  const edited=await admin({...grant,days:'keep',limit:5,version:allowed.version})
+  assert.equal(edited.entries[0].until,expiry)
+  const settings={action:'settings',cap:10,enabled:false,ownerLimit:5,version:edited.version}
+  const paused=await admin(settings)
+  await use('owner',503)
+  await use('test',503)
+  await admin({...settings,enabled:true},409)
+  const active=await admin({...settings,version:paused.version,enabled:true})
+  now=expiry
+  await use('test',503)
+  assert.equal((await callAI('test')).state,'expired')
+  const vip=await admin({...grant,days:0,role:'vip',limit:100,version:active.version})
+  await use('test',200)
+  const removed=await admin({action:'remove',email:grant.email,version:vip.version})
+  await use('test',503)
+  assert.equal(removed.entries.length,0)
+  const direct=await admin({...grant,days:30,version:removed.version,email:'new@example.org'})
+  assert.equal(direct.entries[0].until,now+30*86400000)
+  assert.equal((await callAI('new')).allowed,true)
+  assert.equal((await callAI('test')).allowed,false)
+  const race=await Promise.all(['new','new'].map(id=>app.fetch(new Request(origin+'/api/tutor',{method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':id,'oai-authenticated-user-email':id+'@example.org'},body:JSON.stringify({text:'你好',adultConsent:true})}),env)))
+  assert.deepEqual(race.map(r=>r.status).sort(),[200,429])
+  assert.equal(calls,4)
+  console.log('OK access requests, admin isolation, expiry, quota, midnight, stale writes, pause, revocation, concurrency')
+ }finally{Date.now=clock;globalThis.fetch=real}
+}

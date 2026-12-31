@@ -143,3 +143,27 @@ html body[data-layout=classic] main #app>section.nawHub{padding:12px!important;b
 .shareNaw .nawFiles p{font-size:14px;line-height:1.6;text-align:left}
 .shareNaw .nawFiles a{display:grid;align-items:center;min-height:44px}
 .shareNaw .studySource textarea{width:100%;box-sizing:border-box;height:140px;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:10px}
+
+html body dialog#aiAccess{
+ width:min(94vw,560px);max-width:100%;max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+ padding:0 16px max(20px,env(safe-area-inset-bottom));box-sizing:border-box;border-radius:20px;
+ background:var(--surface);color:var(--ink);border:1px solid var(--border);line-height:1.5;text-align:left
+}
+#aiAccess::backdrop{background:#0d192999}
+#aiAccess header{display:flex;flex-wrap:wrap;align-items:center;gap:6px;position:sticky;top:0;padding:12px 0;background:var(--surface);z-index:3;border-bottom:1px solid var(--border)}
+#aiAccess header strong{flex:1 1 auto;font-size:18px}
+#aiAccess .usage,#aiAccess article,#aiAccess details{border-radius:14px;padding:12px;margin:10px 0;border:1px solid var(--border);overflow-wrap:anywhere}
+#aiAccess .usage{background:var(--soft)}
+#aiAccess :is(button,input,select){min-height:44px;min-width:0;padding:8px 10px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:12px;box-sizing:border-box;box-shadow:none}
+#aiAccess :is(input,select){width:100%;font-size:16px}
+#aiAccess :is(button,summary){font-size:15px;font-weight:700;cursor:pointer}
+#aiAccess summary{padding:6px 0}
+#aiAccess form,#aiAccess label{display:grid;gap:6px;min-width:0;margin:6px 0}
+#aiAccess .check{display:flex;gap:10px;align-items:center}
+#aiAccess input[type=checkbox]{width:22px;height:22px;min-height:22px;flex:none;appearance:auto}
+#aiAccess .aiPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:10px}
+#aiAccess small{display:block;font-size:14px;margin:6px 0 10px}
+#aiAccess .primary{background:var(--accent);color:var(--onAccent);width:100%}
+#aiAccess [role=status]:empty,#aiAccess .capWarning:empty{display:none}
+#aiAccess [inert]{opacity:.65}
+@media(max-width:400px){#aiAccess header strong{flex-basis:100%}#aiAccess header button{flex:1}}

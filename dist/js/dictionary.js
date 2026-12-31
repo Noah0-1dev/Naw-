@@ -131,6 +131,10 @@ async function askTutor(button){
   if(res.status===429)return data.error==='daily'?
    say('Đã hết lượt hôm nay.','Daily limit reached.','Batas harian tercapai.','本日の上限です。','已達每日上限。'):
    say('Chờ 5 giây rồi thử lại.','Wait 5 seconds.','Tunggu 5 detik.','5秒お待ちください。','請等 5 秒。')
+  if(data.error==='disabled'){
+   nawProfile.tutor=false
+   return say('AI chưa khả dụng. Kiểm tra quyền trong mục Cá nhân.','Check AI access in Profile.','Periksa akses AI di Profil.','プロフィールで利用権を確認してください。','請至個人頁確認 AI 使用權。')
+  }
   if(res.status===401)return say('Hãy đăng nhập lại.','Please sign in.','Masuk kembali.','再ログインしてください。','請重新登入。')
   throw Error()
  }catch{

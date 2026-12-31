@@ -347,3 +347,20 @@ vm.runInContext(`
  console.log('OK immediate retry leaves the next review unchanged')
 }
 `,ctx)
+vm.runInContext(`
+{
+ const prior={...nawProfile}
+ for(lang9=0;lang9<5;lang9++){
+  nawProfile.signedIn=false
+  assert.equal(aiAccessLink(),'')
+  nawProfile.signedIn=true
+  nawProfile.admin=false
+  const learner=aiAccessLink()
+  assert(learner.includes('openAIAccess()'))
+  nawProfile.admin=true
+  assert(learner!==aiAccessLink()&&profile30().includes('openAIAccess()'))
+ }
+ Object.assign(nawProfile,prior)
+ console.log('OK guest, owner and learner access links in 5 languages')
+}
+`,ctx)

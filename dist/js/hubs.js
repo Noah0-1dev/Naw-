@@ -108,7 +108,7 @@ function profile30(){
  group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),vocabulary)+
  (lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
  '<div class="preferences">'+prefs+'</div>'+
- sharePanel()+(lang9?'':settings30())+'</div></section>'
+ aiAccessLink()+sharePanel()+(lang9?'':settings30())+'</div></section>'
 }
 
 // Always share the public homepage, including from offline HTML and preview builds.
