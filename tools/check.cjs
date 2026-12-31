@@ -253,3 +253,43 @@ for(lang9=0;lang9<5;lang9++){
 }
 console.log('OK dictionary, exam and profile controls across three layouts and five languages')
 `,ctx)
+vm.runInContext(`
+{
+ lang9=0
+ const initial=state.saved23
+ state.saved23=words.slice(0,15).map(w=>w[0])
+ const snapshot=JSON.stringify(state.saved23)
+ queue23=state.saved23.slice()
+ at23=0
+ startRecall()
+ assert.equal(new Set(recallRound.items).size,10)
+ rateRecall(true)
+ assert.equal(recallRound.index,0)
+ const first=recallRound.items[0]
+ for(let i=0;i<10;i++){
+  recallRound.shown=true
+  draw23()
+  rateRecall(i!==0)
+ }
+ assert.deepEqual(recallRound.missed,[first])
+ startRecall(true)
+ assert.deepEqual(recallRound.items,[first])
+ recallRound.shown=true
+ rateRecall(true)
+ assert.equal(recallRound.missed.length,0)
+ openSavedList()
+ assert.equal(recallRound,null)
+ assert.equal(JSON.stringify(state.saved23),snapshot)
+ state.saved23=initial
+ for(lang9=0;lang9<5;lang9++){
+  assert(sharePanel().includes('downloadStudyText'))
+  assert(sharePanel().includes('github.com/Noah0-1dev/Naw-'))
+ }
+ const sample=publicStudyText()
+ for(const lesson of feed27[0].lessons){
+  assert(sample.includes(lesson[5])&&sample.includes(lesson[2].split('|')[0]))
+ }
+ assert(sample.includes(feed27[0].source))
+ console.log('OK self-test, retry, saved list and TXT')
+}
+`,ctx)

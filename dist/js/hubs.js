@@ -124,6 +124,7 @@ function sharePanel(){
   ${typeof navigator!=='undefined'&&navigator.share?button9(title,'shareNaw(this,true)'):''}
   ${button9(copy,'shareNaw(this,false)')}
   <span role="status"></span>
+  ${sourceLinks()}
  </div>`)
 }
 async function shareNaw(button,native){
@@ -137,4 +138,45 @@ async function shareNaw(button,native){
   if(native&&error.name==='AbortError')return
   status.textContent=text30('Nhấn giữ liên kết để sao chép.','Hold the link to copy it.','Tekan lama tautan untuk menyalin.','リンクを長押ししてコピーしてください。','請長按連結複製。')
  }
+}
+
+function publicStudyText(){
+ const item=feed27[0]
+ const levels=['A1','A2','B1','B2','C1','C2']
+ const sections=item.lessons.map(([body,question,choices,zh,vi,translation],index)=>{
+  const answers=choices.split('|')
+  return [levels[index],body,translation,question,...answers.map((a,i)=>String.fromCharCode(65+i)+'. '+a),
+   'Đáp án đúng — '+answers[0],zh,vi].join('\n')
+ })
+ return ['Đảo Hoa Ngữ Naw · 華語島',nawPublicURL,'https://github.com/Noah0-1dev/Naw-',
+  'Mẫu học liệu công khai · Bài đọc biên soạn theo tin CNA, không phải đề thi chính thức.',
+  item.title,item.vi,item.date,item.source,...sections].join('\n\n')
+}
+function sourceLinks(){
+ const txt=text30('Tải 6 bài mẫu cho AI · TXT','Download 6 samples for AI · TXT','Unduh 6 contoh untuk AI · TXT','AI用の例題6問 · TXT','下載六篇 AI 用範例 · TXT')
+ const code=text30('Mã nguồn','Source code','Kode sumber','ソースコード','原始碼')
+ const desc=text30('Nếu AI không mở được web, hãy gửi tệp TXT. Tệp chỉ có học liệu công khai và liên kết.','Send the TXT if the site cannot be opened. Only public lessons and links are included.','Kirim TXT jika situs tidak terbuka. Hanya materi publik dan tautan.','サイトが開けない場合は公開教材とリンクのみのTXTを送ってください。','若 AI 無法開啟網站，請傳送 TXT 檔。檔案僅含公開教材和連結。')
+ return `<div class="nawFiles"><p>${desc}</p>
+ <button class="unit" onclick="downloadStudyText(this)">${txt} ↓</button>
+ <div class="studySource" hidden><textarea readonly aria-label="${txt}"></textarea></div>
+ <a href="https://github.com/Noah0-1dev/Naw-" target="_blank" rel="noopener noreferrer">${code} · GitHub ↗</a>
+ <a href="https://github.com/Noah0-1dev/Naw-/archive/refs/heads/main.zip" rel="noopener noreferrer">${code} · ZIP ↓</a>
+ </div>`
+}
+function downloadStudyText(button){
+ const text=publicStudyText()
+ const fallback=button.nextElementSibling
+ const field=fallback.querySelector('textarea')
+ field.value=text
+ fallback.hidden=false
+ field.onclick=()=>field.select()
+ try{
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'}))
+  link.download='Naw-A1-C2.txt'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }catch{field.focus();field.select()}
 }

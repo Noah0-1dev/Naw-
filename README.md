@@ -4,6 +4,13 @@ Giải nén toàn bộ ZIP, mở thư mục bằng VS Code. Trang chính là dis
 
     python -m http.server 8080 --bind 127.0.0.1 --directory dist
 
+## Chia sẻ và ôn tập
+
+- [Mở Naw](https://dao-hoa-ngu-v2-naw.adventurouspigeon33.chatgpt.site) để học trực tuyến. Máy chủ tĩnh chỉ phù hợp để thử giao diện và học cục bộ. Đăng nhập và đồng bộ cần Worker cùng liên kết BUCKET trong ACCOUNT.md.
+- Trong **Cá nhân → Chia sẻ Naw**, tải TXT để gửi sáu bài đọc A1–C2 từ tin đầu tiên trong bản đang dùng. Mỗi bài có bản dịch, câu hỏi, đáp án và giải thích. Có thể chạm vào khung văn bản để chọn và sao chép. Tệp này không chứa lịch sử tra cứu hay tài khoản.
+- Để nhờ AI xem mã, gửi [ZIP nhánh main](https://github.com/Noah0-1dev/Naw-/archive/refs/heads/main.zip) hoặc đính kèm các tệp trong bảng dưới. Giao diện hồ sơ và chia sẻ nằm ở dist/js/hubs.js và dist/css/hubs.css.
+- Trong **Cá nhân → Ôn từ đã lưu**, chọn **Tự kiểm tra**. Mỗi lượt lấy ngẫu nhiên tối đa 10 từ. Xem nghĩa rồi tự đánh giá. Lượt ôn lại chỉ gồm từ chưa nhớ trong lượt vừa xong. Đóng cửa sổ sẽ kết thúc lượt, giữ nguyên sổ từ, điểm và lịch ôn.
+
 ## Sửa ở đâu?
 
 | Việc muốn làm | Tệp trong dist |

@@ -138,3 +138,8 @@ html body[data-layout=classic] main #app>section.nawHub{padding:12px!important;b
 .profileHub .shareNaw img{max-width:100%;height:auto;margin:auto;border-radius:10px;background:white;filter:none}
 .profileHub .shareNaw a{color:inherit;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px;font-size:15px}
 .profileHub .shareNaw [role=status]:empty{display:none}
+.shareNaw .nawFiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:10px;border-top:1px solid var(--border);padding:12px 0}
+.shareNaw .nawFiles :is(p,button,.studySource){grid-column:1/-1;margin:0}
+.shareNaw .nawFiles p{font-size:14px;line-height:1.6;text-align:left}
+.shareNaw .nawFiles a{display:grid;align-items:center;min-height:44px}
+.shareNaw .studySource textarea{width:100%;box-sizing:border-box;height:140px;font-size:16px;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:12px;padding:10px}

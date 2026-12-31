@@ -74,6 +74,7 @@ function saveLink21(z){
 function deckLabel23(){return text30('Ôn từ đã lưu','Review saved words','Ulangi kata tersimpan','保存した単語を復習','複習已儲存的詞')}
 let queue23=[],at23=0,revealed23=false
 function open23(){
+ recallRound=null
  initWords()
  queue23=saved23().filter(z=>tapBank.has(z));at23=0;revealed23=false
  draw23();$('deck23').showModal()
@@ -88,12 +89,66 @@ function draw23(){
  $('close23').textContent=exit29('close');$('close23').setAttribute('aria-label',text30('Đóng','Close','Tutup','閉じる','關閉'))
  $('status23').textContent=''
  if(!z){box.innerHTML='<p>'+text30('Chạm vào một từ trong bài đọc, rồi chọn “Lưu để ôn”.','Tap a word and choose Save for review.','Ketuk kata lalu simpan.','単語をタップして保存してください。','點選單字並加入複習。')+'</p>';return}
+ if(recallRound)return drawRecall(box)
  const total=queue23.length
  box.innerHTML='<div class="row"><b>'+(at23+1)+' / '+total+'</b><button onclick="talk(queue23[at23],false,$(&quot;status23&quot;))">▷ '+T20(21)+'</button></div><div class="term23" lang="zh-TW">'+escapeText(z)+'</div>'+
  (revealed23?tapInfo(z):'<button class="show23" onclick="revealed23=true;draw23()">'+text30('Xem nghĩa','Show meaning','Lihat arti','意味を見る','查看詞義')+'</button>')+
  (total>1?'<div class="nav23"><button onclick="step23(-1)">‹ '+text30('Trước','Back','Sebelumnya','前','上一個')+'</button><button onclick="step23(1)">'+text30('Tiếp','Next','Berikutnya','次','下一個')+' ›</button></div>':'')+
  '<div class="row"><button id="keep23"></button><select id="jump23" aria-label="'+deckLabel23()+'">'+queue23.map((key,j)=>'<option value="'+j+'" '+(at23===j?'selected':'')+'>'+escapeText(key)+'</option>').join('')+'</select></div>'
+ box.insertAdjacentHTML('beforeend','<button class="recallStart" onclick="startRecall()">'+recallLabel()+' →</button>')
  paintSave23($('keep23'),z);if(revealed23)load27('body23',z)
  $('jump23').onchange=ev=>step23(Number(ev.target.value)-at23)
+ $('deck23').scrollTop=0
+}
+
+// In-memory self-assessment only. No XP or changes to the long-term review log.
+let recallRound=null
+function recallLabel(){
+ return text30('Tự kiểm tra · tối đa 10 từ','Self-test · up to 10 words','Uji diri · maks. 10 kata','セルフテスト · 最大10語','自我測驗 · 最多10個詞')
+}
+function startRecall(retry=false){
+ const pool=retry?recallRound.missed:queue23.filter(z=>saved23().includes(z))
+ if(!pool.length){openSavedList();return}
+ recallRound={items:mix(pool).slice(0,10),index:0,missed:[],shown:false}
+ draw23()
+}
+function openSavedList(){
+ const previous=queue23[at23]
+ recallRound=null
+ queue23=saved23().filter(z=>tapBank.has(z))
+ at23=Math.max(0,queue23.indexOf(previous))
+ revealed23=false
+ draw23()
+}
+function rateRecall(known){
+ const r=recallRound
+ if(!r?.shown||r.index>=r.items.length)return
+ if(!known)r.missed.push(r.items[r.index])
+ r.index++
+ r.shown=false
+ draw23()
+}
+function drawRecall(box){
+ const r=recallRound,z=r.items[r.index],total=r.items.length
+ const yes=text30('Đã nhớ','Got it','Ingat','覚えた','記得')
+ const no=text30('Chưa nhớ','Not yet','Belum','まだ','還不熟')
+ const back=text30('Về sổ từ','Back to list','Kembali ke daftar','一覧へ','回單字本')
+ const retry=text30('Ôn lại từ chưa nhớ','Retry missed words','Ulangi kata sulit','苦手な単語を復習','再練不熟的詞')
+ const reveal=text30('Xem nghĩa','Show meaning','Lihat arti','意味を見る','查看詞義')
+ const e=escapeText
+ $('deckTitle23').textContent=recallLabel().split(' · ')[0]
+ const top='<button onclick="openSavedList()">‹ '+back+'</button>'
+ const progress='<progress class="recallProgress" aria-label="'+deckLabel23()+'" value="'+r.index+'" max="'+total+'"></progress>'
+ if(!z){
+  box.innerHTML=top+progress+'<h3 role="status">'+yes+' · '+(total-r.missed.length)+' / '+total+'</h3>'+
+   (r.missed.length?'<p lang="zh-TW">'+r.missed.map(e).join('、')+'</p><button class="show23" onclick="startRecall(true)">'+retry+' · '+r.missed.length+'</button>':'')+
+   '<button class="recallStart" onclick="startRecall()">'+recallLabel()+' →</button>'
+ }else{
+  box.innerHTML='<div class="row">'+top+'<b>'+(r.index+1)+' / '+total+'</b></div>'+progress+
+   '<div class="term23" lang="zh-TW">'+e(z)+'</div><button class="recallStart" onclick="talk(recallRound.items[recallRound.index],false,$(&quot;status23&quot;))">▷ '+T20(21)+'</button>'+
+   (r.shown?tapInfo(z)+'<div class="nav23 recallRate"><button onclick="rateRecall(false)">'+no+'</button><button class="show23" onclick="rateRecall(true)">'+yes+'</button></div>':
+   '<button class="show23" onclick="recallRound.shown=true;draw23()">'+reveal+'</button>')
+  if(r.shown)load27('body23',z)
+ }
  $('deck23').scrollTop=0
 }

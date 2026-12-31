@@ -17,3 +17,8 @@ html body #save23[aria-pressed=true],html body #keep23[aria-pressed=true]{backgr
 #reviewQueue .reviewCounts span:last-child,html body #reviewQueue .review-option[data-grade=miss]{background:#ffebe0!important;color:#8c3817!important}
 #reviewQueue progress{accent-color:var(--brand)}
 #reviewQueue .review-result{scroll-margin-top:78px}
+#deck23 .recallProgress,#deck23 .recallStart{width:100%;margin:10px 0;accent-color:var(--brand)}
+#deck23 .recallProgress{height:9px}
+#deck23 .recallRate{position:sticky;bottom:-20px;background:var(--surface);padding:10px 0 max(14px,env(safe-area-inset-bottom));margin-bottom:0;border-top:1px solid var(--border)}
+#deck23 .recallRate button{min-width:0;margin:0;overflow-wrap:anywhere}
+#deck23 #body23{overflow-wrap:anywhere}
