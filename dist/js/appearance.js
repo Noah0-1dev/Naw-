@@ -1,6 +1,7 @@
 // Layout belongs to this browser. Keep the existing account preference for brightness.
 const layoutKey='naw-layout'
 function applyLayout(value){
+ document.body.dataset.layout=["classic","daily"].includes(value)?value:"glass"
  document.body.classList.toggle('taiwanDaily',value==='daily')
  document.body.classList.toggle('liquid',!['daily','classic'].includes(value))
  document.body.dataset.sky=phase7()

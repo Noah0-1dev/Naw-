@@ -1,0 +1,135 @@
+/* Shared content and touch targets */
+html body[data-layout] main #app:has(>.nawHub:is(.practiceHub,.profileHub)){background:none!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important;overflow:visible}
+.nawHub{display:grid;gap:14px;grid-template-columns:minmax(0,1fr);color:var(--ink);text-align:left;margin:18px auto 38px;line-height:1.45}
+.nawHub :is(button,summary,select){cursor:pointer;min-height:44px;overflow-wrap:anywhere}
+.hubTitle,.xpLevel,.facts,.weekBars,.skill>summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .hubTitle h2{font-size:clamp(25px,4vw,34px);margin:0;color:inherit;letter-spacing:-.6px}
+.hubTitle span{letter-spacing:3px;font-size:14px;font-weight:700}
+.nawHub .tabs{display:flex;gap:6px;margin:0}
+html body #app .nawHub .tabs button{flex:1;padding:7px 3px;font-size:14px;min-width:0;margin:0}
+.nawHub select{max-width:100%;color:var(--ink);background:var(--surface)}
+.nawHub .pack6{padding:10px 14px;margin:0}
+.nawHub .pack6 summary{font-weight:700;align-content:center}
+.nawHub summary::-webkit-details-marker{display:none}
+.skillList,.profileLinks{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.skill{min-width:0}
+.skill>summary{list-style:none;padding:14px;justify-content:flex-start}
+.skill>summary:after{content:'＋';margin-left:auto;font:20px system-ui}
+.skill[open]>summary:after{content:'−'}
+.skill>summary svg{position:static;flex:none;width:25px;height:25px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8}
+.skill>div{padding:0 12px 10px}
+html body #app .nawHub :is(.unit,.pathLink,.due-link){width:100%;margin:0;padding:13px 14px;text-align:left;min-height:49px;font-size:16px}
+.nawHub .skill .unit+.unit{margin-top:6px!important}
+#app .nawHub .newsbtn27{display:grid;gap:4px;width:100%;margin:10px 0;text-align:left;padding:12px;color:var(--ink);background:var(--soft)}
+.nawHub .newsbtn27 strong{font-size:18px}
+.nawHub .front27{margin:0}
+.nawHub .learner,.nawHub .weekStats{padding:19px;background:var(--surface);color:var(--ink);position:relative;margin:0}
+.nawHub .learner .pet7{display:none}
+.xpLevel{flex-wrap:wrap;font-weight:700}
+.xpLevel b{font-size:24px}
+.xpLevel progress{width:100%;height:9px;accent-color:var(--brand)}
+.facts{margin-top:18px;align-items:start}
+.facts span{flex:1;text-align:center;font-size:13px}
+.facts b{font-size:24px;display:block}
+#app .weekStats{display:grid;width:100%;grid-template-columns:1fr auto;gap:12px;font-size:15px;text-align:left;align-content:center}
+.weekBars{grid-column:1/-1;align-items:end;gap:3px}
+.weekBars span{flex:1;display:grid;justify-items:center;gap:5px;font:13px system-ui}
+.weekBars i{background:var(--brand);border-radius:6px;width:55%;min-height:2px}
+.weekBars small{font-size:12px;color:inherit}
+/* Lake — floating tiles */
+html body.liquid #app .nawHub :is(.skill,.learner,.weekStats,.front27,.profileLinks,.tabs,#band9){
+ background:var(--pane)!important;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);
+ border:1px solid var(--rim)!important;border-radius:22px!important;box-shadow:var(--lift)!important
+}
+.liquid .nawHub .tabs{padding:4px}
+.liquid .hubTitle{text-shadow:0 1px 10px var(--surface)}
+.liquid .skillList{grid-template-columns:repeat(2,minmax(0,1fr))}
+.liquid .skill:is([open],:last-child){grid-column:1/-1}
+.liquid .skill>summary span{display:none}
+.liquid .skill>summary{position:relative;display:grid;gap:12px;font-size:16px;align-content:start;min-height:119px}
+.liquid .skill>summary:after{position:absolute;top:14px;right:14px;color:var(--muted)}
+.liquid .skill>summary svg{color:white;background:linear-gradient(140deg,#459aff,#144ed8);width:42px;height:42px;border-radius:14px;padding:9px}
+.liquid .skill:nth-child(2) svg{background:linear-gradient(140deg,#15b99b,#007774)}
+.liquid .skill:nth-child(3) svg{background:linear-gradient(140deg,#a178ff,#6532ce)}
+.liquid .skill:nth-child(4) svg{background:linear-gradient(140deg,#f98b60,#da3b5e)}
+.liquid .skill:is([open],:last-child)>summary{display:flex;min-height:64px;padding-right:40px}
+.liquid .nawHub .profileLinks{padding:6px}
+html body.liquid #app .nawHub :is(button,.pack6):not(.weekStats){border:0!important;border-radius:16px!important;box-shadow:none!important;color:var(--ink);background:var(--surface)}
+html body.liquid #app .nawHub .tabs .on{background:#1959d9!important;color:white!important}
+.liquid .profileLinks{gap:4px}
+.liquid .facts b,.liquid .xpLevel b{color:var(--brand)}
+/* Newspaper — masthead, lead story, numbered contents and journal */
+.taiwanDaily .nawHub{gap:0}
+.taiwanDaily .hubTitle{border-block:3px double currentColor;padding:10px 0;margin-bottom:14px}
+.taiwanDaily .hubTitle span,.taiwanDaily .skill summary span,.taiwanDaily .xpLevel b{color:var(--brand)}
+html body.taiwanDaily #app .nawHub :is(button,details,.learner,.front27,select){
+ border:0!important;box-shadow:none!important;border-radius:0!important;background:transparent!important;color:var(--ink)!important
+}
+html body.taiwanDaily #app .nawHub .tabs .on{background:var(--ink)!important;color:var(--surface)!important}
+.taiwanDaily .nawHub :is(h2,summary,.newsbtn27 strong,.facts b,.xpLevel b){font-family:Georgia,'Songti TC',serif;font-weight:bold}
+.taiwanDaily .nawHub .skillList,.taiwanDaily .profileLinks{gap:0}
+.taiwanDaily .skill>summary{padding:13px 0;font-size:20px;gap:24px}
+.taiwanDaily .skill>summary svg{display:none}
+.taiwanDaily .nawHub .front27{grid-row:2;padding:0 0 16px}
+.taiwanDaily .front27 .line27{border-bottom:1px solid var(--ink);color:var(--brand)}
+html body.taiwanDaily #app .practiceHub .front27>.newsbtn27{padding:0;display:block;line-height:1.55}
+.taiwanDaily .front27>.newsbtn27:before{content:'';float:right;width:38%;aspect-ratio:1.2;margin:5px 0 8px 14px;background:var(--art-story) center/cover}
+.taiwanDaily .front27 .newsbtn27 strong{display:block;font-size:21px;line-height:1.38;margin:6px 0}
+html body.taiwanDaily #app .nawHub :is(.profileLinks>*,.skill,.unit,.weekStats,.lessonBand){border-bottom:1px solid var(--border)!important}
+.taiwanDaily .nawHub :is(.weekStats,.learner){padding:14px 0}
+.taiwanDaily .nawHub .weekBars i{border-radius:0;width:80%}
+.taiwanDaily .nawHub .facts span+span{border-left:1px solid var(--border)}
+/* Island — mission trail and character sheet */
+html body[data-layout=classic] #app .nawHub :is(.skill,.weekStats,.learner,.front27){
+ border:2px solid var(--ink)!important;border-radius:12px 26px 12px 26px!important;box-shadow:3px 4px var(--ink)!important;background:var(--surface)
+}
+[data-layout=classic] .hubTitle span{background:#ffbd32;color:#10223c;padding:6px 12px;border-radius:12px;transform:rotate(-3deg)}
+[data-layout=classic] .skillList{padding:24px 16px;border-radius:28px;background:linear-gradient(#0a295126,#10243a55),var(--art-island) center/cover;gap:18px}
+[data-layout=classic] .skill:not([open]){width:85%}
+[data-layout=classic] .skill:nth-child(even){justify-self:end}
+[data-layout=classic] .skill>summary svg{display:none}
+[data-layout=classic] .skill>summary span{border:2px solid #132849;border-radius:50%;background:#ffca42;color:#102346;font-weight:900;padding:7px}
+[data-layout=classic] .skill:nth-child(even)>summary span{background:#6eeac3}
+[data-layout=classic] .skill>summary{font-size:17px;padding:10px 13px}
+html body[data-layout=classic] #app .nawHub .learner{background:linear-gradient(95deg,#11244afc,#152e54a8),var(--art-bay7) center/cover;color:white}
+[data-layout=classic] .nawHub .learner .pet7{display:block;position:absolute;width:84px;height:86px;top:3px;right:12px}
+[data-layout=classic] .xpLevel{margin-right:100px}
+[data-layout=classic] .xpLevel progress{accent-color:#ffc02b}
+[data-layout=classic] .facts{margin-top:40px}
+[data-layout=classic] .facts b{color:#ffcf4e}
+@media(min-width:850px){
+ body main:has(.nawHub){max-width:1000px}
+ .nawHub{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+ .nawHub .hubTitle,.practiceHub>.unit,.nawHub .lessonBand{grid-column:1/-1}
+ .profileLinks{grid-column:1/-1}
+ .taiwanDaily .practiceHub{grid-template-columns:1.15fr 1fr;column-gap:30px}
+ .taiwanDaily .practiceHub .front27{grid-column:1;grid-row:2/6}
+ .taiwanDaily .practiceHub :is(.lessonBand,.skillList),.taiwanDaily .practiceHub>.unit{grid-column:2}
+ .taiwanDaily .practiceHub .front27>.newsbtn27:before{float:none;display:block;width:100%;aspect-ratio:2;margin:10px 0}
+ .taiwanDaily .profileHub{column-gap:32px}
+ .taiwanDaily .profileHub .learner,.taiwanDaily .profileHub .weekStats{grid-column:1}
+ .taiwanDaily .profileLinks{grid-column:2;grid-row:2/5}
+ .nawHub .weekStats{align-self:stretch}
+ [data-layout=classic] .profileHub .learner{grid-row:2;grid-column:1}
+ [data-layout=classic] .profileLinks{grid-column:2;grid-row:2/4}
+ [data-layout=classic] .profileHub .weekStats{grid-column:1}
+}
+html body #app .nawHub .skill{margin:0;padding:0}
+html body.taiwanDaily #app .nawHub :is(.hubTitle h2,.skill>summary b,.facts b,.newsbtn27 strong){font-family:Georgia,'Songti TC',serif!important}
+html body.liquid #app .practiceHub>.unit{background:#1656d2!important;color:white!important}
+html body.liquid #app .practiceHub>.unit small{color:white!important}
+html body.liquid #app .skill>summary svg{position:static;display:block}
+html body #app .nawHub :is(.skill,.weekStats,.learner,.profileLinks,.front27){min-width:0;overflow-wrap:anywhere}
+html body #app .nawHub .learner .pet7{height:86px;pointer-events:none}
+@media(max-width:470px){
+ html body #app .nawHub .weekStats{font-size:13px;gap:8px;padding:14px 10px}
+ .weekBars small{font-size:11px}
+ .nawHub .hubTitle span{font-size:12px;letter-spacing:1px}
+ .nawHub .facts span{font-size:12px}
+ .nawHub .skill>summary{font-size:15px;gap:7px}
+ .nawHub .skillList{gap:9px}
+ .taiwanDaily .nawHub .skillList{gap:0}
+ .nawHub .skill>div{padding:0 7px 8px}
+}
+html body[data-layout] main #app>section.nawHub{background:transparent!important;padding:0!important;box-shadow:none!important;border:0!important}
+html body[data-layout=classic] main #app>section.nawHub{padding:12px!important;background:var(--surface)!important}

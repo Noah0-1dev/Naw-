@@ -230,3 +230,11 @@ for(const skin of ['classic','daily','glass']){
 assert(glassProgress(7).includes('70%'))
 assert(glassReading().includes('read27(0)'))
 `,ctx)
+vm.runInContext(`
+for(lang9=0;lang9<5;lang9++){
+ const study=learn30(),profile=profile30()
+ assert.equal(study.match(/class="skill"/g).length,5)
+ assert(study.includes('read27(0)')&&study.includes('open23()'))
+ assert(profile.includes('weekBars')&&profile.includes('openAppearance()'))
+}
+`,ctx)

@@ -42,12 +42,10 @@ function choose27(n){rank27=+n;try{nawStore().setItem('naw-level',lvl27[n])}catc
 function band27(){return '<select aria-label="Band" onchange="choose27(this.value)">'+lvl27.map((x,j)=>'<option value="'+j+'" '+(rank27===j?'selected':'')+'>Band '+x[0]+' · '+x+'</option>').join('')+'</select>'}
 const newsTitle27=()=>text30('Đọc tin Đài Loan','Taiwan news','Berita Taiwan','台湾ニュース','臺灣新聞')
 function news27(){
- return '<section class="front27"><div class="line27"><b>'+newsTitle27()+'</b>'+band27()+'</div>'+feed27.slice(0,2).map(newsBtn27).join('')+(feed27.length>2?group30('更多 · '+(feed27.length-2),feed27.slice(2).map((r,i)=>newsBtn27(r,i+2)).join('')):'')+'</section>'
+ return '<section class="front27"><div class="line27"><b>'+newsTitle27()+'</b>'+band27()+'</div>'+feed27.slice(0,1).map(newsBtn27).join('')+(feed27.length>1?group30(text30('Xem thêm','More','Lainnya','もっと見る','更多')+' · '+(feed27.length-1),feed27.slice(1).map((r,i)=>newsBtn27(r,i+1)).join('')):'')+'</section>'
 }
 function newsBtn27(r,i){return '<button onclick="read27('+i+')" class="newsbtn27"><small>CNA · '+r.date+'</small><strong>'+escapeText(r.title)+'　›</strong>'+(lang9===0?escapeText(r.vi):'')+'</button>'}
-function learn30(){
- return '<section class="clean27"><h2>'+label30(2)+'</h2>'+news27()+group30(text30('Luyện theo kỹ năng','Skills','Keterampilan','スキル別','分項練習'),skills27()+study31()+button9('口語',"$(&quot;slo&quot;).click()"))+group30(text30('Lộ trình và ôn tập','Study plan & review','Rencana belajar','学習と復習','進度與複習'),routeLink13()+button9(deckLabel23(),'open23()')+button9(T20(7),'hub20(7)','500')+(lang9?'':button9('Ôn câu sai','review()',errorCount())))+'</section>'
-}
+function learn30(){return practiceHub()}
 function testBand27(){return '<select aria-label="Band" onchange="choose27(this.value)">'+['A','B','C'].map((b,j)=>'<option value="'+(2*j+1)+'" '+(j===(rank27>>1)?'selected':'')+'>Band '+b+' · '+b+'1–'+b+'2</option>').join('')+'</select>'}
 function arena21(){
  let resume=false;try{resume=!!JSON.parse(nawStore().mk_save||'null')?.P}catch{}
@@ -95,10 +93,10 @@ function check27(j){
 function profile30(){
  const b=button9,s=stats20(),n=due().length,own=words.flatMap((w,i)=>S[w[0]]?[i]:[])
  let errors=lang9?b(T9(5),'go9(3)'):errorCount()?b('Câu sai khi luyện tập','review()',errorCount()):'<p>Chưa có câu sai trong bài luyện.</p>'
- return '<div class="hub lean30"><h2>'+label30(4)+'</h2>'+link10()+reviewLink()+
+ return learnerSummary()+link10()+reviewLink()+
  group30(text30('Sổ sai và ôn tập','Review','Tinjau','復習','錯題與複習'),errors+(n?b(n21(6),'due21()',n):'')+(s.miss.length?b(T20(31),'openLibrary20(31)',s.miss.length):'')+b(label30(3)+' · '+text30('Câu sai','Mistakes','Kesalahan','間違い','錯題'),"openExam29();$('mkw').click()")+b(label30(3)+' · '+text30('Ôn từ','Cards','Kartu','単語','單字'),"openExam29();$('mkc').click()"))+
  group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),b(deckLabel23(),'open23()',saved23().length)+(s.marks.length?b(T20(19),'openLibrary20(19)',s.marks.length):'')+group30(text30('Đã luyện','Practised','Dipelajari','学習済み','學過的詞')+' · '+own.length,own.map(j=>b(words[j][0],'dQuery=words['+j+'][0];dChosen=dQuery;dOpen()',gloss10(j))).join('')))+
- b(T20(2),'hub20(2)',text30('7 ngày','7 days','7 hari','7日','7 天'))+(lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
- b(lang9?T9(36):'Ngôn ngữ',"openLanguages()",names9[lang9])+b('Pinyin','show=!show;render()',show?'✓':'–')+
- (lang9?'':(true?'':b('Đồng bộ tài khoản',"go('social')"))+settings30())+'</div>'
+ (lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
+ b(text30('Giao diện','Appearance','Tampilan','表示設定','外觀設定'),'openAppearance()')+b(lang9?T9(36):'Ngôn ngữ',"openLanguages()",names9[lang9])+b('Pinyin','show=!show;render()',show?'✓':'–')+
+ (lang9?'':settings30())+'</div></section>'
 }
