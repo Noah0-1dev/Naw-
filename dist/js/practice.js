@@ -12,7 +12,6 @@ function menu(){
  $('dir').hidden=!['match','cards','setupMenu'].includes(mode)
  $('theme').innerHTML=lineIcon(document.body.classList.contains('night')?'M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6 6M18 18L19 19M5 19L6 18M18 6L19 5M17 12A5 5 0 1 1 7 12A5 5 0 1 1 17 12':'M20 15A9 9 0 0 1 9 3A9 9 0 1 0 20 15Z')
 }
-function theme(){state.dark=document.body.classList.toggle('night');save();if(mode==='v20'||mode==='path10'||courseMode13())return render();menu();if(mode==='home'&&(lang9||session9))render9()}
 function navigate(m){
  if((mode==='race'||mode==='testRun')&&!confirm('Thoát lượt đang chơi? Kết quả lượt này sẽ không được lưu.'))return
  if(m==='home')return leave()

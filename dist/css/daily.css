@@ -1,0 +1,48 @@
+html body dialog#appearance{width:min(92vw,390px);padding:20px;margin:auto;background:var(--surface);color:var(--ink);border:1px solid #90877a55;border-radius:22px!important;box-shadow:0 16px 52px #0002!important}
+#appearance::backdrop{background:#15171877}
+#appearance .lookRow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0}
+#appearance h2{font-size:22px;margin:0;color:inherit}
+html body #appearance .lookRow button{background:transparent;color:inherit;border:1px solid #99887477!important;padding:10px 6px;min-height:44px;font-size:14px;box-shadow:none!important;border-radius:12px!important}
+#appearance [aria-pressed]{flex:1}
+html body #appearance .lookRow button[aria-pressed=true]{background:#bc380f;color:white}
+html body.taiwanDaily:not(.night){--surface:#fffcf7;--soft:#f6eade;--border:#d8cdbf;--brand:#ac340e;--ink:#211e19;--muted:#675d55;--bg:#fcf9f3}
+html body.taiwanDaily.night{--surface:#282522;--soft:#3c322d;--border:#554c44;--brand:#ffac81;--ink:#fff7eb;--muted:#dacbbd;--bg:#1b1917}
+html body.taiwanDaily:not(#_){background:var(--bg)!important;--red:var(--brand)}
+html body.taiwanDaily main>header,html body.taiwanDaily #app :is(.word7,.goal30,.sea30),html body.taiwanDaily #app:has(.home30){border:none!important;box-shadow:none!important;border-radius:0!important;background:transparent!important}
+html body.taiwanDaily main>header{padding:10px 0!important;gap:6px}
+html body.taiwanDaily #brand9{font-size:0!important;display:flex;align-items:center;gap:7px;white-space:nowrap;color:var(--ink)!important}
+.taiwanDaily #brand9 b{display:none}
+.taiwanDaily #brand9:before{content:"naw";font:bold 36px/1 Georgia,serif;letter-spacing:-2px;padding-left:43px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 44'%3E%3Ccircle cx='26' cy='15' r='13' fill='%23d74618'/%3E%3Cpath d='M1 29Q13 19 25 25T51 23M6 35Q15 29 26 33T48 31M13 41Q21 37 29 40T41 39' fill='none' stroke='%23d74618' stroke-width='3.6'/%3E%3C/svg%3E") left center/38px auto no-repeat}
+.taiwanDaily #brand9:after{content:"華語島";font:19px serif;border-left:1px solid;padding-left:10px}
+html body.taiwanDaily main>header button,html body.taiwanDaily #nawBar button{border:1px solid var(--border)!important;color:var(--ink)!important;background:var(--surface)!important;box-shadow:none!important;border-radius:24px!important}
+html body.taiwanDaily #nawBar{font-size:12px;padding:3px 0}
+html body.taiwanDaily #nawBar button{font-size:12px;min-height:34px;padding:5px 10px}
+html body.taiwanDaily #app .home30 .sea30{background:url(../images/port.webp) center/cover!important;aspect-ratio:1.13;min-height:280px;padding:6% 5%!important;display:block;position:relative;isolation:isolate}
+html body.taiwanDaily #app .sea30:before{content:"港邊";position:absolute;top:6%;left:5%;font:bold clamp(54px,13vw,84px)/1.12 'Songti TC',serif;color:#111;z-index:1;background:none;transform:none}
+html body.taiwanDaily #app .sea30:after{content:"高雄";position:absolute;inset:7% 5% auto auto;background:#be370f;color:white;padding:4px;border-radius:4px;writing-mode:vertical-rl;font:16px serif}
+html body.taiwanDaily #app .sea30 :is(small,h2){color:#161514!important;position:relative;display:block;max-width:94%;text-shadow:0 1px 6px #fff9}
+html body.taiwanDaily #app .sea30 h2{font:bold clamp(21px,4vw,32px)/1.15 Georgia,serif!important;margin:0;top:clamp(62px,14vw,96px);letter-spacing:-.5px}
+html body.taiwanDaily #app .sea30 small{position:absolute;top:auto;bottom:6%;right:4%;width:auto;border-radius:8px;background:#fff9efeb;padding:5px 8px;font-size:11px;max-width:42%;letter-spacing:0}
+html body.taiwanDaily #app .sea30 button{position:absolute;bottom:5%;left:5%;max-width:48%;background:#bf360c!important;color:white!important;border:none!important;border-radius:44px!important;padding:13px 17px}
+.taiwanDaily .sea30 .pet7{display:none}
+html body.taiwanDaily #app .goal30{padding:16px 0 0}
+html body.taiwanDaily .goal30 .track{height:6px!important;border:0;background:var(--border)!important}
+html body.taiwanDaily .goal30 .track>div{background:var(--brand)!important}
+html body.taiwanDaily #app .word7{padding:18px 5%;color:var(--ink)}
+html body.taiwanDaily #app .word7 strong{font:bold 56px/1.25 'Songti TC',serif!important;color:var(--ink)}
+.taiwanDaily .word7 .between7 b{font:bold 14px Georgia;text-transform:uppercase;letter-spacing:2px}
+html body.taiwanDaily #app :is(button,.entry,.pack6,.unit,.opt,.card),html body.taiwanDaily main>header button,html body.taiwanDaily section#app:not(:has(.home30)){box-shadow:none!important;border-radius:12px!important;border-width:1px!important}
+html body.taiwanDaily #app .fast33 button{background:transparent!important;border:none!important;border-top:1px solid var(--border)!important;border-radius:0!important;color:var(--ink)}
+html body.taiwanDaily #app .fast33 span{background:none;color:var(--brand)}
+html body.taiwanDaily #dock:not([hidden]){background:var(--surface)!important;box-shadow:none!important;border:1px solid var(--border)!important;border-radius:15px!important}
+html body.taiwanDaily #dock button{color:var(--muted)!important}
+html body.taiwanDaily #dock button:is(.on,.active,[aria-current]){color:var(--brand)!important;background:var(--soft)!important;border-radius:12px!important}
+.taiwanDaily #dock:before{color:var(--brand)}
+@media(max-width:720px){
+html body.taiwanDaily #app .word7{padding:0 0 12px}
+html body.taiwanDaily #app .home30 .sea30{aspect-ratio:1.05}
+.taiwanDaily #brand9:after{display:none}
+.taiwanDaily #brand9:before{font-size:29px;padding-left:33px;background-size:30px}
+html body.taiwanDaily main>header button{padding:6px!important;font-size:13px!important}
+html body.taiwanDaily #xp{font-size:10px;padding:3px}
+}
