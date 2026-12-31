@@ -79,6 +79,13 @@ function check27(j){
  const {options,key,zh,vi}=current27
  if(!current27.graded){
   current27.graded=true
+  const history=state.readArticles??={}
+  const completed=history[lvl27[current27.rank]]??=[]
+  if(!completed.includes(current27.item.source)){
+   completed.push(current27.item.source)
+   save()
+   if($('glassCount'))$('glassCount').textContent=glassCount()
+  }
   reviewUpdate(newsKey(current27.item,current27.rank),options[j]===key)
  }
  $('reader27').querySelectorAll('.option27').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===key?'right27':k===j?'wrong27':'other27')})

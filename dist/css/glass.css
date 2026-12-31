@@ -1,0 +1,76 @@
+.glassWelcome,.glassNews,.glassRing{display:none}
+html body.liquid{
+ --pane:rgba(245,249,255,.81);--rim:#ffffffbd;--lift:0 8px 27px #122a5c19,inset 0 1px 1px #fff5;
+ --shade:linear-gradient(#d3e4ff66,transparent 45%,#a2c9ff44);
+ --surface:#f7fbff;--ink:#0e2450;--soft:#e3edff;--brand:#164ec4;--border:#bfd1eb;--muted:#405579;
+ background:#d0e4fc!important;color:var(--ink);isolation:isolate
+}
+body.liquid[data-sky=gold]{--shade:linear-gradient(#ffe6d49c,#ffa24a26 50%,#80475b42)}
+body.liquid[data-sky=moon]{--shade:linear-gradient(#b2cbff99,#20397955 55%,#11285199)}
+html body.liquid.night{
+ --shade:linear-gradient(#091634cd,#15234580,#060f28cd);--pane:#0d2042d9;--rim:#d8e8ff38;
+ --surface:#122447;--ink:#f7faff;--soft:#243e67;--muted:#cbdbf5;--brand:#a4caff;--border:#435779;
+ background:#132746!important
+}
+html body.liquid:before{content:'';position:fixed;inset:0;z-index:-1;background:var(--shade),url(../images/lake.webp) center 53%/cover no-repeat;pointer-events:none}
+html body.liquid main>header,html body.liquid #app:has(.home30){background:none!important;box-shadow:none!important;border:0!important;padding:0!important;outline:0!important}
+html body.liquid main>header{gap:6px;min-height:54px;margin:0 auto 6px}
+html body.liquid #brand9{font-size:0!important;color:var(--ink)!important}
+.liquid #brand9 b,.liquid .sea30 svg.pet7,.liquid .goal30 .track{display:none!important}
+.liquid #brand9:before{content:'naw';font:italic 1000 35px/1 system-ui;letter-spacing:-2.8px}
+.liquid #brand9:after{content:'✦';font:18px system-ui;color:var(--brand);vertical-align:top}
+html body.liquid main>header :is(button,#xp),html body.liquid #nawBar button,
+html body.liquid #app :is(.sea30,.word7,.goal30,.fast33 button,.glassNews,.due-link),
+html body.liquid #dock:not([hidden]),html body.liquid #app:not(:has(.home30)){
+ background:var(--pane)!important;color:var(--ink)!important;border:1px solid var(--rim)!important;outline:0!important;
+ border-radius:25px!important;box-shadow:var(--lift)!important;-webkit-backdrop-filter:blur(19px);backdrop-filter:blur(19px)
+}
+html body.liquid main>header :is(button,#xp){padding:7px 10px!important;font-size:13px!important;min-width:0}
+html body.liquid #nawBar{padding:0;background:none;color:var(--ink);font-size:12px}
+html body.liquid #nawBar button{font-size:12px;padding:6px 12px;min-height:35px}
+.liquid .glassWelcome{display:block;font:800 clamp(31px,5vw,48px)/1.2 system-ui;letter-spacing:-1.6px;color:var(--ink);margin:20px 0 clamp(96px,18svh,224px);text-shadow:0 1px 17px #fff9}
+.liquid.night .glassWelcome{text-shadow:0 1px 16px #0009}
+html body.liquid #app .sea30{padding:24px!important;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 8px;min-height:0}
+html body.liquid #app .sea30 h2{max-width:none;font:800 clamp(22px,3vw,32px)/1.2 system-ui!important;letter-spacing:-.7px;margin:0;color:inherit!important;grid-column:1}
+html body.liquid #app .sea30 small{color:var(--brand)!important;font-size:13px;letter-spacing:0}
+html body.liquid #app .sea30 button,html body.liquid #appearance button[aria-pressed=true]{
+ background:linear-gradient(#3680ff,#124bd3)!important;color:white!important;box-shadow:0 5px 12px #224ac638,inset 0 1px 2px #ffffff80!important;
+ border:0!important;border-radius:24px!important;grid-column:1/-1;font-weight:750
+}
+html body.liquid #app .sea30 button{margin:14px 0 0;min-height:50px;font-size:17px}
+.liquid .glassRing{display:grid;place-content:center;position:relative;grid-area:1/2/3/3;border-radius:50%;width:82px;height:82px;background:conic-gradient(#3384ff var(--progress),#7c99cf4d 0);text-align:center}
+.glassRing:before{content:'';position:absolute;inset:6px;background:var(--surface);border-radius:50%}
+.glassRing>*{position:relative;font-weight:800}
+html body.liquid #app .glassRing small{font-size:10px}
+.liquid .goal30{padding:14px 20px;margin-top:10px;font-size:13px}
+.liquid .goal30 .row{margin:0 0 3px}
+.liquid .home30{margin-bottom:14px;gap:14px}
+html body.liquid #app .word7{padding:20px}
+.liquid .glassNews{display:block;margin:15px 0;padding:18px}
+.liquid .glassNews .newsbtn27{background:transparent!important;color:inherit!important;box-shadow:none!important;border:none!important;padding:10px 0!important}
+.liquid .glassNews select{color:var(--ink);background:var(--surface);border-radius:14px}
+html body.liquid #dock button{color:var(--ink)!important;background:none!important;box-shadow:none!important;border:0!important}
+html body.liquid #dock button:is(.active,[aria-current],:hover){color:var(--brand)!important;background:var(--soft)!important;border-radius:19px!important}
+.liquid #dock:before{color:var(--brand)}
+.liquid #app .card{touch-action:pan-y pinch-zoom}
+@media(max-width:1049px){
+ html body.liquid #dock:not([hidden]){bottom:max(10px,env(safe-area-inset-bottom));padding:5px;width:min(94vw,650px)}
+ html body.liquid #dock button{padding:8px 1px;letter-spacing:-.25px}
+}
+@media(max-width:420px){
+ html body.liquid main>header :is(button,#xp){font-size:12px!important;padding:6px!important}
+ .liquid #brand9:before{font-size:29px}
+ html body.liquid #app .sea30{padding:18px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .liquid .glassRing{animation:ring-in .4s ease-out}
+ @keyframes ring-in{from{opacity:0;transform:scale(.83)}}
+}
+html body.liquid:has(#app .card) #nawBar,html body.liquid:has(#app .opt) #nawBar{display:none}
+html body.liquid #app:focus-visible,html body.liquid button:focus-visible{outline:3px solid #fc9500!important}
+html body.liquid #app .word7 strong{color:var(--brand)!important}
+html body.liquid #app .word7 button{border-radius:19px!important;box-shadow:none!important}
+html body.liquid #app:has(.opt,.card){background:var(--surface)!important;backdrop-filter:none}
+html body.liquid:has(#app .opt) #dock{display:none!important}
+html body.liquid:has(#app .opt) main{margin:auto}
+@media(min-width:1050px){html body.liquid #dock button{font-size:14px;gap:7px;padding-inline:7px}}

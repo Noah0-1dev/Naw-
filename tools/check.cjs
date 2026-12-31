@@ -4,7 +4,7 @@ const html=fs.readFileSync('index.html','utf8')
 const paths=[...html.matchAll(/(?:src|href)="([^"]+)"/g)].map(m=>m[1])
 assert.equal(paths.length,new Set(paths).size,'Duplicate imports')
 const ctx=vm.createContext({TextEncoder,Buffer,console,assert,Intl,URL,setTimeout,clearTimeout,setInterval,clearInterval})
-vm.runInContext(`const nodes={},location={protocol:'https:'},localStorage={},window={addEventListener(){},matchMedia(){return {matches:false}},scrollTo(){}},document={body:{classList:{contains(){},toggle(){}}},getElementById(k){return nodes[k]??={scrollIntoView(){},setAttribute(){},insertAdjacentHTML(){}}}};`,ctx)
+vm.runInContext(`const nodes={},location={protocol:'https:'},localStorage={},window={addEventListener(){},matchMedia(){return {matches:false}},scrollTo(){}},document={addEventListener(){},body:{dataset:{},classList:{contains(){},toggle(){}}},getElementById(k){return nodes[k]??={scrollIntoView(){},setAttribute(){},insertAdjacentHTML(){}}}};`,ctx)
 for(const p of paths){
  assert(fs.existsSync(p),p)
  if(p.endsWith('.css'))for(const a of fs.readFileSync(p,'utf8').matchAll(/url\(\.\.\/([^)]+)\)/g))assert(fs.existsSync(a[1]),a[1])
@@ -221,4 +221,12 @@ vm.runInContext(`
  assert(tapInfo('預告',['勞動部預告修法草案。','Bộ Lao động công bố dự thảo.']).includes('lấy ý kiến'))
  console.log('OK review schedules, grammar patterns',grammarGuides.length,'and bilingual entries',quickVI.size)
 }
+`,ctx)
+vm.runInContext(`
+for(const skin of ['classic','daily','glass']){
+ applyLayout(skin)
+ assert(['sun','gold','moon'].includes(document.body.dataset.sky))
+}
+assert(glassProgress(7).includes('70%'))
+assert(glassReading().includes('read27(0)'))
 `,ctx)

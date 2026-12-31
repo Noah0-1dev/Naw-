@@ -14,7 +14,7 @@ function recommendation21(){
  const a=active20,r=state.route13,p=profile10(),count=due().length,read=lang9?miss9(true).length:due8().length
  if(a&&!a.done)return [T20(a.t==='exam'?5:a.t==='bank'?3:a.t==='tower'?6:1),Math.min(a.i+1,a.total)+' / '+a.total,n21(5),'resume20()']
  if(r&&course[r.j])return [lesson13(r.j),r.at+' / 8',n21(5),'resume13()']
- if(p.test&&p.test.a.length<18)return [tr10(2),p.test.a.length+' / 18',n21(5),'open10()']
+ if(p.test&&p.test.a.length<18)return [tr10(2),(p.test.a.length+1)+' / 18',n21(5),"open10('test')"]
  if(p.round&&p.round.i<p.round.ids.length||!lang9&&savedDaily())return null
  if(count)return [n21(6),count+' · '+due().slice(0,2).map(w=>w[0]).join(' / '),lang9?T9(31):'Ôn ngay','due21()']
  if(read)return [n21(7),String(read),lang9?T9(5):'Ôn lại',lang9?'readStart9(-1)':'revisit8()']
