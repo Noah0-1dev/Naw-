@@ -1,7 +1,7 @@
 const nawProfile=(()=>{
  const tag=document.querySelector?.('meta[name="naw-session"]')
  const hosted=!!tag&&tag.content!=='NAW_BOOT'
- const {id,email,values,etag}=hosted?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(tag.content),c=>c.charCodeAt(0)))):{values:{}}
+ const {id,email,values,etag,tutor}=hosted?JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(tag.content),c=>c.charCodeAt(0)))):{values:{}}
  tag?.remove()
  let revision=etag,dirty=false,busy=false,timer,error='',ready=false
  const memory=(obj,notify)=>{
@@ -59,7 +59,7 @@ const nawProfile=(()=>{
    if(r.status===401&&id||r.ok&&(await r.json()).id!==id)location.reload()}catch{}
   })
  }
- return {hosted,signedIn:!!id,store:id?store:null,temp:id?memory({},()=>{}):null}
+ return {hosted,tutor:!!tutor,signedIn:!!id,store:id?store:null,temp:id?memory({},()=>{}):null}
 })()
 function nawStore(){return nawProfile.store||localStorage}
 function nawTemp(){return nawProfile.temp||sessionStorage}

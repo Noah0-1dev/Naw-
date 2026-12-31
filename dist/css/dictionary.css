@@ -40,3 +40,10 @@ html body dialog#lessonLookup{
  background:var(--surface)!important;color:var(--ink)!important;width:auto;flex:none;font-size:15px
 }
 .dict .lookupPanel .hubTitle{flex-wrap:wrap;gap:5px}
+
+.dict .nawTutor{padding:10px 14px;margin:12px 0;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:14px;line-height:1.6}
+.dict .nawTutor summary{cursor:pointer;padding:8px 0;font-weight:700}
+.dict .nawTutor label{display:flex;align-items:center;gap:10px;min-height:44px}
+.dict .nawTutor input[type=checkbox]{flex:none;width:20px;height:20px;min-width:20px;padding:0;appearance:auto}
+.dict .nawTutor button{width:100%;min-height:46px;margin:10px 0;background:var(--accent);color:var(--onAccent);border-radius:12px}
+.dict .nawTutor [role=status]{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.85}
