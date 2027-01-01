@@ -84,7 +84,67 @@ fixed25.set("末班車剛開出。","Mòbānchē gāng kāichū.")
 fixed25.set("來回都搭火車。","Láihuí dōu dā huǒchē.")
 fixed25.set("實際人數比預期多。","Shíjì rénshù bǐ yùqī duō.")
 fixed25.set("我用語音電話訂票。","Wǒ yòng yǔyīn diànhuà dìngpiào.")
+fixed25.set("你吃了嗎？","Nǐ chī le ma?")
+fixed25.set("一起吃午飯吧！","Yìqǐ chī wǔfàn ba!")
+fixed25.set("他住在臺灣西部。","Tā zhù zài Táiwān xībù.")
+fixed25.set("我們走國道一號。","Wǒmen zǒu guódào yī hào.")
+fixed25.set("姐姐來接我。","Jiějie lái jiē wǒ.")
+fixed25.set("週末去宜蘭玩吧！","Zhōumò qù Yílán wán ba!")
+fixed25.set("高公局公布了最新路況。","Gāogōngjú gōngbù le zuìxīn lùkuàng.")
+fixed25.set("清晨的空氣很涼。","Qīngchén de kōngqì hěn liáng.")
+fixed25.set("預估三點到家。","Yùgū sān diǎn dào jiā.")
+fixed25.set("路上塞車，我會晚點到。","Lùshang sāichē, wǒ huì wǎn diǎn dào.")
+fixed25.set("從這裡往東走。","Cóng zhèlǐ wǎng dōng zǒu.")
+fixed25.set("這班車往西開。","Zhè bān chē wǎng xī kāi.")
+fixed25.set("快到鼎金系統了。","Kuài dào Dǐngjīn xìtǒng le.")
+fixed25.set("我們剛過燕巢系統。","Wǒmen gāng guò Yàncháo xìtǒng.")
+fixed25.set("我在仁武上班。","Wǒ zài Rénwǔ shàngbān.")
+fixed25.set("左營端附近車很多。","Zuǒyíng duān fùjìn chē hěn duō.")
+fixed25.set("這個路段正在施工。","Zhège lùduàn zhèngzài shīgōng.")
+fixed25.set("南向車道很空。","Nánxiàng chēdào hěn kōng.")
+fixed25.set("假日的交通量增加了。","Jiàrì de jiāotōngliàng zēngjiā le.")
+fixed25.set("比較倍數前要先看基準。","Bǐjiào bèishù qián yào xiān kàn jīzhǔn.")
+fixed25.set("這座橋花了兩億元。","Zhè zuò qiáo huā le liǎng yì yuán.")
+fixed25.set("兩輛車各開三公里，合計六車公里。","Liǎng liàng chē gè kāi sān gōnglǐ, héjì liù chēgōnglǐ.")
+fixed25.set("還有兩公里就到了。","Hái yǒu liǎng gōnglǐ jiù dào le.")
+fixed25.set("請給我精確的時間。","Qǐng gěi wǒ jīngquè de shíjiān.")
+fixed25.set("幾點出門比較合適？","Jǐ diǎn chūmén bǐjiào héshì?")
+fixed25.set("車票合計六百元。","Chēpiào héjì liù bǎi yuán.")
+fixed25.set("車子停在哪裡？","Chēzi tíng zài nǎlǐ?")
+fixed25.set("分散出發時間可以減少塞車。","Fēnsàn chūfā shíjiān kěyǐ jiǎnshǎo sāichē.")
+fixed25.set("請在三天之內回覆。","Qǐng zài sān tiān zhīnèi huífù.")
+fixed25.set("請駕駛人減速。","Qǐng jiàshǐrén jiǎnsù.")
 const newsWords27=[
+  ["吃","chī","把食物放進嘴裡嚥下去。","Ăn","你吃了嗎？","Bạn ăn gì chưa?","ㄔ"],
+  ["午飯","wǔ fàn","中午吃的那一餐。","Bữa trưa","一起吃午飯吧！","Đi ăn trưa cùng nhau nhé!","ㄨˇ ㄈㄢˋ"],
+  ["西部","xī bù","一個地區靠西的部分。","Miền tây, phía tây","他住在臺灣西部。","Anh ấy sống ở phía tây Đài Loan.","ㄒㄧ ㄅㄨˋ"],
+  ["國道","guó dào","本文指國家管理的高速公路。","Đường cao tốc quốc gia trong bài này","我們走國道一號。","Mình đi cao tốc số 1 nhé.","ㄍㄨㄛˊ ㄉㄠˋ"],
+  ["姐姐","jiě jie","比自己年長的姊妹。","Chị gái","姐姐來接我。","Chị đến đón mình.","ㄐㄧㄝˇ ˙ㄐㄧㄝ"],
+  ["宜蘭","yí lán","臺灣東北部的地名。","Nghi Lan","週末去宜蘭玩吧！","Cuối tuần đi Nghi Lan chơi nhé!","ㄧˊ ㄌㄢˊ"],
+  ["高公局","gāo gōng jú","交通部高速公路局的簡稱。","Cục Đường cao tốc Đài Loan","高公局公布了最新路況。","Cục Đường cao tốc vừa cập nhật tình hình giao thông.","ㄍㄠ ㄍㄨㄥ ㄐㄩˊ"],
+  ["清晨","qīng chén","天剛亮的時候。","Sáng sớm, lúc tờ mờ sáng","清晨的空氣很涼。","Sáng sớm trời mát lắm.","ㄑㄧㄥ ㄔㄣˊ"],
+  ["預估","yù gū","事先推算可能的結果。","Dự tính, ước tính trước","預估三點到家。","Dự tính ba giờ sẽ về đến nhà.","ㄩˋ ㄍㄨ"],
+  ["塞車","sāi chē","車太多，走得很慢或無法前進。","Kẹt xe","路上塞車，我會晚點到。","Đường kẹt quá, mình sẽ đến muộn một chút.","ㄙㄞ ㄔㄜ"],
+  ["往東","wǎng dōng","朝東方前進。","Đi về phía đông","從這裡往東走。","Từ đây đi về phía đông.","ㄨㄤˇ ㄉㄨㄥ"],
+  ["往西","wǎng xī","朝西方前進。","Đi về phía tây","這班車往西開。","Chuyến xe này chạy về hướng tây.","ㄨㄤˇ ㄒㄧ"],
+  ["鼎金系統","dǐng jīn xì tǒng","高雄的鼎金系統交流道。","Nút giao Đỉnh Kim","快到鼎金系統了。","Sắp đến nút giao Đỉnh Kim rồi.","ㄉㄧㄥˇ ㄐㄧㄣ ㄒㄧˋ ㄊㄨㄥˇ"],
+  ["燕巢系統","yàn cháo xì tǒng","高雄的燕巢系統交流道。","Nút giao Yến Sào","我們剛過燕巢系統。","Mình vừa qua nút giao Yến Sào.","ㄧㄢˋ ㄔㄠˊ ㄒㄧˋ ㄊㄨㄥˇ"],
+  ["仁武","rén wǔ","高雄市的一個區。","Quận Nhân Vũ ở Cao Hùng","我在仁武上班。","Mình làm ở Nhân Vũ.","ㄖㄣˊ ㄨˇ"],
+  ["左營端","zuǒ yíng duān","國道十號位於左營的一端。","Đầu tuyến cao tốc số 10 ở Tả Doanh","左營端附近車很多。","Gần đầu tuyến ở Tả Doanh đông xe lắm.","ㄗㄨㄛˇ ㄧㄥˊ ㄉㄨㄢ"],
+  ["路段","lù duàn","道路的一部分。","Đoạn đường","這個路段正在施工。","Đoạn này đang thi công.","ㄌㄨˋ ㄉㄨㄢˋ"],
+  ["南向","nán xiàng","往南行駛的方向。","Chiều đi về phía nam","南向車道很空。","Làn xe đi về phía nam khá vắng.","ㄋㄢˊ ㄒㄧㄤˋ"],
+  ["交通量","jiāo tōng liàng","衡量交通規模的數值，本文以車公里表示。","Lưu lượng giao thông, trong bài tính bằng xe-km","假日的交通量增加了。","Lưu lượng giao thông tăng vào ngày nghỉ.","ㄐㄧㄠ ㄊㄨㄥ ㄌㄧㄤˋ"],
+  ["倍數","bèi shù","表示一個量是另一個量的幾倍。","Số lần so với mốc ban đầu","比較倍數前要先看基準。","Trước khi so số lần tăng, cần xem mốc so sánh.","ㄅㄟˋ ㄕㄨˋ"],
+  ["億","yì","一萬個一萬。","Một trăm triệu","這座橋花了兩億元。","Cây cầu này tốn 200 triệu Đài tệ.","ㄧˋ"],
+  ["車公里","chē gōng lǐ","一輛車行駛一公里算一車公里。","Xe-km, đơn vị tính tổng quãng đường các xe đã đi","兩輛車各開三公里，合計六車公里。","Hai xe mỗi xe chạy 3 km, tổng cộng 6 xe-km.","ㄔㄜ ㄍㄨㄥ ㄌㄧˇ"],
+  ["公里","gōng lǐ","一千公尺。","Kilômét","還有兩公里就到了。","Còn hai cây số nữa là tới.","ㄍㄨㄥ ㄌㄧˇ"],
+  ["精確","jīng què","準確而細密。","Chính xác, cụ thể","請給我精確的時間。","Cho mình biết giờ chính xác nhé.","ㄐㄧㄥ ㄑㄩㄝˋ"],
+  ["合適","hé shì","符合需要或情況。","Phù hợp","幾點出門比較合適？","Mấy giờ đi thì hợp lý hơn?","ㄏㄜˊ ㄕˋ"],
+  ["合計","hé jì","把各項加起來。","Cộng lại, tổng cộng","車票合計六百元。","Tiền vé tổng cộng 600 Đài tệ.","ㄏㄜˊ ㄐㄧˋ"],
+  ["車子","chē zi","口語中對車輛的稱呼。","Xe, cách gọi trong giao tiếp","車子停在哪裡？","Xe đậu ở đâu vậy?","ㄔㄜ ˙ㄗ"],
+  ["分散","fēn sàn","分布在不同時間或地點。","Phân tán, rải ra","分散出發時間可以減少塞車。","Đi lệch giờ nhau có thể giúp giảm kẹt xe.","ㄈㄣ ㄙㄢˋ"],
+  ["之內","zhī nèi","不超過某個範圍。","Trong vòng","請在三天之內回覆。","Vui lòng trả lời trong vòng ba ngày.","ㄓ ㄋㄟˋ"],
+  ["駕駛人","jià shǐ rén","開車的人。","Người lái xe","請駕駛人減速。","Đề nghị người lái xe giảm tốc độ.","ㄐㄧㄚˋ ㄕˇ ㄖㄣˊ"],
   ["媽","mā","對母親的稱呼。","Mẹ, má","媽，我到家了。","Mẹ ơi, con về rồi.","ㄇㄚ"],
   ["台東","tái dōng","位於臺灣東南部的地名。","Đài Đông","我在台東念書。","Mình học ở Đài Đông.","ㄊㄞˊ ㄉㄨㄥ"],
   ["台北","tái běi","位於臺灣北部的地名。","Đài Bắc","他昨天回台北了。","Hôm qua anh ấy về Đài Bắc rồi.","ㄊㄞˊ ㄅㄟˇ"],

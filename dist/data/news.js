@@ -2,6 +2,69 @@
 const feed27=[
 // NEWS27
   {
+    "date": "2026-12-31",
+    "title": "元旦開車往南走，幾點出發比較好？",
+    "vi": "Ngày đầu năm, lái xe về phía nam lúc nào thì hợp lý?",
+    "source": "https://www.cna.com.tw/news/ahel/202612310274.aspx",
+    "lessons": [
+      // A1
+      [
+        "「一月一日早上要開車回家嗎？」「早上車多，我們吃完午飯再走吧！」",
+        "他們打算什麼時候走？",
+        "吃過午飯後|早飯前|前一天晚上",
+        "「吃完午飯再走」表示先吃飯，然後出發。",
+        "Cả hai định ăn trưa xong mới đi.",
+        "“Sáng mùng 1 mình lái xe về nhà à?” “Sáng đông xe lắm, ăn trưa xong hẵng đi nhé!”"
+      ],
+      // A2
+      [
+        "元旦那天，小美想走西部國道往南開。爸爸說：「最好早上六點以前出發，或是中午十二點以後再走。」小美早上十點才下班。",
+        "小美下班後想照爸爸的建議走，可以選幾點？",
+        "下午一點|上午十點半|上午十一點半",
+        "她下班時已經過了六點，三個時間中只有下午一點在中午以後。",
+        "Lúc tan ca thì đã qua 6 giờ sáng. Trong ba lựa chọn, chỉ 1 giờ chiều là sau 12 giờ trưa.",
+        "Ngày đầu năm, Tiểu Mỹ định đi cao tốc phía tây để về miền nam. Bố dặn cô nên đi trước 6 giờ sáng hoặc đợi qua 12 giờ trưa hãy đi. Mãi 10 giờ sáng cô mới tan ca."
+      ],
+      // B1
+      [
+        "元旦連假第一天，阿明和姐姐都打算下午兩點開車出門。姐姐走西部國道南下，阿明則走國道五號往宜蘭。高公局建議，前者中午十二點以後就可以出發，後者若沒趕上清晨五點前的時段，最好等到下午五點以後。",
+        "要配合建議的時段，誰得改時間？",
+        "只有阿明|只有姐姐|兩人都得改|兩人都不用改",
+        "下午兩點適合姐姐的路線，卻還沒到國五南下的建議時段。",
+        "Hai giờ chiều đã hợp với tuyến của chị. Nếu đi Quốc lộ cao tốc số 5 về phía nam, A Minh nên đợi qua 5 giờ chiều.",
+        "Ngày đầu kỳ nghỉ Tết Dương lịch, A Minh và chị gái đều định lái xe đi lúc 2 giờ chiều. Chị đi về phía nam theo cao tốc phía tây, còn A Minh đi cao tốc số 5 về Nghi Lan. Theo Cục Đường cao tốc, chị có thể đi sau 12 giờ trưa. Riêng A Minh, nếu không kịp đi trước 5 giờ sáng thì tốt nhất nên đợi qua 5 giờ chiều."
+      ],
+      // B2
+      [
+        "高公局預估，元旦有十個國道路段可能壅塞。有人看了消息就說：「只要不往南開，就不用擔心塞車。」住在高雄的同事卻提醒他，國道十號往東從鼎金系統到燕巢系統、往西從仁武到左營端，都在名單上。",
+        "同事為什麼特別提到國道十號？",
+        "用不同方向的例子指出原來的說法太絕對|證明往西比往東更容易塞車|提醒大家十個路段都在高雄|說明兩個方向已經禁止通行",
+        "東向和西向都有可能塞車的路段，預估也不代表已經發生。",
+        "Có đoạn có thể ùn tắc ở cả chiều đông lẫn chiều tây. Chỉ riêng hai ví dụ này đã đủ bác bỏ nhận định ban đầu.",
+        "Cục Đường cao tốc dự báo có 10 đoạn cao tốc có thể ùn tắc vào ngày đầu năm. Đọc tin xong, có người bảo “Miễn đừng chạy về phía nam thì lo gì kẹt xe.” Một đồng nghiệp ở Cao Hùng nhắc anh rằng trên cao tốc số 10, cả đoạn từ nút giao Đỉnh Kim đến nút giao Yến Sào theo hướng đông lẫn đoạn từ Nhân Vũ đến cuối tuyến ở Tả Doanh theo hướng tây đều nằm trong danh sách."
+      ],
+      // C1
+      [
+        "元旦全國國道交通量預估約為平日年平均的一點二倍，南向則約為平日年平均的一點三倍。有人據此認為，南向的交通量比全國還大。問題在於，前一個倍數是拿全國的交通量跟全國平日的數字比，後一個倍數用的卻是南向平日的數字。",
+        "這兩個倍數可以支持哪一項判斷？",
+        "南向相對於自身平日水準的增幅較大|南向占全國交通量的三成|南向比全國多出一成的交通量|全國各方向的增幅都相同",
+        "比較基準不同，能比較的是各自增加的比例，不能把倍數當成總量。",
+        "So với mức thường ngày của từng nhóm, chiều nam tăng khoảng 30%, còn toàn mạng lưới tăng khoảng 20%. Hai tỷ lệ này không cho biết bên nào có tổng lưu lượng lớn hơn.",
+        "Ngày đầu năm, lưu lượng trên toàn mạng lưới cao tốc dự kiến gấp khoảng 1,2 lần mức trung bình ngày thường trong năm. Riêng chiều đi về phía nam, con số này là 1,3 lần. Có người từ đó suy ra lưu lượng chiều nam còn lớn hơn cả nước. Họ bỏ qua một điểm quan trọng. Tỷ lệ đầu lấy mức ngày thường của toàn mạng lưới làm mốc, còn tỷ lệ sau chỉ so với mức ngày thường của riêng chiều nam."
+      ],
+      // C2
+      [
+        "高公局預估，元旦國道交通量達一億一千一百萬車公里。這個數字看似精確，用它回答「我會多花幾分鐘在路上」卻未必合適。一輛車開一百公里，跟十輛車各開十公里，合計都是一百車公里。即使連車數和行駛距離都相同，車子是分散在一天之內上路，還是集中在同一小時進入同一路段，對駕駛人而言，恐怕比總數更有意義。",
+        "作者先舉兩種車公里相同的情形，再假設車數和距離也相同，用意何在？",
+        "逐步排除差異，凸顯總量無法反映車流在時間與空間上的分布|把交通量換算成固定的延誤時間|質疑高公局把短程車輛重複計算|主張只要掌握車數就能預測個人車程",
+        "先說明同一總量可有不同組合，再固定車數與距離，讓讀者看出車流何時、在哪裡集中仍是關鍵。",
+        "Tác giả lần lượt giữ nguyên tổng xe-km, rồi cả số xe và quãng đường. Ngay cả vậy, xe dồn vào đâu và lúc nào vẫn là điều con số tổng không cho biết.",
+        "Cục Đường cao tốc dự báo tổng quãng đường các xe đi trên cao tốc ngày đầu năm đạt 111 triệu xe-km. Con số có vẻ chính xác, nhưng chưa chắc giúp bạn biết mình sẽ đi lâu hơn bao nhiêu phút. Một xe chạy 100 km hay 10 xe mỗi xe chạy 10 km đều cho tổng cộng 100 xe-km. Ngay cả khi số xe và quãng đường đều như nhau, điều người lái quan tâm hơn có lẽ là xe ra đường rải rác cả ngày hay cùng đổ vào một đoạn đường trong một giờ."
+      ]
+    ]
+  },
+
+  {
     "date": "2026-12-30",
     "title": "元旦連假加開兩班車，哪一班適合你？",
     "vi": "Tết Dương lịch có thêm hai chuyến tàu, bạn đi chuyến nào?",
