@@ -28,7 +28,7 @@ function practiceHub(){
  const resume=next?b(next[2]+' · '+next[0],next[3],next[1]):
  round&&round.i<round.ids.length?b(n21(5),"open10('round')",(round.i+1)+'/'+round.ids.length):
  !lang9&&savedDaily()?b('Tiếp tục bài hôm nay','daily()',(savedDaily().index+1)+'/10'):''
- return `<section class="nawHub practiceHub">${hubTitle(2,'練習室')}${resume}
+ return `<section class="nawHub practiceHub">${hubTitle(2,'練習室')}${resume}${tutorLink()}
  <div class="lessonBand">${lang9?select9():selectLevel()}</div>
  <div class="skillList">${sections.map(([label,body],index)=>practiceGroup(index,label,body)).join('')}</div>
  ${news27()}</section>`

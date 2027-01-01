@@ -199,3 +199,33 @@ console.log('OK guest, two identities, stale write, cross-account, assets')
  assert.equal((await call('other-device',url,peer)).status,403)
  console.log('OK two devices, saved words, removals, conflicting scores, isolation')
 }
+
+// Isolate provider calls and quota counters for each study mode.
+{
+ const original=globalThis.fetch
+ const sample={question:'昨天他＿＿了兩杯茶。',options:['買','比','的','從'],zh:'買是動詞。',vi:'Hôm qua anh ấy mua hai ly trà.'}
+ const env={GEMINI_API_KEY:crypto.randomUUID(),NAW_TUTOR_EMAIL:'test@example.org',BUCKET:{get:()=>null,put:()=>({etag:'ok'})}}
+ const send=(task,band='B2',adultConsent=true)=>app.fetch(new Request(origin+'/api/tutor',{
+  method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':'test','oai-authenticated-user-email':env.NAW_TUTOR_EMAIL},
+  body:JSON.stringify({task,band,text:'買',adultConsent})}),env)
+ let calls=0,invalid=false
+ try{
+  globalThis.fetch=async(_,opts)=>{
+   calls++
+   const sent=JSON.parse(opts.body)
+   assert.match(sent.systemInstruction.parts[0].text,/Level: B2/)
+   assert.equal(sent.contents[0].parts[0].text,'買')
+   const text=sent.generationConfig.responseMimeType==='application/json'?JSON.stringify(invalid?{...sample,options:['買','買','比','的']}:sample):'買 · mǎi · mua'
+   return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text}]}}]})
+  }
+  assert.equal((await send('constructor')).status,400)
+  assert.equal((await send('quiz','X')).status,400)
+  assert.equal((await send('correct','B2',false)).status,403)
+  assert.equal(calls,0)
+  for(const task of ['translate','correct','compare','dialogue'])assert.equal((await (await send(task)).json()).answer,'買 · mǎi · mua')
+  assert.deepEqual((await (await send('quiz')).json()).exercise,sample)
+  invalid=true
+  assert.equal((await send('quiz')).status,502)
+  console.log('OK five AI tasks, consent, level, malformed questions (simulated Gemini)')
+ }finally{globalThis.fetch=original}
+}

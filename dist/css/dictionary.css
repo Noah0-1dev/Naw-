@@ -41,9 +41,20 @@ html body dialog#lessonLookup{
 }
 .dict .lookupPanel .hubTitle{flex-wrap:wrap;gap:5px}
 
-.dict .nawTutor{padding:10px 14px;margin:12px 0;background:var(--surface);color:var(--ink);border:1px solid var(--border);border-radius:14px;line-height:1.6}
-.dict .nawTutor summary{cursor:pointer;padding:8px 0;font-weight:700}
-.dict .nawTutor label{display:flex;align-items:center;gap:10px;min-height:44px}
-.dict .nawTutor input[type=checkbox]{flex:none;width:20px;height:20px;min-width:20px;padding:0;appearance:auto}
-.dict .nawTutor button{width:100%;min-height:46px;margin:10px 0;background:var(--accent);color:var(--onAccent);border-radius:12px}
-.dict .nawTutor [role=status]{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.85}
+html body dialog#studyAI{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(94vw,560px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;padding:0;border:1px solid var(--border,#b8cacf);border-radius:22px;background:var(--surface,#fff);color:var(--ink,#162842);text-align:left}
+#studyAI::backdrop{background:#0b1e3e80}
+#studyAI .aiTop{display:flex;position:sticky;top:0;z-index:2;justify-content:space-between;align-items:center;margin:0;padding:12px 18px;background:inherit;color:inherit;box-shadow:none;border:0;border-bottom:1px solid var(--border,#bbc)}
+#studyAI .aiBody{padding:16px 18px max(24px,env(safe-area-inset-bottom));line-height:1.55}
+#studyAI .aiChoices{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px}
+#studyAI :is(button,select,textarea){box-sizing:border-box;min-height:44px;min-width:0;width:100%;padding:9px 10px;box-shadow:none;font-size:16px;color:var(--ink,#162842);background:var(--surface,#fff);border:1px solid var(--border,#bbc);border-radius:12px}
+#studyAI .aiTop button{width:auto}
+#studyAI option{color:#132646;background:white}
+#studyAI textarea{margin-top:12px;resize:vertical;line-height:1.6}
+#studyAI .aiSample{text-align:left;font-size:14px;border-style:dashed}
+#studyAI .aiSample[hidden]{display:none}
+#studyAI p{font-size:14px;line-height:1.65}
+#studyAI label{display:flex;align-items:center;gap:10px;min-height:44px}
+#studyAI input{appearance:auto;width:20px;height:20px;flex:none}
+#studyAI button.aiSend{margin-top:12px;background:var(--accent,#106357);color:var(--onAccent,#fff);font-weight:700}
+#studyAI [role=status]:not(:empty){margin-top:16px;padding-top:12px;border-top:1px solid var(--border,#bbc);white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
+#studyAI [role=status] button{margin-top:8px;text-align:left;opacity:1}

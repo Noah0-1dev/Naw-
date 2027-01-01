@@ -36,7 +36,7 @@ function lessonDictionary(){
  const y=window.scrollY
  dialog.querySelector('button').onclick=()=>dialog.close()
  dialog.onclose=()=>{
-  resetTutor()
+
   clearTimeout(dTimer)
   pending32?.abort()
   window.speechSynthesis?.cancel()
@@ -63,10 +63,10 @@ function dBack(){if(dFrom===-3)return tab30(3);if(dFrom===-4)return tab30(4);if(
 function dView(){
  dBuild()
  if(!data20)fetch20().then(()=>{if($('dFind')){dBuild();dResults()}})
- return `<section class="dict"><div class="lookupPanel"><div class="hubTitle"><h2>${dTitle[L20()]}</h2><button type="button" class="clearLookup" onclick="clearLookup()">× ${text30('Xóa','Clear','Hapus','クリア','清除')}</button></div>${directionPicker()}<form onsubmit="event.preventDefault();submit32()"><textarea rows="2" id="dFind" aria-label="${dTitle[L20()]}" placeholder="${local20('Nhập từ, Pinyin hoặc câu Trung / Việt','輸入中文、越南文或拼音','Enter a word, Pinyin or a Chinese sentence')}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="1500" onkeydown="if(event.key==='Enter'&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){event.preventDefault();submit32()}" oncompositionend="this.dispatchEvent(new Event('input'))" oninput="resetTutor();if(event.isComposing)return;pending32?.abort();dQuery=this.value;dCap=10;dChosen='';clearTimeout(dTimer);$('dOutput').innerHTML='';dTimer=setTimeout(dResults,240)">${escapeText(dQuery)}</textarea><button>${T20(18)}</button></form><label class="lookupConsent"><input id="ask33" type="checkbox" style="flex:none;width:20px;height:20px;min-width:20px;padding:0">${local20('Cho phép gửi nội dung chưa có bản dịch tới Google hoặc MyMemory khi bấm Tra.','按下搜尋時，允許將未收錄的內容傳給 Google 或 MyMemory 翻譯。','Allow Google or MyMemory translation of missing results on Search.')}</label></div>${tutorPanel()}<div id="dOutput" aria-live="polite"></div></section>`
+ return `<section class="dict"><div class="lookupPanel"><div class="hubTitle"><h2>${dTitle[L20()]}</h2><button type="button" class="clearLookup" onclick="clearLookup()">× ${text30('Xóa','Clear','Hapus','クリア','清除')}</button></div>${directionPicker()}<form onsubmit="event.preventDefault();submit32()"><textarea rows="2" id="dFind" aria-label="${dTitle[L20()]}" placeholder="${local20('Nhập từ, Pinyin hoặc câu Trung / Việt','輸入中文、越南文或拼音','Enter a word, Pinyin or a Chinese sentence')}" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search" maxlength="1500" onkeydown="if(event.key==='Enter'&&!event.isComposing&&!event.shiftKey&&event.keyCode!==229){event.preventDefault();submit32()}" oncompositionend="this.dispatchEvent(new Event('input'))" oninput="if(event.isComposing)return;pending32?.abort();dQuery=this.value;dCap=10;dChosen='';clearTimeout(dTimer);$('dOutput').innerHTML='';dTimer=setTimeout(dResults,240)">${escapeText(dQuery)}</textarea><button>${T20(18)}</button></form><label class="lookupConsent"><input id="ask33" type="checkbox" style="flex:none;width:20px;height:20px;min-width:20px;padding:0">${local20('Cho phép gửi nội dung chưa có bản dịch tới Google hoặc MyMemory khi bấm Tra.','按下搜尋時，允許將未收錄的內容傳給 Google 或 MyMemory 翻譯。','Allow Google or MyMemory translation of missing results on Search.')}</label></div>${tutorLink('dictionary')}<div id="dOutput" aria-live="polite"></div></section>`
 }
 function dPick(i,keep=false){
- resetTutor()
+
  let r=dList[i];if(!r)return
  dChosen=r.z; if(!keep)dQuery=r.z;dRecent=[r.z,...dRecent.filter(x=>x!==r.z)].slice(0,8)
  try{nawStore().setItem('hua-dict',JSON.stringify(dRecent))}catch{}
@@ -81,66 +81,4 @@ function dRank(r,q){
  if(sm.startsWith(q)||z.startsWith(q)||p.startsWith(q)||b.startsWith(q)||en.startsWith(q))return 3
  if(sm.includes(q)||z.includes(q)||v.includes(q)||p.includes(q)||b.includes(q))return 4
  return en.includes(q)?5:6
-}
-
-let activeTutor
-function tutorPanel(){
- if(!nawProfile.tutor)return ''
- const t=text30
- return `<details class="nawTutor">
- <summary>${t('Giải thích với Gemini','Ask Gemini','Tanya Gemini','Gemini に質問','請 Gemini 解說')} · 繁中 ⇄ Việt</summary>
- <p>${t('Chỉ gửi câu trong ô tra cho Google. Không nhập thông tin riêng tư. Google có thể dùng nội dung để cải thiện dịch vụ. AI có thể sai.',
- 'Only the search text goes to Google. Avoid private information. Google may use it to improve services. AI can be wrong.',
- 'Hanya teks pencarian dikirim ke Google. Hindari data pribadi. Google dapat menggunakannya untuk meningkatkan layanan. AI bisa salah.',
- '入力文だけを Google に送信します。個人情報は入力しないでください。サービス改善に使われる場合があります。AI は誤ることがあります。',
- '僅將輸入的句子傳送給 Google，請勿輸入個資。內容可能用於改善服務。AI 可能出錯。')}</p>
- <label><input type="checkbox"> ${t('Tôi đủ 18 tuổi và đồng ý gửi câu này.','I am 18+ and agree to send this text.','Saya berusia 18+ dan setuju mengirim teks ini.','18歳以上で送信に同意します。','我已滿 18 歲並同意傳送這段文字。')}</label>
- <button type="button" onclick="askTutor(this)">${t('Gửi cho Gemini','Send to Gemini','Kirim ke Gemini','Gemini に送信','傳送給 Gemini')}</button>
- <div role="status" dir="auto"></div></details>`
-}
-function resetTutor(){
- activeTutor?.abort()
- activeTutor=null
- const panel=document.querySelector?.('.nawTutor')
- if(!panel)return
- panel.querySelector('input').checked=false
- panel.querySelector('button').disabled=false
- panel.querySelector('[role=status]').textContent=''
-}
-async function askTutor(button){
- const field=$('dFind'),text=field.value.trim(),box=button.closest('details')
- const status=box.querySelector('[role=status]'),agree=box.querySelector('input')
- const say=(vi,en,id,ja,zh)=>status.textContent=text30(vi,en,id,ja,zh)
- if(!text||text.length>400)return say('Nhập từ 1 đến 400 ký tự.','Enter 1–400 characters.','Masukkan 1–400 karakter.','1〜400文字で入力してください。','請輸入 1 至 400 字。')
- if(!agree.checked)return say('Hãy xác nhận trước khi gửi.','Confirm before sending.','Konfirmasi dahulu.','送信前に確認してください。','請先勾選確認。')
- if(!navigator.onLine)return say('Gemini cần có mạng.','Internet required.','Perlu internet.','オンラインで利用できます。','請連上網路。')
- if(button.disabled)return
- activeTutor?.abort()
- const ctrl=activeTutor=new AbortController()
- const current=()=>field.isConnected&&activeTutor===ctrl&&field.value.trim()===text
- const timer=setTimeout(()=>ctrl.abort(),23000)
- button.disabled=true
- agree.checked=false
- say('Đang phân tích…','Analysing…','Menganalisis…','分析中…','分析中…')
- try{
-  const res=await fetch('/api/tutor',{method:'POST',credentials:'same-origin',cache:'no-store',signal:ctrl.signal,
-   headers:{'Content-Type':'application/json'},body:JSON.stringify({text,adultConsent:true})})
-  const data=await res.json()
-  if(!current())return
-  if(res.ok&&data.answer){status.textContent=data.answer;return}
-  if(res.status===429)return data.error==='daily'?
-   say('Đã hết lượt hôm nay.','Daily limit reached.','Batas harian tercapai.','本日の上限です。','已達每日上限。'):
-   say('Chờ 5 giây rồi thử lại.','Wait 5 seconds.','Tunggu 5 detik.','5秒お待ちください。','請等 5 秒。')
-  if(data.error==='disabled'){
-   nawProfile.tutor=false
-   return say('AI chưa khả dụng. Kiểm tra quyền trong mục Cá nhân.','Check AI access in Profile.','Periksa akses AI di Profil.','プロフィールで利用権を確認してください。','請至個人頁確認 AI 使用權。')
-  }
-  if(res.status===401)return say('Hãy đăng nhập lại.','Please sign in.','Masuk kembali.','再ログインしてください。','請重新登入。')
-  throw Error()
- }catch{
-  if(current())say('Gemini tạm thời không trả lời. Bạn vẫn tra được từ bên dưới.','Gemini unavailable. Local lookup still works.','Gemini tidak tersedia. Kamus tetap aktif.','Gemini は利用できません。辞書は使えます。','Gemini 暫時無法回覆，仍可使用下方的字典。')
- }finally{
-  clearTimeout(timer)
-  if(activeTutor===ctrl){button.disabled=false;activeTutor=null}
- }
 }
