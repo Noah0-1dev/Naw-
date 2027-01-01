@@ -58,3 +58,16 @@ html body dialog#studyAI{position:fixed;inset:0;margin:auto;box-sizing:border-bo
 #studyAI button.aiSend{margin-top:12px;background:var(--accent,#106357);color:var(--onAccent,#fff);font-weight:700}
 #studyAI [role=status]:not(:empty){margin-top:16px;padding-top:12px;border-top:1px solid var(--border,#bbc);white-space:pre-wrap;line-height:1.8;overflow-wrap:anywhere}
 #studyAI [role=status] button{margin-top:8px;text-align:left;opacity:1}
+#studyAI .liveConversation[hidden],#studyAI .mic[hidden]{display:none!important}
+#studyAI .chatBar{display:flex;align-items:center;gap:10px;margin:9px 0}
+#studyAI .chatBar>*{flex:1;min-width:0}
+#studyAI .chatBar button{font-size:15px}
+#studyAI .chatLog{max-height:36dvh;min-height:68px;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px;padding:12px 4px;overflow-wrap:anywhere}
+#studyAI .chatLog>div{flex:none;max-width:86%;white-space:pre-wrap;font-size:18px;padding:10px 14px;line-height:1.65}
+#studyAI .myTurn,#studyAI button.sendChat{background:var(--accent,#106357);color:var(--onAccent,#fff)}
+#studyAI .myTurn{align-self:flex-end;border-radius:18px 18px 4px 18px}
+#studyAI .aiTurn{align-self:flex-start;border:1px solid var(--border,#bcc);border-radius:18px 18px 18px 4px}
+#studyAI .aiTurn button{display:block;width:auto;font-size:14px;margin-top:4px}
+#studyAI .chatPrivacy{border-top:1px solid var(--border,#bcc)}
+#studyAI .chatNotice:not(:empty){font-size:14px;margin-top:6px}
+#studyAI .chatBar button:disabled{opacity:.6}

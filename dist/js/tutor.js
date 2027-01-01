@@ -3,7 +3,7 @@ const tutorTasks=[
  ['translate','Dịch và giải thích','Translate and explain','Terjemahkan','翻訳と解説','翻譯與解析','明天可以跟我換班嗎？'],
  ['correct','Sửa câu','Correct a sentence','Koreksi kalimat','添削','修改句子','我昨天有去學校了。'],
  ['compare','Phân biệt từ','Compare words','Bandingkan kata','類義語の比較','詞語辨析','獎學金、助學金'],
- ['dialogue','Luyện hội thoại','Dialogue','Percakapan','会話練習','情境對話','打電話給店長請假'],
+ ['dialogue','Trò chuyện với AI','Chat with AI','Obrolan AI','AIと会話','跟 AI 聊天',''],
  ['quiz','Tạo câu trắc nghiệm','Quick quiz','Kuis','練習問題','出一道選擇題','與其……不如……']
 ]
 function tutorTitle(){return text30('Gia sư AI','AI tutor','Tutor AI','AI講師','AI 家教')}
@@ -38,7 +38,12 @@ function openTutor(source){
  const sample=d.querySelector('.aiSample'),send=d.querySelector('.aiSend')
  band.value=bands.includes(level)?level:'B1'
  field.value=source==='dictionary'?$('dFind').value:source==='word'?$('wordTitle').textContent:''
+ const chat=attachConversation(d,allowed)
+ if(source==='chat')modeSelect.value='dialogue'
  function reset(){
+  const chatting=modeSelect.value==='dialogue'
+  chat.setVisible(chatting)
+  if(chatting){activeTutor?.abort();activeTutor=null;return}
   activeTutor?.abort()
   activeTutor=null
   send.disabled=false
@@ -53,12 +58,12 @@ function openTutor(source){
  field.oninput=modeSelect.onchange=band.onchange=reset
  d.querySelector('header button').onclick=()=>d.close()
  send.onclick=()=>{
-  if(allowed)return askTutor(send)
+  if(allowed)return sendTutorTask(send)
   d.close()
   if(nawProfile.signedIn)openAIAccess()
   else $('nawOpen').click()
  }
- d.onclose=()=>{reset();d.remove()}
+ d.onclose=()=>{activeTutor?.abort();activeTutor=null;chat.dispose();d.remove()}
  document.body.append(d)
  reset()
  d.showModal()
@@ -87,7 +92,7 @@ function showExercise(box,q){
   box.append(b)
  }
 }
-async function askTutor(button){
+async function sendTutorTask(button){
  const box=button.closest('dialog'),field=box.querySelector('textarea'),text=field.value.trim()
  const task=box.querySelector('#aiMode').value,band=box.querySelector('#aiBand').value
  const status=box.querySelector('[role=status]'),agree=box.querySelector('input')

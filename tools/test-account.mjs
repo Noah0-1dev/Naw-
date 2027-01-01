@@ -205,14 +205,19 @@ console.log('OK guest, two identities, stale write, cross-account, assets')
  const original=globalThis.fetch
  const sample={question:'昨天他＿＿了兩杯茶。',options:['買','比','的','從'],zh:'買是動詞。',vi:'Hôm qua anh ấy mua hai ly trà.'}
  const env={GEMINI_API_KEY:crypto.randomUUID(),NAW_TUTOR_EMAIL:'test@example.org',BUCKET:{get:()=>null,put:()=>({etag:'ok'})}}
- const send=(task,band='B2',adultConsent=true)=>app.fetch(new Request(origin+'/api/tutor',{
+ const send=(task,band='B2',adultConsent=true,history)=>app.fetch(new Request(origin+'/api/tutor',{
   method:'POST',headers:{origin,'content-type':'application/json','oai-authenticated-user-id':'test','oai-authenticated-user-email':env.NAW_TUTOR_EMAIL},
-  body:JSON.stringify({task,band,text:'買',adultConsent})}),env)
+  body:JSON.stringify({task,band,text:'買',adultConsent,history})}),env)
  let calls=0,invalid=false
  try{
   globalThis.fetch=async(_,opts)=>{
    calls++
    const sent=JSON.parse(opts.body)
+   if(sent.contents.length===3){
+    assert.match(sent.systemInstruction.parts[0].text,/live conversation/)
+    assert.deepEqual(sent.contents.map(m=>[m.role,m.parts[0].text]),[['user','我想喝茶。'],['model','你要自己泡還是買？'],['user','買']])
+    return Response.json({candidates:[{finishReason:'STOP',content:{parts:[{text:'那你想喝哪一種茶？'}]}}]})
+   }
    assert.match(sent.systemInstruction.parts[0].text,/Level: B2/)
    assert.equal(sent.contents[0].parts[0].text,'買')
    const text=sent.generationConfig.responseMimeType==='application/json'?JSON.stringify(invalid?{...sample,options:['買','買','比','的']}:sample):'買 · mǎi · mua'
@@ -221,7 +226,14 @@ console.log('OK guest, two identities, stale write, cross-account, assets')
   assert.equal((await send('constructor')).status,400)
   assert.equal((await send('quiz','X')).status,400)
   assert.equal((await send('correct','B2',false)).status,403)
+  const history=[['我想喝茶。','你要自己泡還是買？']]
+  for(const bad of [[{role:'system'}],Array(6).fill(history[0]),[['a','']],[[1,2]]]){
+   assert.equal((await send('dialogue','B2',true,bad)).status,400)
+  }
+  assert.equal((await send('dialogue','B2',false,history)).status,403)
+  assert.equal((await send('compare','B2',true,history)).status,400)
   assert.equal(calls,0)
+  assert.equal((await (await send('dialogue','B2',true,history)).json()).answer,'那你想喝哪一種茶？')
   for(const task of ['translate','correct','compare','dialogue'])assert.equal((await (await send(task)).json()).answer,'買 · mǎi · mua')
   assert.deepEqual((await (await send('quiz')).json()).exercise,sample)
   invalid=true
