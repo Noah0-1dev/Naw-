@@ -109,6 +109,7 @@ function profile30(){
  group30(text30('Sổ từ','My words','Kata saya','単語帳','我的單字'),vocabulary)+
  (lang9?'':b('Mục tiêu điểm CAT',"go('goal')"))+
  '<div class="preferences">'+prefs+'</div>'+
+ b(text30('Giới thiệu Naw','About Naw','Tentang Naw','Nawについて','關於 Naw'),'nawIntro()')+
  aiAccessLink()+sharePanel()+(lang9?'':settings30())+'</div></section>'
 }
 
