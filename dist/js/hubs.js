@@ -113,13 +113,13 @@ function profile30(){
 }
 
 // Always share the public homepage, including from offline HTML and preview builds.
-const nawPublicURL='https://dao-hoa-ngu-v2-naw.adventurouspigeon33.chatgpt.site'
+const nawPublicURL='https://naw-v87.pages.dev'
 function sharePanel(){
  const title=text30('Chia sẻ Naw','Share Naw','Bagikan Naw','Nawを共有','分享 Naw')
  const copy=text30('Sao chép liên kết','Copy link','Salin tautan','リンクをコピー','複製連結')
  const qr=text30('Quét để mở Naw','Scan to open Naw','Pindai untuk membuka Naw','スキャンして開く','掃描開啟 Naw')
  return group30(title,`<div class="shareNaw">
-  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQAQAAAAAAznf9AAACzklEQVR42u3dy2okMQwFUGvI//+yZ5O0LdnFbAIDpdMQ0iTdZ1GCi1x+VMzx268/A4lEIpFIJBKJRCKRSCQSiUQif+H19fMm0p/niM/PGPP7E/PzuXn9jvIgkcgOebnybnxnZJS/zy1J799RHiQS2SMva+84HzvNkbrOnJvKg0QiO+RlHV3Hp5u89ZGuJRKJlJc5N3Nqrq7TtUQikX3zch5j8zh6yp/x97x8R3mQSGSPvIzHzjJKlxkjz5a7lkgksgEZ/9oPuXJx/Y6HzlJ5kEhkh/4ytpVCdfZ79ZTrHmakNN1XGSkPEol8+3h8X0kUW1bG1lFGGofvaelaIpHIPnm5usQ13o5tXidSb7lnZE5M5UEika8ky/3LnJkzjc3zJ87dkcqDRCJ79Jf7Css8qxNbR3mm6/leeZBIZIf+svaTNRHPefJzr6TyIJHId+dlvSe5j7NzLo5jDG5+HIlEdusvI83x5BSMcvLGSs1w/xKJRHYgv27j8Px+llWYY+s243tn5J6ZyoNEIt+dl3kcvudipO5zpr5zHl2p8iCRyLfn5VqLPo8V6Hk+p47Qrb9EIpFd+8tzDWZOznxO8PkZ5UEika8k0/x4XnU5y07IPOqOy3pM5UEikR3ycoy8Kj2uMz55fF7nhZQHiUR2GI/vK9GjZGLeT77vgTQeRyKR/fJy9ZT5HOBzp/gaq8/jLCPlQSKR7x+P1zWWM3WVOVHvTytXHiQS2SMvj3+ktZXjcpLw/bfyIJHIt4/HbzvH6zN64ugyb6uOlAeJRL47L+szxvMTKOKSkeM4S1h5kEhkj7x8SsF6MuYoczyzJKbyIJHI9+dlfu17xOt6zPEwN648SCSyX17WJJypnxzHmW6uJRKJ7JSX8/I+rncp69POzPcgkchOeRlHf7mSsZ7etieq9URIJLIF+bj+0rVEIpFIJBKJRCKRSCQSiUQikf+Z/Aunmwc9VQndAQAAAABJRU5ErkJggg==" width="196" height="196" alt="QR · Naw">
+  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAlAAAAJQAQAAAABpmWfoAAACrUlEQVR4nO3d227DIAyAYTz1/V+ZXRDqE1SalEYe+pFW0TT7FG6s4Dggvd3Vfm6ToKCgoKCgoKCgoKCgoKCgoKCgrvaaHXGH+3WsX59yHZX3Zzy36gChoKCOoV7a1cy7tBGlbC5eY1Y+9/argoKCgsrtZb/4iCTufkqaf5Joz739qqCgoKBye+1+0GilR1r7VP1Qc4BQUFDHUNt4NZrmqkYmK95l2VZzgFBQUMdQLl710J9/Np8lKYP1hauCgoKCys3EK//UT94ZrBG1fA7Ln3v7VUFBQUHlJrv5nWbaYxXD7j9qDhAKCuoYyt1fxZg045TOAyXFMI1eNQcIBQV1DCU6w1vFIGk9/DqPtxafH9YcIBQU1DGU+AikvVWuqqc+9VdQUFCPUe/5YIxbtp5d45g9szX7vLDqAKGgoI6hUv3VrF8Y/dHzzwn9vJD5IBQU1EPUsl7Uxqw4O7T1WOJ+qTlAKCioYyi3PsOqfkGfCnaX4/J5+ZuvCgoKCio3tz6DXPM9nQeOz27OsD0fsWoOEAoK6hhKYu3CunJh9lqLd1zkr6CgoB6iZFW1YI9o9PJ1WfbM268KCgoKKrcUrzTXHnvze1wHi3w7FBTUI1R4PtivdRhkGbdszMrrY9UcIBQU1DHUh/uruIr7uhGvoKCgHqJSffvsi8tZxXnhKn7VHCAUFNQx1HZ/HL92+zjm54WxAqvmAKGgoI6hPu6P4/fyWs8Tv3JVUFBQULlt98cZ3+2bz+LutvK6fTUHCAUFdQz1cb+JOSfMbzevqhtqDhAKCuoYahuvdBfC9o5a2p/7T9gdc2oOEAoK6hhquz+On/V1l8+an34Fv5oDhIKCOoZavI/Tmn9j0NaI2u+8jwMFBfUotd0f5++t5gChoKCgoKCgoKCgoKCgoKCgoP419Qvfysat/7TERgAAAABJRU5ErkJggg==" width="196" height="196" alt="QR · Naw">
   <strong>${qr}</strong>
   ${typeof navigator!=='undefined'&&navigator.share?button9(title,'shareNaw(this,true)'):''}
   ${button9(copy,'shareNaw(this,false)')}

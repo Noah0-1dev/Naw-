@@ -96,6 +96,7 @@ const nawProfile=(()=>{
   by('Close').textContent=t('Đóng ×','關閉 ×','Close ×')
   by('Name').textContent=id?(email||'ChatGPT'):t('Góc học tập riêng','個人學習空間','Your study space')
   by('Text').textContent=id?t('Sổ từ, tiến độ và lịch sử thi được lưu theo tài khoản.','單字本、進度與測驗紀錄會儲存在你的帳戶中。','Your vocabulary, progress and test history are saved to your account.'):t('Đăng nhập để học tiếp trên thiết bị khác. Dữ liệu khách vẫn ở trình duyệt này và được giữ riêng.','登入後即可跨裝置接續學習。訪客紀錄會另外留在此瀏覽器。','Sign in to continue on other devices. Guest data stays separate on this browser.')
+  if(!hosted)by('Text').textContent=t('Trên trang này, tiến độ chỉ lưu trong trình duyệt. Đăng nhập sẽ mở trang Naw gốc để đồng bộ và dùng AI nếu được cấp quyền. Tiến độ ở đây không tự chuyển sang đó.','此頁的進度只存在瀏覽器中。登入會開啟 Naw 原站，以同步進度並使用已授權的 AI 功能。此頁的進度不會自動轉移。','Progress here stays in this browser. Sign in on the original Naw site for sync and approved AI access. Progress here does not transfer automatically.')
   by('Info').textContent=error==='reload'?t('Tiến độ đã thay đổi ở tab khác. Tải lại sẽ bỏ các thay đổi chưa lưu tại đây.','另一分頁已更新，重新載入會捨棄本頁未儲存的變更。','Another tab updated your progress. Reloading discards unsaved changes.'):status
   if(error==='merge')by('Info').textContent=t('Có thay đổi từ thiết bị khác. Hãy hoàn thành bài đang làm trước khi gộp và tải lại trang.','其他裝置有更新。請先完成練習再合併並重新載入。','Finish this exercise before merging and reloading.')
   by('Retry').hidden=!error
