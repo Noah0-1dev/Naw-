@@ -6,7 +6,7 @@ function attachConversation(dialog,allowed){
  const old=[...body.children].slice(1),t=text30
  const chat=document.createElement('section')
  chat.className='liveConversation'
- const micText=t('Nói','Speak','Bicara','話す','說話')
+ const micText=t('Bật mic','Start mic','Mulai mic','マイク開始','開啟麥克風')
  const listen=t('Nghe','Listen','Dengar','聞く','聽')
  const sendText=t('Gửi','Send','Kirim','送信','傳送')
  const resetText=t('Đoạn chat mới','New chat','Obrolan baru','新しい会話','新對話')
@@ -96,7 +96,18 @@ function attachConversation(dialog,allowed){
   window.speechSynthesis?.cancel()
   const prefix=input.value,canSend=hands.checked&&!prefix.trim()
   let r,timeout,settle,waiting=false,last='',final=false
-  const stopLabel=t('Dừng','Stop','Stop','停止','停止')
+  const stopLabel=t('Tắt mic','Stop mic','Matikan mic','マイク停止','關閉麥克風')
+  const recording=language.value==='vi-VN'?t('Đang nghe tiếng Việt…','Listening for Vietnamese…','Mendengarkan bahasa Vietnam…','ベトナム語を聞いています…','正在聽越南語…'):listening
+  const status=canSend?recording:recording+' '+t('Nhấn Tắt mic để xem câu.','Tap Stop mic to review.','Matikan mic untuk melihat teks.','停止して確認してください。','關閉麥克風後確認文字。')
+  function draft(){
+   if(!last)return prefix
+   const gap=prefix&&!/\s$/.test(prefix)&&language.value==='vi-VN'?' ':''
+   return prefix+gap+last
+  }
+  function showDraft(){
+   input.value=draft().slice(0,400)
+   input.scrollTop=input.scrollHeight
+  }
   const pending=t('Đang bật mic…','Starting mic…','Menyalakan mikrofon…','マイク起動中…','正在啟動麥克風…')
   const denied=t('Hãy cấp quyền mic và nhận dạng giọng nói cho trình duyệt.','Allow microphone and speech recognition.','Izinkan mikrofon dan pengenalan suara.','マイクと音声認識を許可してください。','請允許麥克風和語音辨識。')
   const network=t('Lỗi mạng khi nhận giọng nói.','Speech service network error.','Jaringan bermasalah.','音声認識の通信エラーです。','語音辨識網路異常。')
@@ -109,7 +120,8 @@ function attachConversation(dialog,allowed){
    if(reason==='cancel')return
    const error=['not-allowed','service-not-allowed','SecurityError','NotAllowedError'].includes(reason)?denied:reason==='network'?network:noVoice
    if(!last){note.textContent=error+' '+keyboard;return}
-   if((prefix+last).length>400){note.textContent=t('Đã cắt ở 400 ký tự. Kiểm tra trước khi gửi.','Clipped at 400. Review first.','Terpotong di 400 karakter.','400文字で切り取りました。','已截至 400 字，請確認。');return}
+   showDraft()
+   if(draft().length>400){note.textContent=t('Đã cắt ở 400 ký tự. Kiểm tra trước khi gửi.','Clipped at 400. Review first.','Terpotong di 400 karakter.','400文字で切り取りました。','已截至 400 字，請確認。');return}
    note.textContent=review
    if(canSend&&final&&!reason&&agree.checked&&visible&&dialog.open)send.click()
   }
@@ -119,29 +131,29 @@ function attachConversation(dialog,allowed){
    finishMic=()=>{
     if(waiting)return
     waiting=true
+    showDraft()
     note.textContent=t('Đang nhận chữ…','Transcribing…','Menyalin…','変換中…','辨識中…')
-    settle=setTimeout(()=>end('timeout'),2200)
+    settle=setTimeout(()=>end('timeout'),4200)
     try{r.stop()}catch{end('stop')}
    }
-   r.lang=language.value;r.continuous=false;r.interimResults=true
-   r.onstart=r.onaudiostart=r.onspeechstart=()=>{if(rec===r&&!waiting)note.textContent=language.value==='vi-VN'?t('Đang nghe tiếng Việt…','Listening for Vietnamese…','Mendengarkan bahasa Vietnam…','ベトナム語を聞いています…','正在聽越南語…'):listening}
+   r.lang=language.value;r.continuous=!canSend;r.interimResults=true
+   r.onstart=r.onaudiostart=r.onspeechstart=()=>{if(rec===r&&!waiting)note.textContent=status}
    r.onresult=e=>{
     if(rec!==r)return
     const parts=Array.from(e.results)
-    const text=parts.map(p=>p[0]?.transcript||'').join('').trim()
-    final=!!text&&parts.every(p=>p.isFinal)
+    const text=parts.map(p=>p[0]?.transcript?.trim()||'').filter(Boolean).join(r.lang==='vi-VN'?' ':'')
     if(!text)return
     last=text
-    input.value=(prefix+last).slice(0,400)
-    input.scrollTop=input.scrollHeight
-    note.textContent=language.value==='vi-VN'?t('Đang nghe tiếng Việt…','Listening for Vietnamese…','Mendengarkan bahasa Vietnam…','ベトナム語を聞いています…','正在聽越南語…'):listening
-    if(final)end()
+    final=parts.every(p=>p.isFinal)
+    if(waiting)showDraft()
+    else note.textContent=status
+    if(canSend&&final)end()
    }
    r.onerror=e=>end(e.error||'error')
    r.onend=()=>end()
    lock(true);mic.textContent='■ '+stopLabel;note.textContent=pending
    mic.scrollIntoView({block:'nearest'})
-   timeout=setTimeout(finishMic,20000)
+   timeout=setTimeout(finishMic,60000)
    r.start()
   }catch(e){if(r)end(e.name);else note.textContent=keyboard}
  }
