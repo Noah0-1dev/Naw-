@@ -74,3 +74,24 @@ html body.liquid #app:has(.opt,.card){background:var(--surface)!important;backdr
 html body.liquid:has(#app .opt) #dock{display:none!important}
 html body.liquid:has(#app .opt) main{margin:auto}
 @media(min-width:1050px){html body.liquid #dock button{font-size:14px;gap:7px;padding-inline:7px}}
+
+/* Thẻ tin ở trang chủ: ngày, tiêu đề, bản dịch mỗi thứ một dòng */
+.liquid .glassNews .newsbtn27{display:grid;gap:4px;width:100%;height:auto;text-align:left;white-space:normal}
+
+/* Sắp xếp gọn: ô trong cùng một hàng canh giữa, cao bằng nhau */
+html body #app .nawHub :is(.studyShortcuts,.preferences)>button{display:flex!important;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2px;min-height:64px;height:100%;margin:0;padding:8px 6px}
+html body #app .nawHub :is(.studyShortcuts,.preferences)>button>*{margin:0;padding:0;width:auto;float:none}
+.liquid .glassNews .newsbtn27{box-shadow:none!important;border:0!important}
+/* Nút đầu trang đủ lớn để chạm (44px) */
+html body header :is(#lang9,#theme,#slo,header button),html body header>button,html body #nawBar button{min-width:44px!important;min-height:44px!important}
+/* Hàng trạng thái không xuống dòng trên máy hẹp */
+html body #nawBar :is(button,#nawStatus){white-space:nowrap}
+@media(max-width:360px){html body #nawBar{font-size:.8rem;gap:6px}html body #nawBar button{padding-left:10px!important;padding-right:10px!important}}
+/* Thẻ ghi nhớ: Trước · Xáo trộn · Tiếp theo trên một hàng */
+html body #app .card+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html body #app .card+.row>button{width:100%;margin:0;padding-left:4px;padding-right:4px}
+/* Kho mở rộng: ô tìm kiếm rộng hết hàng, bộ lọc cấp 全 1–6 trên một hàng */
+html body #app #find20{display:block;width:100%;box-sizing:border-box}
+html body #app #find20+.filters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+html body #app #find20+.filters>button{min-width:0;margin:0;padding-left:0;padding-right:0}
+html body #app .glassNews button.newsbtn27{box-shadow:none!important;border:0!important}

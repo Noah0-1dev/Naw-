@@ -176,3 +176,26 @@ console.log('OK guest, two identities, stale write, cross-account, assets')
   console.log('OK access requests, admin isolation, expiry, quota, midnight, stale writes, pause, revocation, concurrency')
  }finally{Date.now=clock;globalThis.fetch=real}
 }
+
+{
+ const first=await load('two-devices'),second=await load('two-devices')
+ const key='hua-v2'
+ first.values[key]=JSON.stringify({saved23:['值班'],xp:10})
+ second.values[key]=JSON.stringify({saved23:['同意'],level:'B2'})
+ assert.equal((await call(first.id,url,first)).status,200)
+ const stale=await call(second.id,url,second)
+ assert.equal(stale.status,409)
+ assert.match(stale.headers.get('cache-control'),/no-store/)
+ const peer=await stale.json()
+ assert.equal(peer.id,first.id)
+ const merge=vm.runInNewContext(fs.readFileSync('dist/js/account.js','utf8').split('const nawProfile=')[0]+';mergeProgress')
+ const merged=merge({},second.values,peer.values)
+ assert.deepEqual(JSON.parse(merged[key]),{saved23:['同意','值班'],level:'B2',xp:10})
+ assert.equal((await call(second.id,url,{...peer,values:merged})).status,200)
+ assert.equal((await load(first.id)).values[key],merged[key])
+ assert.throws(()=>merge({}, {tv:'{"xp":10}'},{tv:'{"xp":20}'}))
+ const done='hua31-done'
+ assert.equal(merge({[done]:'[1,2]'},{[done]:'[1,3]'},{[done]:'[1,2,4]'})[done],'[1,3,4]')
+ assert.equal((await call('other-device',url,peer)).status,403)
+ console.log('OK two devices, saved words, removals, conflicting scores, isolation')
+}

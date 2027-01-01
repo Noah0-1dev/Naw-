@@ -161,7 +161,10 @@ export default {async fetch(req,env){
   const {values,etag}=data
   if(typeof etag!=='string'||!values||typeof values!=='object'||Array.isArray(values)||Object.entries(values).some(([k,v])=>!keys.has(k)||typeof v!=='string'))return reply(400)
   const result=await env.BUCKET.put(key,JSON.stringify(values),{onlyIf:etag?{etagMatches:etag}:{etagDoesNotMatch:'*'}})
-  return result?reply(200,{etag:result.etag}):reply(409)
+  if(result)return reply(200,{etag:result.etag})
+  // Return only this authenticated learner's latest snapshot, never a cached response.
+  const latest=await env.BUCKET.get(key)
+  return latest?reply(409,{id,etag:latest.etag,values:await latest.json()}):reply(409)
  }
  if(!['GET','HEAD'].includes(req.method))return reply(405)
  if(!Object.hasOwn(assets,path))return reply(404)

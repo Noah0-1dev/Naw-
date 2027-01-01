@@ -15,6 +15,15 @@ for(const p of paths){
 }
 require('./news.cjs')(...vm.runInContext('[feed27, newsWords27]',ctx))
 vm.runInContext(`
+assert.equal(wordClasses.size,new Set(words.map(w=>w[0])).size)
+for(const w of words){
+ assert(wordClasses.has(w[0]),w[0])
+ const q=make(w,'fill')
+ assert.equal(new Set(q.opts).size,4,w[0])
+ assert(q.opts.includes(w[0]))
+ if(['noun','verb','adjective'].includes(wordClasses.get(w[0])))
+  assert(q.opts.every(z=>wordClasses.get(z)===wordClasses.get(w[0])),w[0])
+}
 initWords()
 assert(words.length>=500&&tapBank.size>10000)
 assert.equal(new Set(feed27.map(x=>x.source)).size,feed27.length)

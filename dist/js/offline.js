@@ -47,7 +47,7 @@ window.addEventListener('DOMContentLoaded', () => {
       if (navigator.onLine) addButton(note,t('Mở bản trực tuyến','返回線上版','Go online'),()=>location.assign('/'))
     } else if (!navigator.onLine) {
       note.textContent = guest ? t('Đang ngoại tuyến','離線中','Offline') : t('Mất mạng. Giữ trang mở để đồng bộ khi kết nối lại.','已離線，請保持頁面開啟等候同步。','Offline. Keep this page open until sync completes.')
-    } else if (reminder) {
+    } else if (reminder && /[1-9]/.test(el("xp")?.textContent || "")) {
       note.textContent = t('Tiến độ khách chỉ lưu trên máy này.','訪客進度只存在本機。','Guest progress is local.')
       addButton(note,t('Sao lưu','備份','Back up'),downloadBackup)
       addButton(note,t('Để sau','稍後','Later'),()=>dismiss(1))

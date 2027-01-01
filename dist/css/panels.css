@@ -135,3 +135,16 @@ html body[data-layout] #app .profileLinks .preferences button[aria-pressed=true]
  #reviewQueue .row{gap:6px;flex-wrap:wrap}
  #reviewQueue .reviewCounts span{padding:6px;font-size:14px}
 }
+
+/* compact home */
+html body #nawBar{flex-wrap:nowrap;margin:0}
+html body #nawBar #nawStatus{margin-right:auto}
+html body .glassWelcome{min-height:0!important;height:auto!important;margin:8px 0!important;padding-block:0!important}
+html body .home30{margin-top:0!important;padding-top:0!important}
+html body .home30 .sea30{min-height:0!important;margin-top:0!important}
+
+/* calmer, compact lesson screen */
+html body[class] main #tools#tools{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0 0 6px!important;display:flex;justify-content:flex-end;gap:6px}
+html body[class] main #tools#tools button:empty{display:none}
+html body[class] main #tools#tools button{width:auto;min-height:36px;margin:0;padding:5px 12px;font-size:13px}
+html body[class] #app#app .pass{background:var(--surface,#fff)!important;color:var(--ink,#172b4d)!important;border:1px solid var(--border,#d7deea);line-height:2;font-size:19px;padding:14px}

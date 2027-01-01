@@ -52,7 +52,15 @@ function searchWords(){
 function make(w,type){
  const j=words.indexOf(w),audio=type==='audio',side=audio||type==='meaning'?2:0,group=j>=360?topics11[ranges11.findIndex(n=>n>j)-1]:j>=300?new8[Math.floor((j-300)/10)]:j>=240?groups[Math.floor((j-240)/10)]:j<144?words.slice(0,144):pools[pools[4].includes(w)?4:5]
  const prompt={audio:'Nghe và chọn nghĩa của từ',meaning:w[0]+'<em>'+w[1]+'</em>',han:w[2],fill:w[0].split('...').filter(Boolean).reduce((s,a)=>s.replaceAll(a,' ＿＿ '),w[3])}
- const pool=mix(group.filter(x=>x!==w&&x[side]!==w[side])).map(x=>x[side])
+ let pool
+ if(type==='fill'){
+  const kind=wordClasses.get(w[0])
+  const valid=x=>x[0]!==w[0]&&!w[3].includes(x[0])
+  const related=x=>valid(x)&&wordClasses.get(x[0])===kind
+  pool=mix(group.filter(related)).map(x=>x[0])
+  if(pool.length<3)pool.push(...mix(words.filter(related)).map(x=>x[0]))
+  if(new Set(pool).size<3)pool.push(...mix(group.filter(valid)).map(x=>x[0]))
+ }else pool=mix(group.filter(x=>x!==w&&x[side]!==w[side])).map(x=>x[side])
  return {id:({audio:'a',meaning:'v',han:'h',fill:'f'})[type]+j,w,audio,side,q:prompt[type],key:w[side],opts:mix([w[side],...Array.from(new Set(pool)).slice(0,3)])}
 }
 function quick(type){let p=level==='Ôn tập'?words.slice(0,144):pools[level==='B2'?4:5];begin(mix(p).map(w=>make(w,type)).sort((a,b)=>rankQ11(a)-rankQ11(b)).slice(0,10))}

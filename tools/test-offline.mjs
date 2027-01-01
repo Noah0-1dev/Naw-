@@ -37,6 +37,9 @@ const offline=(path,mode='navigate')=>{
 const html=await offline('/')
 assert.match(html,/content="NAW_BOOT"/)
 assert(!html.includes('test-user'))
+const dictionary=html.match(/name="naw-lexicon" content="([^"]+)"/)[1]
+assert(!html.includes('src="data/lexicon.js'))
+assert.match(await offline('/'+dictionary,'cors'),/function nawLexicon/)
 for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){
  const path=new URL(match[1],origin).href.slice(origin.length)
  assert(path.includes('?v='),path)

@@ -208,7 +208,14 @@ function mergeCode(raw){
  }
  return [next,deckCopy]
 }
-function importBackup(){
+async function importBackup(){
+ const input=$('restore')
+ if(!data20){
+  const original=input.value
+  await fetch20()
+  if(input!==$('restore')||input.value!==original)return
+  if(!data20){$('transferStatus').textContent=local20('Chưa tải được từ điển. Hãy thử lại.','字典載入失敗，請重試。','Dictionary unavailable. Please retry.');return}
+ }
  let status=$('transferStatus')
  try{let [a,b]=mergeCode($('restore').value);window.import29?.(JSON.parse($('restore').value).mock29);state=a;island=state.island;S=b;cur=null;clock();save();storeProgress();stats();refreshCode();status.textContent=persist?'Đã gộp · '+reached()+'/46 bài · '+state.xp+' XP.':'Đã gộp tạm thời. Trình duyệt chặn lưu, hãy tải bản sao lưu.'}
  catch{status.textContent='Mã không hợp lệ. Tiến độ hiện tại được giữ nguyên.'}

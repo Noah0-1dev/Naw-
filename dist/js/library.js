@@ -84,9 +84,20 @@ function focus20(k){
  begin(mix(items).sort((a,b)=>rankQ11(a)-rankQ11(b)).slice(0,8))
 }
 function openLibrary20(k){tab20=k;query20='';filter20=-1;cap20=25;hub20(3)}
+function loadDictionary(){
+ if(typeof nawLexicon==='function')return Promise.resolve(nawLexicon())
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src=document.querySelector('meta[name="naw-lexicon"]').content
+  script.onload=()=>{try{resolve(nawLexicon())}catch(e){reject(e)}}
+  script.onerror=()=>{script.remove();reject(Error('dictionary'))}
+  document.head.append(script)
+ })
+}
 function fetch20(){
  if(request20)return request20
- return request20=Promise.resolve(data20??=nawLexicon()).then(x=>{if(!x.lex||!x.grammar)throw Error();data20=x;if(mode==='v20'&&page20===3)render()}).catch(()=>{request20=null;if(mode==='v20'&&page20===3)$('body20').innerHTML=btn20(9,'render()')})
+ if(typeof nawLexicon==='function')data20??=nawLexicon()
+ return request20=(data20?Promise.resolve(data20):loadDictionary()).then(x=>{if(!x.lex||!x.grammar)throw Error();data20=x;if(mode==='v20'&&page20===3)render()}).catch(()=>{request20=null;if(mode==='v20'&&page20===3)$('body20').innerHTML=btn20(9,'render()')})
 }
 function library20(){
  if(!data20){fetch20();return '<progress></progress>'}

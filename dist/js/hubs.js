@@ -98,10 +98,11 @@ function profile30(){
  const errors=lang9?b(T9(5),'go9(3)'):errorCount()?b('Câu sai khi luyện tập','review()',errorCount()):'<p>Chưa có câu sai trong bài luyện.</p>'
  const mistakes=errors+(n?b(n21(6),'due21()',n):'')+(s.miss.length?b(T20(31),'openLibrary20(31)',s.miss.length):'')+examRecords()
  const vocabulary=(s.marks.length?b(T20(19),'openLibrary20(19)',s.marks.length):'')+
+ b(text30('Tải 500 từ','Export 500 words','Ekspor 500 kata','500語を書き出す','匯出 500 個單字'),'nawCsv500()','CSV')+
  group30(text30('Đã luyện','Practised','Dipelajari','学習済み','學過的詞')+' · '+own.length,own.map(j=>b(words[j][0],'dQuery=words['+j+'][0];dChosen=dQuery;dOpen()',gloss10(j))).join(''))
  const prefs=b(text30('Giao diện','Appearance','Tampilan','表示設定','外觀設定'),'openAppearance()')+
  b(lang9?T9(36):'Ngôn ngữ',"openLanguages()",names9[lang9])+
- `<button class="unit" aria-pressed="${show}" onclick="show=!show;labels();this.setAttribute('aria-pressed',show);this.lastElementChild.textContent=show?'✓':'–'">Pinyin <small>${show?'✓':'–'}</small></button>`
+ `<button class="unit" aria-pressed="${show}" onclick="show=!show;window.labels();this.setAttribute('aria-pressed',show);this.lastElementChild.textContent=show?'✓':'–'">Pinyin <small>${show?'✓':'–'}</small></button>`
  return learnerSummary()+link10()+
  '<div class="studyShortcuts">'+reviewLink()+b(deckLabel23(),'open23()',saved23().length)+'</div>'+
  group30(text30('Sổ sai và ôn tập','Review','Tinjau','復習','錯題與複習'),mistakes)+

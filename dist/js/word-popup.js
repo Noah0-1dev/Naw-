@@ -1,6 +1,7 @@
-let tapBank,tapTarget
+let tapBank,tapTarget,tapFull
 function initWords(){
- if(tapBank)return
+ if(tapBank&&(tapFull||!data20))return
+ tapFull=!!data20
  if(!data20)fetch20()
  dBuild()
  tapBank=new Map(dRows.map(r=>[r.z,r]))

@@ -18,7 +18,9 @@ for(const file of fs.readdirSync('dist',{recursive:true})){
 const source=fs.readFileSync('dist/index.html','utf8')
 const groups=[]
 let group
-const page=source.replace(/<link rel="stylesheet"([^>]*) href="(css\/[^"]+)">/g,(tag,attrs,file)=>{
+// Keep a revisioned URL in the Worker shell. Portable HTML still embeds the dictionary.
+const page=source.replace('<script defer src="data/lexicon.js"></script>',
+ '<meta name="naw-lexicon" content="data/lexicon.js?v='+revisions['/data/lexicon.js']+'">').replace(/<link rel="stylesheet"([^>]*) href="(css\/[^"]+)">/g,(tag,attrs,file)=>{
  if(attrs.trim()){group=null;return tag}
  const first=!group
  if(first){group={url:'/css/group-'+groups.length+'.css',parts:[]};groups.push(group)}
