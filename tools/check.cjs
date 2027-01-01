@@ -291,6 +291,9 @@ vm.runInContext(`
  assert.equal(JSON.stringify(state.saved23),snapshot)
  state.saved23=initial
  for(lang9=0;lang9<5;lang9++){
+  assert(!sharePanel().includes('>'+nawPublicURL+'<'))
+  assert(sharePanel().includes('QR · Naw'))
+  assert(sharePanel().includes('shareNaw(this,false)'))
   assert(sharePanel().includes('downloadStudyText'))
   assert(sharePanel().includes('github.com/Noah0-1dev/Naw-'))
  }

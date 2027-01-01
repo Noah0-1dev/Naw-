@@ -121,7 +121,6 @@ function sharePanel(){
  return group30(title,`<div class="shareNaw">
   <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAApAAAAKQAQAAAAAAznf9AAACzklEQVR42u3dy2okMQwFUGvI//+yZ5O0LdnFbAIDpdMQ0iTdZ1GCi1x+VMzx268/A4lEIpFIJBKJRCKRSCQSiUQif+H19fMm0p/niM/PGPP7E/PzuXn9jvIgkcgOebnybnxnZJS/zy1J799RHiQS2SMva+84HzvNkbrOnJvKg0QiO+RlHV3Hp5u89ZGuJRKJlJc5N3Nqrq7TtUQikX3zch5j8zh6yp/x97x8R3mQSGSPvIzHzjJKlxkjz5a7lkgksgEZ/9oPuXJx/Y6HzlJ5kEhkh/4ytpVCdfZ79ZTrHmakNN1XGSkPEol8+3h8X0kUW1bG1lFGGofvaelaIpHIPnm5usQ13o5tXidSb7lnZE5M5UEika8ky/3LnJkzjc3zJ87dkcqDRCJ79Jf7Css8qxNbR3mm6/leeZBIZIf+svaTNRHPefJzr6TyIJHId+dlvSe5j7NzLo5jDG5+HIlEdusvI83x5BSMcvLGSs1w/xKJRHYgv27j8Px+llWYY+s243tn5J6ZyoNEIt+dl3kcvudipO5zpr5zHl2p8iCRyLfn5VqLPo8V6Hk+p47Qrb9EIpFd+8tzDWZOznxO8PkZ5UEika8k0/x4XnU5y07IPOqOy3pM5UEikR3ycoy8Kj2uMz55fF7nhZQHiUR2GI/vK9GjZGLeT77vgTQeRyKR/fJy9ZT5HOBzp/gaq8/jLCPlQSKR7x+P1zWWM3WVOVHvTytXHiQS2SMvj3+ktZXjcpLw/bfyIJHIt4/HbzvH6zN64ugyb6uOlAeJRL47L+szxvMTKOKSkeM4S1h5kEhkj7x8SsF6MuYoczyzJKbyIJHI9+dlfu17xOt6zPEwN648SCSyX17WJJypnxzHmW6uJRKJ7JSX8/I+rncp69POzPcgkchOeRlHf7mSsZ7etieq9URIJLIF+bj+0rVEIpFIJBKJRCKRSCQSiUQikf+Z/Aunmwc9VQndAQAAAABJRU5ErkJggg==" width="196" height="196" alt="QR · Naw">
   <strong>${qr}</strong>
-  <a href="${nawPublicURL}" target="_blank" rel="noopener noreferrer">${nawPublicURL}</a>
   ${typeof navigator!=='undefined'&&navigator.share?button9(title,'shareNaw(this,true)'):''}
   ${button9(copy,'shareNaw(this,false)')}
   <span role="status"></span>
@@ -137,7 +136,11 @@ async function shareNaw(button,native){
   status.textContent=text30('Đã sao chép','Copied','Disalin','コピーしました','已複製')
  }catch(error){
   if(native&&error.name==='AbortError')return
+  const link=document.createElement('a')
+  link.href=nawPublicURL
+  link.textContent='Đảo Hoa Ngữ · Naw'
   status.textContent=text30('Nhấn giữ liên kết để sao chép.','Hold the link to copy it.','Tekan lama tautan untuk menyalin.','リンクを長押ししてコピーしてください。','請長按連結複製。')
+  status.append(' ',link)
  }
 }
 
