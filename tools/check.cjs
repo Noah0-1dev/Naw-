@@ -291,7 +291,8 @@ vm.runInContext(`
  assert.equal(JSON.stringify(state.saved23),snapshot)
  state.saved23=initial
  for(lang9=0;lang9<5;lang9++){
-  assert.equal(nawPublicURL,'https://naw-v87.pages.dev')
+  assert.equal(nawPublicURL,'https://nawtw.pages.dev')
+  assert(sharePanel().includes(nawShareQR))
   assert(!sharePanel().includes('>'+nawPublicURL+'<'))
   assert(sharePanel().includes('QR · Naw'))
   assert(sharePanel().includes('shareNaw(this,false)'))

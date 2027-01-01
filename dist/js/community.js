@@ -12,7 +12,7 @@ async function perform(fn){
 }
 async function loadClub(){
  let b=$('club')
- if(location.protocol==='file:'){b.innerHTML='<a href="https://naw-v87.pages.dev">Mở website để dùng tính năng trực tuyến</a>';return}
+ if(location.protocol==='file:'){b.innerHTML='<a href="https://nawtw.pages.dev">Mở website để dùng tính năng trực tuyến</a>';return}
  try{
  let m=me5=await api5('who')
  if(!b.isConnected)return
