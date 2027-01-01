@@ -17,11 +17,12 @@ function attachConversation(dialog,allowed){
  '送信ごとに1回消費します。入力文、レベルと直近5往復までを Google に送信します。サービス改善に使われる場合があります。個人情報は避けてください。閉じると Naw の会話が消えます。',
  '每次送出扣一次額度。新訊息、程度及最近最多五輪對話會傳給 Google，可能用於改善服務。請勿輸入個資。關閉視窗會清除 Naw 中的對話。')
  chat.innerHTML=`<div class="chatBar"><button type="button" class="newChat">${resetText}</button><label><input type="checkbox" class="autoSpeak">${t('Tự đọc','Read aloud','Baca otomatis','自動読み上げ','自動朗讀')}</label></div>
+ <div class="voiceOptions"><select class="micLanguage" aria-label="${t('Ngôn ngữ nói','Speech language','Bahasa lisan','音声言語','語音語言')}"><option value="zh-TW">繁中 · 臺灣</option><option value="vi-VN">Tiếng Việt</option></select><label class="handsLabel"><input type="checkbox" class="sendOnEnd"> ${t('Tự gửi khi nói xong','Send after speaking','Kirim setelah bicara','話し終わったら送信','說完自動傳送')}</label></div>
  <div class="chatLog" role="log" aria-label="${chatTitle()}"></div>
  <div class="chatNotice" role="status"></div>
  <textarea rows="2" maxlength="400" placeholder="${hint}" aria-label="${hint}"></textarea>
  <div class="chatBar"><button type="button" class="mic">● ${micText}</button><button type="button" class="sendChat">${sendText}</button></div>
- <div class="chatPrivacy"><p>${info}</p>
+ <div class="chatPrivacy"><details><summary>${t('Dữ liệu gửi cho Google','Data sent to Google','Data ke Google','Google への送信内容','傳給 Google 的資料')}</summary><p>${info}</p></details>
  <label><input type="checkbox" class="agreeChat">${t('Tôi đủ 18 tuổi và đồng ý gửi các tin trong phiên này.','I am 18+ and agree to send messages this session.','Saya 18+ dan setuju mengirim pesan sesi ini.','18歳以上で、この会話の送信に同意します。','我已滿 18 歲，同意傳送本次對話。')}</label></div>`
  body.append(chat)
  const find=s=>chat.querySelector(s)
@@ -37,13 +38,24 @@ function attachConversation(dialog,allowed){
   auto.disabled=true
   note.textContent=t('Cần tài khoản 18+ được cấp quyền AI.','Approved 18+ account required.','Perlu akun 18+ yang disetujui.','利用許可のある18歳以上の方限定です。','限已授權的成年帳戶。')
  }
+ const keyboard=t('Chạm ô nhập và dùng mic trên bàn phím hoặc gõ chữ.','Use the keyboard mic or type.','Gunakan mikrofon papan ketik Mandarin atau ketik.','中国語キーボードのマイクか文字入力をお使いください。','請用中文鍵盤的麥克風或打字。')
+ const review=t('Đã nhận. Kiểm tra rồi bấm Gửi.','Review and send.','Periksa lalu kirim.','確認して送信してください。','請確認後傳送。')
+ const noVoice=t('Chưa nhận được lời nói.','No speech detected.','Suara tidak terdeteksi.','音声が聞き取れません。','沒有辨識到語音。')
+ const listening=t('Đang nghe tiếng Trung…','Listening for Mandarin…','Mendengarkan Mandarin…','中国語を聞いています…','正在聽華語…')
+ const needConsent=t('Tích ô 18+ để cho phép gửi tin.','Confirm 18+ before sending.','Konfirmasi 18+ dulu.','18歳以上の確認が必要です。','請先勾選年滿 18 歲。')
+ const hands=find('.sendOnEnd'),language=find('.micLanguage')
+ let cancelMic=()=>{},finishMic=()=>{}
  mic.hidden=!allowed||!Recognition
- if(allowed&&!Recognition)mic.replaceWith(document.createTextNode(t('Máy này chỉ hỗ trợ gõ.','Typing only','Ketik saja','文字入力のみ','僅支援打字')))
+ if(!allowed||!Recognition)find('.voiceOptions').remove()
+ if(allowed&&!Recognition)note.textContent=keyboard
  function lock(busy){
-  input.disabled=busy||!allowed
+  input.readOnly=busy
+  input.disabled=!allowed
   mic.disabled=!!ctrl
   send.disabled=busy
   band.disabled=busy
+  hands.disabled=language.disabled=busy
+  mic.setAttribute('aria-pressed',String(!!rec))
  }
  function stop(){
   if(pendingTurn){
@@ -52,7 +64,7 @@ function attachConversation(dialog,allowed){
    pendingTurn=null
   }
   ctrl?.abort();ctrl=null
-  const r=rec;rec=null;r?.abort()
+  cancelMic()
   window.speechSynthesis?.cancel()
   mic.textContent='● '+micText
   lock(false)
@@ -73,30 +85,67 @@ function attachConversation(dialog,allowed){
  }
  find('.newChat').onclick=()=>{
   if((history.length||ctrl||input.value)&&!confirm(t('Xóa đoạn chat này?','Clear this chat?','Hapus obrolan?','会話を消去しますか？','清除本次對話？')))return
-  stop();history=[];input.value='';initial();agree.checked=false
-  if(allowed)note.textContent=''
+  stop();history=[];input.value='';initial();agree.checked=hands.checked=false
+  if(allowed)note.textContent=Recognition?'':keyboard
  }
  mic.onclick=()=>{
-  if(rec){rec.stop();return}
+  if(rec){finishMic();return}
   if(ctrl||!Recognition||!allowed)return
+  if(hands.checked&&!agree.checked){note.textContent=needConsent;agree.focus();return}
+  if(input.value.length>=400){note.textContent='400 / 400';return}
   window.speechSynthesis?.cancel()
-  const error=t('Không nghe được. Kiểm tra quyền micro hoặc gõ tin nhắn.','Check microphone access or type.','Periksa mikrofon atau ketik.','マイクを確認するか入力してください。','請檢查麥克風權限或打字。')
+  const prefix=input.value,canSend=hands.checked&&!prefix.trim()
+  let r,timeout,settle,waiting=false,last='',final=false
+  const stopLabel=t('Dừng','Stop','Stop','停止','停止')
+  const pending=t('Đang bật mic…','Starting mic…','Menyalakan mikrofon…','マイク起動中…','正在啟動麥克風…')
+  const denied=t('Hãy cấp quyền mic và nhận dạng giọng nói cho trình duyệt.','Allow microphone and speech recognition.','Izinkan mikrofon dan pengenalan suara.','マイクと音声認識を許可してください。','請允許麥克風和語音辨識。')
+  const network=t('Lỗi mạng khi nhận giọng nói.','Speech service network error.','Jaringan bermasalah.','音声認識の通信エラーです。','語音辨識網路異常。')
+  function end(reason=''){
+   if(rec!==r)return
+   clearTimeout(timeout);clearTimeout(settle)
+   rec=null;cancelMic=finishMic=()=>{}
+   try{r.abort()}catch{}
+   mic.textContent='● '+micText;lock(false)
+   if(reason==='cancel')return
+   const error=['not-allowed','service-not-allowed','SecurityError','NotAllowedError'].includes(reason)?denied:reason==='network'?network:noVoice
+   if(!last){note.textContent=error+' '+keyboard;return}
+   if((prefix+last).length>400){note.textContent=t('Đã cắt ở 400 ký tự. Kiểm tra trước khi gửi.','Clipped at 400. Review first.','Terpotong di 400 karakter.','400文字で切り取りました。','已截至 400 字，請確認。');return}
+   note.textContent=review
+   if(canSend&&final&&!reason&&agree.checked&&visible&&dialog.open)send.click()
+  }
   try{
-   const r=rec=new Recognition()
-   r.lang='zh-TW';r.continuous=false;r.interimResults=false
+   r=new Recognition();rec=r
+   cancelMic=()=>end('cancel')
+   finishMic=()=>{
+    if(waiting)return
+    waiting=true
+    note.textContent=t('Đang nhận chữ…','Transcribing…','Menyalin…','変換中…','辨識中…')
+    settle=setTimeout(()=>end('timeout'),2200)
+    try{r.stop()}catch{end('stop')}
+   }
+   r.lang=language.value;r.continuous=false;r.interimResults=true
+   r.onstart=r.onaudiostart=r.onspeechstart=()=>{if(rec===r&&!waiting)note.textContent=language.value==='vi-VN'?t('Đang nghe tiếng Việt…','Listening for Vietnamese…','Mendengarkan bahasa Vietnam…','ベトナム語を聞いています…','正在聽越南語…'):listening}
    r.onresult=e=>{
     if(rec!==r)return
-    const text=input.value+e.results[0][0].transcript
-    if(text.length>400){note.textContent='> 400';return}
-    input.value=text
-    note.textContent=t('Kiểm tra rồi bấm Gửi.','Review and send.','Periksa lalu kirim.','確認して送信してください。','確認後再傳送。')
+    const parts=Array.from(e.results)
+    const text=parts.map(p=>p[0]?.transcript||'').join('').trim()
+    final=!!text&&parts.every(p=>p.isFinal)
+    if(!text)return
+    last=text
+    input.value=(prefix+last).slice(0,400)
+    input.scrollTop=input.scrollHeight
+    note.textContent=language.value==='vi-VN'?t('Đang nghe tiếng Việt…','Listening for Vietnamese…','Mendengarkan bahasa Vietnam…','ベトナム語を聞いています…','正在聽越南語…'):listening
+    if(final)end()
    }
-   r.onerror=()=>{if(rec===r)note.textContent=error}
-   r.onend=()=>{if(rec===r){rec=null;lock(false);mic.textContent='● '+micText}}
-   note.textContent='';lock(true);mic.textContent='■ '+t('Dừng','Stop','Stop','停止','停止');r.start()
-  }catch{stop();note.textContent=error}
+   r.onerror=e=>end(e.error||'error')
+   r.onend=()=>end()
+   lock(true);mic.textContent='■ '+stopLabel;note.textContent=pending
+   mic.scrollIntoView({block:'nearest'})
+   timeout=setTimeout(finishMic,20000)
+   r.start()
+  }catch(e){if(r)end(e.name);else note.textContent=keyboard}
  }
- agree.onchange=()=>{if(!agree.checked)stop()}
+ agree.onchange=()=>{if(!agree.checked){stop();hands.checked=false;note.textContent=needConsent}else note.textContent=Recognition?'':keyboard}
  input.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&e.keyCode!==229){e.preventDefault();send.click()}}
  send.onclick=async()=>{
   if(!allowed)return old.find(e=>e.classList.contains('aiSend')).click()
@@ -141,7 +190,9 @@ function attachConversation(dialog,allowed){
  }
  return {
   setVisible(on){
-   if(visible&&!on){stop();agree.checked=false;note.textContent=''}
+   if(visible&&!on){stop();agree.checked=hands.checked=false;note.textContent=''}
+   dialog.classList.toggle('chatMode',on)
+   if(on&&allowed&&!Recognition)note.textContent=keyboard
    visible=on
    chat.hidden=!on
    old.forEach(el=>{el.style.display=on?'none':''})

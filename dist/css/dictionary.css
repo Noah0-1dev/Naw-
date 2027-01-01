@@ -71,3 +71,22 @@ html body dialog#studyAI{position:fixed;inset:0;margin:auto;box-sizing:border-bo
 #studyAI .chatPrivacy{border-top:1px solid var(--border,#bcc)}
 #studyAI .chatNotice:not(:empty){font-size:14px;margin-top:6px}
 #studyAI .chatBar button:disabled{opacity:.6}
+
+/* Keep the conversation controls together on narrow screens. */
+html body dialog#studyAI.chatMode{width:min(100vw,600px);max-height:96dvh}
+#studyAI.chatMode .aiBody{padding:10px 14px max(16px,env(safe-area-inset-bottom))}
+#studyAI.chatMode label{display:flex;align-items:center;gap:8px;font-size:14px;line-height:1.4;min-height:38px}
+#studyAI.chatMode input[type=checkbox]{width:20px;height:20px;flex:none;margin:0;accent-color:#107466}
+#studyAI .chatPrivacy{display:flex;flex-direction:column-reverse;padding-top:6px;gap:4px}
+#studyAI .chatPrivacy summary{cursor:pointer;font-size:14px;padding:6px 0}
+#studyAI .chatLog{margin:6px 0;padding:10px;max-height:32dvh;border-radius:14px;background:color-mix(in srgb,currentColor 5%,transparent)}
+#studyAI .chatNotice:not(:empty){font-weight:600;padding:6px 0;line-height:1.4}
+#studyAI .liveConversation textarea{margin:4px 0 0;display:block}
+#studyAI .liveConversation textarea:read-only{opacity:1;background:color-mix(in srgb,#0ca993 8%,transparent)}
+#studyAI .chatBar button.mic[aria-pressed=true]{color:white;background:#ad263c;border-color:#ad263c}
+#studyAI .chatBar button:is(.mic,.sendChat){min-height:48px;font-weight:700;font-size:16px}
+#studyAI .chatBar button.sendChat{background:#096659;color:white}
+#studyAI .chatBar{margin:6px 0}
+#studyAI.chatMode .aiTop{background:var(--surface,#fff)}
+#studyAI .voiceOptions{display:grid;grid-template-columns:minmax(112px,42%) 1fr;align-items:center;gap:12px}
+#studyAI .liveConversation .chatNotice:not(:empty){margin:4px 0;padding:6px 0;border:none;line-height:1.4}
