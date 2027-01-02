@@ -198,8 +198,6 @@ header .actions{margin:0;gap:10px}
  #miniDock .active{background:#ffc65d;color:#182545;border-radius:10px}
  #miniDock svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
  @media(max-width:850px){.tour{grid-template-columns:1fr;text-align:center;padding:22px 4%}.tour .tag{justify-content:center}.art{margin-top:0;aspect-ratio:3/2;height:auto}.art img{position:absolute;inset:0}}
- #playRide{background:#ffcd66;border:1px solid #d6a03a;color:#17233f;white-space:nowrap}
- #playRide:hover:enabled{background:#ffdc8d}
  .hero .intro .actions{gap:12px}
  @media(max-width:850px){.hero .intro .actions a{width:100%;text-align:center}}
  /* Taiwanese railway postcard */
@@ -335,7 +333,7 @@ header .actions{margin:0;gap:10px}
    <p>${t('Gọi trà sữa, đổi ca làm hay đọc thông báo ở trường. Chọn một tình huống và thử trả lời bằng tiếng Hoa.','From ordering tea to a job interview, practise everyday Mandarin and prepare for the TOCFL.','從點飲料到面試，練習臺灣人常用的說法，一步步準備華語文能力測驗。')}</p>
    <div class="plan"><label>${t('Mục tiêu','Goal','目標')}<select id="goal">${['','talk','read','exam'].map((v,i)=>'<option value="'+v+'">'+goals[i]+'</option>').join('')}</select></label>
    <label>${level}<select id="rank"><option value="">${t('Để sau','Later','稍後選擇')}</option>${lvl27.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select></label></div>
-   <div class="actions">${launch}<button id="playRide" class="login">▷ ${t('Chơi thử','Play','試玩')}</button><a href="#try">${trial} ↓</a></div></div></section>
+   <div class="actions">${launch}<a href="#try">${trial} ↓</a></div></div></section>
    <section class="library">
     <div class="tag">華語島　/　${t('KHO HỌC LIỆU','LEARNING LIBRARY','學習資源')}</div>
     <div class="counts">${stats.map(([n,label],i)=>'<div><strong '+(i?'':'id="dictionarySize"')+'>'+n+'</strong>'+label+'</div>').join('')}</div>
@@ -379,7 +377,6 @@ header .actions{margin:0;gap:10px}
    showCard()
    $('language').value=language
    $('language').onchange=e=>{language=+e.target.value;change9(language);draw();$('language').focus()}
-   $('playRide').onclick=()=>{stop();nawAdventure(language,()=>finish('start'))}
    $('login').onclick=()=>finish(nawProfile.signedIn?'back':'account')
    $('goal').value=goal;$('goal').onchange=e=>goal=e.target.value
    $('rank').value=rank;$('rank').onchange=e=>rank=e.target.value

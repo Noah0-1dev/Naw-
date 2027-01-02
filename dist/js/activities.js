@@ -132,6 +132,9 @@ function drills20(audio){
  if(L20()!==0&&!data20){fetch20().then(()=>{if(data20&&((mode==='v20'&&page20===0)||(mode==='home'&&lang9&&view9===2)))drills20(audio);else if(!data20&&$('error'))$('error').textContent=T20(9)});return}
  let items=L20()===0?words.map(w=>[w[3],w[4]]):data20.grammar.map(r=>[r[2],r[4]])
  let qs=mix(items).slice(0,10).map(([prompt,key])=>({prompt,key,opts:mix([key,...[...new Set(mix(items).filter(v=>v[0]!==prompt&&v[1]!==key).slice(0,15).map(v=>v[1]))].slice(0,3)]),audio,why:prompt,kind:audio?1:3}))
+ const band=lang9&&band9>=2?(band9-2)>>1:selectedExamBand??(level==='C1'?2:rank27>>1)
+ const pictures=window.nawPictureRound('ABC'[band],audio)
+ ;[0,4,7].forEach((slot,j)=>{qs[slot]=pictures[j]})
  start20(qs,'line',0)
 }
 function more20(n){

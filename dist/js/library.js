@@ -136,6 +136,11 @@ function exam20(){
  return '<h2>'+T20(5)+'</h2><article>12 × 12 min · A1–C2<p>'+local20('12 câu trong 12 phút. Sau hai câu đúng liên tiếp tăng độ khó, sai giảm một mức. Tốc độ đọc tính cả thời gian chọn đáp án. Đây là bài luyện, không quy đổi điểm CAT.','12 分鐘共 12 題。連對兩題升一級，答錯降一級。閱讀時間含作答，非正式 CAT 成績。','12 items in 12 minutes. Two correct answers raise the level, one error lowers it. Reading time includes answering. No official CAT score.')+'</p></article><p>'+T20(43)+'</p><div class="choices">'+ranks.map((r,i)=>'<button onclick="startExam20('+i+')">'+r+'</button>').join('')+'</div><h3>'+T20(29)+'</h3>'+h.slice().reverse().map(([d,p,n,t,k])=>'<article>'+d+' · '+ranks[k]+'　<b>'+p+'/'+n+'</b> · '+t+' s</article>').join('')+(h.length?'':T20(30))
 }
 function nextExam20(a){
+ if([0,5,9].includes(a.i)){
+  const question=window.nawPictureRound('ABC'[a.lv>>1],false)[[0,5,9].indexOf(a.i)]
+  a.qs.push({...question,lv:a.lv})
+  return
+ }
  let deck=read9.slice(a.lv*2,a.lv*2+2).concat(extra13.filter(u=>u.lv===ranks[a.lv]))
  let r=mix(deck.flatMap(u=>u.qs)).filter(q=>!a.qs.some(v=>v.id===q.id)).sort((x,y)=>rankQ11(x)-rankQ11(y))[0]
  if(r&&a.i%3!==1){
@@ -173,14 +178,15 @@ function resume20(){
  if(a.t==='exam'){timer=setInterval(time20,300);time20()}
 }
 function time20(){if(mode!=='v20'||page20!==9)return;let s=Math.ceil((active20.begin+720000-Date.now())/1000);if(s<=0)return endRound20();if($('time20'))$('time20').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+function display20(q,v){return q.picture?window.nawPictureText(v):escapeText(v)}
 function game20(){
  let a=active20,q=a.qs[a.i],ok=q.pick===q.key
  q.start??=Date.now()
  return '<p class="row"><b>'+(q.lv!=null?ranks[q.lv]+' · ':'')+key20(q.kind)+'　'+(a.i+1)+' / '+a.total+'</b><span id="time20">'+(a.t==='tower'?'❤️'.repeat(a.hp):'')+'</span></p>'+meter10(a.i+1,a.total)+
  (q.text?'<div class="pass" lang="zh-TW">'+escapeText(q.text)+'</div>':'')+
- (q.audio?'<button class="next" onclick="talk(active20.qs[active20.i].prompt)">▷ '+T20(21)+'</button><details><summary>'+T20(22)+'</summary>'+escapeText(q.prompt)+'</details>':'<article class="prompt20">'+escapeText(q.prompt)+'</article>')+
- q.opts.map((v,k)=>'<button class="opt '+(q.pick==null?'':v===q.key?'yes':v===q.pick?'no':'')+'" '+(q.pick!=null?'disabled':'')+' onclick="choose20('+k+')"><b>'+'ABCD'[k]+'</b>'+escapeText(v)+'</button>').join('')+
- (q.pick==null?'':'<div id="feedback" role="status"><b>'+T20(ok?12:13)+' · '+escapeText(q.key)+'</b>'+feedback20(q.kind,ok)+(q.idx!=null?desc20(q.idx,q.g):'<p>'+escapeText(q.why)+'</p>')+cta20(a.i+1===a.total||!a.hp?28:10,'advance20()')+'</div>')
+ (q.audio?'<button class="next" onclick="talk(active20.qs[active20.i].prompt)">▷ '+T20(21)+'</button><details><summary>'+T20(22)+'</summary>'+display20(q,q.prompt)+'</details>':'<article class="prompt20">'+display20(q,q.prompt)+'</article>')+
+ (q.picture&&q.key.startsWith('@scene:')?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">':'<div>')+q.opts.map((v,k)=>'<button '+(q.picture?'style="min-width:0;padding:6px;white-space:normal;height:auto" ':'')+'class="opt '+(q.pick==null?'':v===q.key?'yes':v===q.pick?'no':'')+'" '+(q.pick!=null?'disabled':'')+' onclick="choose20('+k+')"><b>'+'ABCD'[k]+'</b>'+display20(q,v)+'</button>').join('')+'</div>'+
+ (q.pick==null?'':'<div id="feedback" role="status"><b>'+T20(ok?12:13)+' · '+display20(q,q.key)+'</b>'+feedback20(q.kind,ok)+(q.idx!=null?desc20(q.idx,q.g):'<p>'+escapeText(q.why)+'</p>')+cta20(a.i+1===a.total||!a.hp?28:10,'advance20()')+'</div>')
 }
 function choose20(j){
  let a=active20,q=a.qs[a.i]
@@ -217,5 +223,5 @@ function endRound20(){
 }
 function end20(){
  let a=active20,reads=a.qs.filter(q=>q.text&&q.seconds),speed=Math.round(60*reads.reduce((t,q)=>t+q.text.replace(/[^一-鿿]/g,'').length,0)/(reads.reduce((t,q)=>t+q.seconds,0)||1))
- return '<div class="hero20"><h2>'+T20(28)+' · '+a.score+'/'+(a.t==='tower'?a.qs.filter(q=>q.pick!=null).length:a.total)+'</h2>'+(speed?T20(22)+' · '+speed+' 字/min':'')+'</div>'+cta20(11,'hub20('+a.back+')')+a.qs.filter(q=>q.pick!=null).map(q=>'<details><summary>'+(q.pick===q.key?'✓':'✕')+' '+escapeText(q.prompt)+' · '+q.seconds.toFixed(1)+' s</summary>'+escapeText(q.text||'')+'<p>'+escapeText(q.pick)+' → <b>'+escapeText(q.key)+'</b></p>'+(q.idx!=null?desc20(q.idx,q.g):escapeText(q.why))+'</details>').join('')
+ return '<div class="hero20"><h2>'+T20(28)+' · '+a.score+'/'+(a.t==='tower'?a.qs.filter(q=>q.pick!=null).length:a.total)+'</h2>'+(speed?T20(22)+' · '+speed+' 字/min':'')+'</div>'+cta20(11,'hub20('+a.back+')')+a.qs.filter(q=>q.pick!=null).map(q=>'<details><summary>'+(q.pick===q.key?'✓':'✕')+' '+display20(q,q.prompt)+' · '+q.seconds.toFixed(1)+' s</summary>'+escapeText(q.text||'')+'<p>'+display20(q,q.pick)+' → <b>'+display20(q,q.key)+'</b></p>'+(q.idx!=null?desc20(q.idx,q.g):escapeText(q.why))+'</details>').join('')
 }

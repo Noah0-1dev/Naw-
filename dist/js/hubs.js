@@ -12,9 +12,6 @@ function practiceGroup(index,label,content){
  ]
  return `<details class="skill"><summary><span aria-hidden="true">0${index+1}</span>${lineIcon(paths[index])}<b>${label}</b></summary><div>${content}</div></details>`
 }
-function sceneLink(index=rank27>>1){
- return button9(text30('Luyện theo tranh','Picture practice','Latihan gambar','絵で練習','看圖練習'),'openScenes('+index+')','A · B · C')
-}
 function practiceHub(){
  const b=button9,own=level==='Ôn tập'
  const vocabulary=lang9?[9,10,11,12].map(t=>b(T9(t),'quiz9('+t+')')).join(''):
@@ -23,7 +20,7 @@ function practiceHub(){
  const sections=[
   [text30('Từ vựng','Vocabulary','Kosakata','単語','詞彙'),vocabulary+menu11()+b(text30('Thử thách 100 cấp','100 levels','100 level','100段階','百關挑戰'),'hub20(6)',stats20().best+'/100')],
   [text30('Đọc & ngữ pháp','Reading & grammar','Baca & tata bahasa','読解と文法','閱讀與文法'),reading+b(T20(16),'openLibrary20(16)','623')+b(T20(37),'newPuzzle20()')+study31()],
-  [text30('Luyện nghe','Listening','Menyimak','聴解','聽力'),b(T20(21),'drills20(true)')+b(T20(22),'drills20(false)')],
+  [text30('Luyện nghe & đọc','Listening & reading','Menyimak & membaca','聴解・読解','聽力與閱讀'),b(T20(21),'drills20(true)')+b(T20(22),'drills20(false)')],
   [text30('Hội thoại','Speaking','Percakapan','会話','會話'),b(text30('Hội thoại thực tế','Real-life dialogues','Percakapan sehari-hari','日常会話','生活會話'),'hub20(4)','12 × 25')+b('口語',"$(&quot;slo&quot;).click()")+(lang9?'':b('Luyện nói',"go('studio')"))],
   [text30('Lộ trình & ôn tập','Study plan & review','Rencana belajar','学習と復習','進度與複習'),routeLink13()+b(deckLabel23(),'open23()')+b(T20(7),'hub20(7)','500')+(lang9?'':b('Ôn câu sai','review()',errorCount()))]
  ]
@@ -31,7 +28,7 @@ function practiceHub(){
  const resume=next?b(next[2]+' · '+next[0],next[3],next[1]):
  round&&round.i<round.ids.length?b(n21(5),"open10('round')",(round.i+1)+'/'+round.ids.length):
  !lang9&&savedDaily()?b('Tiếp tục bài hôm nay','daily()',(savedDaily().index+1)+'/10'):''
- return `<section class="nawHub practiceHub">${hubTitle(2,'練習室')}${sceneLink()}${button9(text30('Một ngày ở Đài Loan','A day in Taiwan','Sehari di Taiwan','台湾の一日','在臺灣的一天'),'nawAdventure()',text30('Chơi ngay','Play','Main','遊ぶ','開始遊戲')+' · 6') }${resume}<div class="studyShortcuts">${button9(chatTitle(),"openTutor('chat')",'繁中')}${tutorLink()}</div>
+ return `<section class="nawHub practiceHub">${hubTitle(2,'練習室')}${resume}<div class="studyShortcuts">${button9(chatTitle(),"openTutor('chat')",'繁中')}${tutorLink()}</div>
  <div class="lessonBand">${lang9?select9():selectLevel()}</div>
  <div class="skillList">${sections.map(([label,body],index)=>practiceGroup(index,label,body)).join('')}</div>
  ${news27()}</section>`
@@ -90,7 +87,6 @@ function arena21(){
  <p>${fixed}</p>
  <button class="primaryExam" onclick="launch27('${"ABC"[band]}')">${start} ${'ABC'[band]}　→</button></div>
  <div class="examTools">
- ${sceneLink(band)}
  ${group30(adaptive+' · CAT',button9('CAT · 35 + 35',"launch27('REAL')")+button9('CAT · 50 + 50',"launch27('CAT')"))}
  ${group30(more,practice)}
  ${examRecords()}

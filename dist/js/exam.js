@@ -20,28 +20,19 @@ const pos={on:[50,42],under:[50,88],left:[13,88],right:[87,88]}[k];
 if(pos)return svg('','<path d="M26 48H74M32 48V92M68 48V92" stroke="#8a5a2b" stroke-width="5" fill="none"/>'+`<text x="${pos[0]}" y="${pos[1]}" text-anchor="middle" font-size="24">${h}</text>`);
 return `<span style="display:inline-block;white-space:nowrap;font-size:${[...b.replace(/\u200d./gu,'').replace(/\ufe0f/g,'')].length>1?30:52}px;line-height:1.5;vertical-align:middle">${b}</span>`},txt=t=>t.split('~').map(vis).join('<br>'),isPic=q=>q.t[0]==='@'||q.o[0][0]==='@';
 const d=document.getElementById('mk');let s,i,ans,end,played,tm,score;
-d.style.setProperty('--scene-sheet','url('+scenes.sheet+')')
+document.documentElement?.style?.setProperty('--scene-sheet','url('+scenes.sheet+')')
 const illustrated=q=>q.o[0].startsWith('@scene:')
 const sceneGrid='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px'
 const sceneStyle='min-width:0;padding:4px;text-align:center;font-size:16px;'
-d.style.setProperty('--next-sheet','url('+scenes.nextSheet+')')
-window.openScenes=(index=rank27>>1)=>{
- const code='ABC'[index]||'A',set=scenes.bands[code]
- const tabs=['A','B','C'].map((l,j)=>`<button data-level="${l}" aria-pressed="${l===code}" style="min-height:44px;${l===code?'background:#0b6b58;color:white':''}">${l}1 – ${l}2</button>`).join('')
- const labels=[
-  text30('Nghe và chọn tranh','Listen and choose','Dengar dan pilih','聞いて選ぶ','聽句選圖'),
-  text30('Đọc và chọn tranh','Read and choose','Baca dan pilih','読んで選ぶ','讀句選圖'),
-  text30('Nhìn tranh chọn câu','Choose a sentence','Pilih kalimat','文を選ぶ','看圖選句'),
-  text30('Đọc bảng và sơ đồ','Signs and charts','Papan dan tabel','表と案内','圖表與公告')
- ]
- const sets=[set.listen,set.match,set.read,set.signs]
- d.innerHTML='<div class="top29"><b>Band '+code+' · 看圖練習</b><button id="mkx">'+exit29('close')+'</button></div><div style="'+sceneGrid+'">'+tabs+'</div><div style="'+sceneGrid+'">'+[[0,4,7],[9,13,17],[10,12,15]][index].map(j=>scenes.render(String(j))).join('')+'</div>'+labels.map((l,j)=>'<button class="big29" data-scene="'+j+'">'+l+' · '+sets[j].length+'</button>').join('')
- d.querySelectorAll('[data-level]').forEach((b,j)=>b.onclick=()=>openScenes(j))
- if(!d.open)d.showModal()
- d.scrollTop=0
- $k('#mkx').onclick=close
- d.querySelectorAll('[data-scene]').forEach((b,j)=>b.onclick=()=>drill(code+' · '+labels[j],sets[j],j?1:0))
+document.documentElement?.style?.setProperty('--next-sheet','url('+scenes.nextSheet+')')
+// Reuse the same graded bank inside ordinary ten-question practice rounds.
+window.nawPictureRound=(band,audio)=>{
+ const set=scenes.bands[band]||scenes.bands.B
+ const ids=mixA([0,3,6,9,12,15]).map(i=>i+Math.floor(Math.random()*3))
+ const items=audio?ids.slice(0,3).map(i=>set.listen[i]):[set.match[ids[0]],set.read[ids[1]],mixA([...set.signs])[0]]
+ return items.map(q=>({prompt:q.t,opts:mixA([...q.o]),key:q.a,why:q.e,kind:audio?1:3,audio,picture:true}))
 }
+window.nawPictureText=value=>String(value).split('~').map(v=>/^@scene:(?:[0-9]|1[0-7]|class|bike|wash|train|shop)$/.test(v)?vis(v):escapeText(v)).join('<br>')
 function practiceOptions(q){
  const pictures=illustrated(q)
  const style=pictures?sceneStyle:'display:block;width:100%;margin:6px 0;text-align:left'
