@@ -12,8 +12,8 @@ function practiceGroup(index,label,content){
  ]
  return `<details class="skill"><summary><span aria-hidden="true">0${index+1}</span>${lineIcon(paths[index])}<b>${label}</b></summary><div>${content}</div></details>`
 }
-function sceneLink(){
- return button9(text30('Luyện theo tranh','Picture practice','Latihan gambar','絵で練習','看圖練習'),'openScenes()','A1 – A2')
+function sceneLink(index=rank27>>1){
+ return button9(text30('Luyện theo tranh','Picture practice','Latihan gambar','絵で練習','看圖練習'),'openScenes('+index+')','A · B · C')
 }
 function practiceHub(){
  const b=button9,own=level==='Ôn tập'
@@ -90,7 +90,7 @@ function arena21(){
  <p>${fixed}</p>
  <button class="primaryExam" onclick="launch27('${"ABC"[band]}')">${start} ${'ABC'[band]}　→</button></div>
  <div class="examTools">
- ${sceneLink()}
+ ${sceneLink(band)}
  ${group30(adaptive+' · CAT',button9('CAT · 35 + 35',"launch27('REAL')")+button9('CAT · 50 + 50',"launch27('CAT')"))}
  ${group30(more,practice)}
  ${examRecords()}

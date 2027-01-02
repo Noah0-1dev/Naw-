@@ -3,13 +3,15 @@ const mixA=a=>{for(let k=a.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[a[k]
 const pk=(...g)=>g.map(x=>x.split('\n').map(l=>{const [t,a,b,c,d,e]=l.split('|');return{t,a,o:mixA([a,b,c,d]),e}}));
 const {SETS,PIC}=nawMockBank(mk,pk)
 const scenes=nawScenes(mixA)
-const originalPictures=PIC.map(group=>group.slice())
-PIC[0].push(...scenes.listen)
-PIC[1].push(...scenes.read,...scenes.signs)
-function bandPictures(k){
- const drawRows=pool=>[0,3,6].map(i=>mixA(pool.slice(i,i+3))[0])
- const fresh=k?[...drawRows(scenes.read),...mixA([...scenes.signs]).slice(0,2)]:drawRows(scenes.listen)
- return [...mixA(fresh),...mixA([...originalPictures[k]]).slice(0,10-fresh.length)]
+for(const set of Object.values(scenes.bands)){
+ PIC[0].push(...set.listen)
+ PIC[1].push(...set.match,...set.read,...set.signs)
+}
+function bandPictures(b,k){
+ const set=scenes.bands[b]
+ const rows=mixA([0,3,6,9,12,15]).map(i=>mixA([i,i+1,i+2]))
+ if(!k)return mixA([...rows.map(r=>set.listen[r[0]]),...rows.slice(0,4).map(r=>set.listen[r[1]])])
+ return mixA([...rows.slice(0,3).map(r=>set.match[r[0]]),...rows.slice(2).map(r=>set.read[r[1]]),...mixA([...set.signs]).slice(0,3)])
 }
 let P=SETS.A
 const vis=x=>{if(!x||x[0]!=='@')return x||'';const b=x.slice(1),[k,h,m]=b.split(':'),svg=(v,c)=>`<svg viewBox="0 0 100 100" role="img" aria-label="tranh" style="width:96px;height:96px;background:#fff;border-radius:10px;vertical-align:middle;${v}">${c}</svg>`;
@@ -22,19 +24,23 @@ d.style.setProperty('--scene-sheet','url('+scenes.sheet+')')
 const illustrated=q=>q.o[0].startsWith('@scene:')
 const sceneGrid='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px'
 const sceneStyle='min-width:0;padding:4px;text-align:center;font-size:16px;'
-window.openScenes=()=>{
+d.style.setProperty('--next-sheet','url('+scenes.nextSheet+')')
+window.openScenes=(index=rank27>>1)=>{
+ const code='ABC'[index]||'A',set=scenes.bands[code]
+ const tabs=['A','B','C'].map((l,j)=>`<button data-level="${l}" aria-pressed="${l===code}" style="min-height:44px;${l===code?'background:#0b6b58;color:white':''}">${l}1 – ${l}2</button>`).join('')
  const labels=[
   text30('Nghe và chọn tranh','Listen and choose','Dengar dan pilih','聞いて選ぶ','聽句選圖'),
   text30('Đọc và chọn tranh','Read and choose','Baca dan pilih','読んで選ぶ','讀句選圖'),
   text30('Nhìn tranh chọn câu','Choose a sentence','Pilih kalimat','文を選ぶ','看圖選句'),
   text30('Đọc bảng và sơ đồ','Signs and charts','Papan dan tabel','表と案内','圖表與公告')
  ]
- const sets=[scenes.listen,scenes.listen,scenes.read,scenes.signs]
- d.innerHTML='<div class="top29"><b>A1 – A2 · 看圖練習</b><button id="mkx">'+exit29('close')+'</button></div><div style="'+sceneGrid+'">'+[0,4,7].map(j=>scenes.render(String(j))).join('')+'</div>'+labels.map((l,j)=>'<button class="big29" data-scene="'+j+'">'+l+' · '+sets[j].length+'</button>').join('')
- d.showModal()
+ const sets=[set.listen,set.match,set.read,set.signs]
+ d.innerHTML='<div class="top29"><b>Band '+code+' · 看圖練習</b><button id="mkx">'+exit29('close')+'</button></div><div style="'+sceneGrid+'">'+tabs+'</div><div style="'+sceneGrid+'">'+[[0,4,7],[9,13,17],[10,12,15]][index].map(j=>scenes.render(String(j))).join('')+'</div>'+labels.map((l,j)=>'<button class="big29" data-scene="'+j+'">'+l+' · '+sets[j].length+'</button>').join('')
+ d.querySelectorAll('[data-level]').forEach((b,j)=>b.onclick=()=>openScenes(j))
+ if(!d.open)d.showModal()
  d.scrollTop=0
  $k('#mkx').onclick=close
- d.querySelectorAll('[data-scene]').forEach((b,j)=>b.onclick=()=>drill(labels[j],sets[j],j?1:0))
+ d.querySelectorAll('[data-scene]').forEach((b,j)=>b.onclick=()=>drill(code+' · '+labels[j],sets[j],j?1:0))
 }
 function practiceOptions(q){
  const pictures=illustrated(q)
@@ -49,7 +55,7 @@ const $k=x=>d.querySelector(x),stop=()=>window.speechSynthesis?.cancel();let fla
 let cat=false,lv=1,hist=[],used=new Set,path=[[],[]];const LV='ABC';
 const SK='mk_save',saved=()=>{try{return JSON.parse(nawStore()[SK]||'null')}catch{return null}},drop=()=>{try{delete nawStore()[SK]}catch{}},save=()=>{try{nawStore()[SK]=JSON.stringify({band,P,s,i,ans,played,path,hist,lv,th,real,cat,used:[...used],flag:[...flag],left:end?Math.max(1000,end-Date.now()):0});savedOK=true;lastSave=Date.now()}catch{savedOK=false}};
 function resume(){const v=saved();if(!v)return;running=true;band=v.band||"";clearCd();({P,s,i,ans,played,path,hist,lv,th,real,cat}=v);used=new Set(v.used);flag=new Set(v.flag);clearInterval(tm);tm=setInterval(tick,1000);if(s&&!v.left){s=0;next()}else{end=Date.now()+v.left;if(!s)played[i]=0;draw()}}
-function pick(){if(P[s].length<5){const l=PIC[s].filter(q=>!used.has(q.t)),q=l[Math.random()*l.length|0];used.add(q.t);P[s].push(q);path[s].push('P');return}const x27=additions27[LV[lv]],pool=[...SETS[LV[lv]][s],...(s?[...x27.g.flat(),...x27.daily]:x27.hear)].filter(q=>!used.has(q.t)),q=pool[Math.random()*pool.length|0];used.add(q.t);P[s].push(q);path[s].push(LV[lv])}
+function pick(){if(P[s].length<5){const l=bandPictures(LV[lv],s).filter(q=>!used.has(q.t)),q=l[Math.random()*l.length|0];used.add(q.t);P[s].push(q);path[s].push('P');return}const x27=additions27[LV[lv]],pool=[...SETS[LV[lv]][s],...(s?[...x27.g.flat(),...x27.daily]:x27.hear)].filter(q=>!used.has(q.t)),q=pool[Math.random()*pool.length|0];used.add(q.t);P[s].push(q);path[s].push(LV[lv])}
 function start(){th=1;lv=1;hist=[];pick()}
 let real=false,th=1,cd=0,cdT=0,qid=0;
 const clearCd=()=>{clearInterval(cdT);cdT=0;cd=0;qid++};
@@ -71,7 +77,7 @@ function close(){running=false;end=0;clearCd();clearInterval(tm);window.speechSy
 const get=()=>{try{return JSON.parse(nawStore().mk_wrong||'[]')}catch{return[]}},put=v=>{try{nawStore().mk_wrong=JSON.stringify(v)}catch{}};
 function review(){const v=get(),q=v[0];if(!q){d.innerHTML='<p>Không còn câu cần ôn.</p><button id="mkx">Đóng</button>'}else{d.innerHTML=`<p><b>Ôn câu sai</b> · còn ${v.length}</p>`+(q.s?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+practiceOptions(q)+'<div id="mkr"></div><button id="mkx">Đóng</button>';if(!q.s)d.querySelector('#mkp').onclick=()=>{window.speechSynthesis?.cancel();say(q.t)};d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;d.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.n=ok?(q.n||0)+1:0;v.shift();if(q.n<2)v.push(q);put(v);d.querySelector('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;d.querySelector('#mkg').onclick=review})}d.querySelector('#mkx').onclick=close}
 const typeOf=(q,k)=>isPic(q)?(k?'Đọc':'Nghe')+': nhìn tranh':k?(q.t.includes('＿')?'Đọc: điền từ':'Đọc: hiểu đoạn văn'):(/[男女]：/.test(q.t)?'Nghe: hội thoại':'Nghe: câu và thông báo');
-function drill(name,custom,part){const k=part??(name.startsWith('Đọc')?1:0),lvl=band||path[k].filter(x=>x!=='P').at(-1)||'B',pool=custom||(name.endsWith('tranh')?PIC[k]:SETS[lvl][k].filter(q=>typeOf(q,k)===name)),list=mixA([...pool]).slice(0,10);let n=0,right=0;
+function drill(name,custom,part){const k=part??(name.startsWith('Đọc')?1:0),lvl=band||path[k].filter(x=>x!=='P').at(-1)||'B',pool=custom||(name.endsWith('tranh')?bandPictures(LV.includes(lvl)?lvl:"B",k):SETS[lvl][k].filter(q=>typeOf(q,k)===name)),list=mixA([...pool]).slice(0,custom?pool.length:10);let n=0,right=0;
 const show=()=>{stop();d.scrollTop=0;const q=list[n];if(!q){d.innerHTML=`<h2>Xong</h2><p>${name}: <b>${right}/${list.length}</b></p><button id="mka">Luyện thêm</button> <button id="mkx">Đóng</button>`;$k('#mka').onclick=()=>drill(name,custom,part);$k('#mkx').onclick=close;return}
 d.innerHTML=`<p><b>${name}</b> · ${n+1}/${list.length}</p>`+(k?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+practiceOptions(q)+'<div id="mkr"></div><button id="mkx">Đóng</button>';
 if(!k){$k('#mkp').onclick=()=>{stop();say(q.t.replace('~','。問：'))};$k('#mkp').onclick()}$k('#mkx').onclick=close;let picked=false;
@@ -127,15 +133,15 @@ for(const b of LV){
 }
 function paper27(b,k){
  const {g,daily,hear}=additions27[b],old=mixA([...SETS[b][k]])
- if(!k)return [...new Map([...(b==='A'?bandPictures(k):[]),...hear,...old].map(q=>[q.t,q])).values()].slice(0,50)
+ if(!k)return [...new Map([...bandPictures(b,k),...hear,...old].map(q=>[q.t,q])).values()].slice(0,50)
  const fill=old.filter(q=>q.t.includes('＿')||q.t.includes('___'))
  const groups=mixA([...g]).sort((a,b)=>Number(b[0].t.includes('①'))-Number(a[0].t.includes('①'))),text=groups.flat()
  const news=daily.slice(0,6)
- let data=b==='A'?[...bandPictures(k),...old.slice(0,15),...news,...text]:[...fill.slice(0,10),...news,...text]
+ let data=b==='A'?[...bandPictures(b,k),...old.slice(0,15),...news,...text]:[...bandPictures(b,k),...fill.slice(0,10),...news,...text]
  return [...new Map([...data,...old].map(q=>[q.t,q])).values()].slice(0,50)
 }
 
-const begin=b=>{band=b;d.scrollTop=0;real=b==='REAL';cat=real||b==='CAT';clearCd();used=new Set;path=[[],[]];P=cat?[[],[]]:[paper27(b,0),paper27(b,1)];s=i=0;ans=[[],[]];played=[];flag=new Set;end=0;d.innerHTML=`<h2>${real?'CAT mô phỏng · 35 + 35':cat?'CAT · Luyện thích ứng':'Band '+b+' · Thi trên máy'}</h2><p>聽力 Nghe: ${real?'35 câu, khoảng 50 phút':'50 câu, 60 phút'}. Mỗi câu nghe một lần, không quay lại.</p>${real?'<p>Nghe xong có 10 giây rồi tự chuyển câu; chọn đáp án rồi có thể bấm Câu tiếp ngay. Độ khó được xét sau từng câu.</p>':cat?'<p>Sau 5 câu tranh, 8 câu ở Band B để đánh giá, sau đó cứ 4 câu điều chỉnh lên hoặc xuống. Không quay lại câu trước.</p>':''}<p>閱讀 Đọc: ${real?35:50} câu, 60 phút.</p>${cat||b==='A'?'<p>🖼️ Mỗi phần mở đầu bằng '+(cat?5:10)+' câu nhìn tranh.</p>':''}<p>Đề luyện tự soạn, không phải đề chính thức.</p><button id="mkp">▷ Thử âm thanh</button> <button id="mkn">Bắt đầu thi</button> <button id="mkx">Thoát</button>`;$k('#mkp').onclick=()=>{stop();say('現在測試聲音。')};$k('#mkn').onclick=()=>{if(saved()&&!confirm('Bắt đầu bài mới sẽ thay thế bài đang lưu. Tiếp tục?'))return;running=true;stop();if(cat)start();end=Date.now()+(real?3000e3:3600e3);clearInterval(tm);tm=setInterval(tick,1000);draw()};$k('#mkx').onclick=close};
+const begin=b=>{band=b;d.scrollTop=0;real=b==='REAL';cat=real||b==='CAT';clearCd();used=new Set;path=[[],[]];P=cat?[[],[]]:[paper27(b,0),paper27(b,1)];s=i=0;ans=[[],[]];played=[];flag=new Set;end=0;d.innerHTML=`<h2>${real?'CAT mô phỏng · 35 + 35':cat?'CAT · Luyện thích ứng':'Band '+b+' · Thi trên máy'}</h2><p>聽力 Nghe: ${real?'35 câu, khoảng 50 phút':'50 câu, 60 phút'}. Mỗi câu nghe một lần, không quay lại.</p>${real?'<p>Nghe xong có 10 giây rồi tự chuyển câu; chọn đáp án rồi có thể bấm Câu tiếp ngay. Độ khó được xét sau từng câu.</p>':cat?'<p>Sau 5 câu tranh, 8 câu ở Band B để đánh giá, sau đó cứ 4 câu điều chỉnh lên hoặc xuống. Không quay lại câu trước.</p>':''}<p>閱讀 Đọc: ${real?35:50} câu, 60 phút.</p><p>Mỗi phần mở đầu bằng ${cat?5:10} câu tranh. Nghe chọn tranh, đọc chọn tranh, chọn câu mô tả và đọc bảng.</p><p>Đề luyện tự soạn, không phải đề chính thức.</p><button id="mkp">▷ Thử âm thanh</button> <button id="mkn">Bắt đầu thi</button> <button id="mkx">Thoát</button>`;$k('#mkp').onclick=()=>{stop();say('現在測試聲音。')};$k('#mkn').onclick=()=>{if(saved()&&!confirm('Bắt đầu bài mới sẽ thay thế bài đang lưu. Tiếp tục?'))return;running=true;stop();if(cat)start();end=Date.now()+(real?3000e3:3600e3);clearInterval(tm);tm=setInterval(tick,1000);draw()};$k('#mkx').onclick=close};
 let running=false,band='',lastSave=0,savedOK=true
 function pause29(){
  if(!running)return close()
