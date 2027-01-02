@@ -29,20 +29,32 @@
   const lessons=[
 ['Ở quán trà sữa','甜度冰塊呢？','Tiándù bīngkuài ne?','Bạn muốn uống ngọt thế nào, đá ra sao?','Bạn muốn ít đường, không đá. Bạn nói gì?','少糖去冰，謝謝。','全糖少冰，謝謝。','少糖 là ít đường, 去冰 là không đá.','全糖少冰 là đủ đường, ít đá.',0],
 ['Ở ga tàu','你要去哪裡？','Nǐ yào qù nǎlǐ?','Bạn muốn đi đâu?','Bạn muốn đến Cao Hùng. Bạn nói gì?','我要去臺北。','我要去高雄。','高雄 là Cao Hùng.','臺北 là Đài Bắc.',1],
-['Khi phỏng vấn','你什麼時候可以上班？','Nǐ shénme shíhòu kěyǐ shàngbān?','Khi nào bạn có thể bắt đầu đi làm?','Bạn có thể đi làm từ tuần sau. Bạn trả lời sao?','下週就可以。','下週還不行。','就可以 cho biết bạn đã có thể đi làm từ lúc đó.','還不行 nghĩa là vẫn chưa được.',0]]
+['Khi phỏng vấn','你什麼時候可以上班？','Nǐ shénme shíhòu kěyǐ shàngbān?','Khi nào bạn có thể bắt đầu đi làm?','Bạn có thể đi làm từ tuần sau. Bạn trả lời sao?','下週就可以。','下週還不行。','就可以 cho biết bạn đã có thể đi làm từ lúc đó.','還不行 nghĩa là vẫn chưa được.',0],
+['Đổi ca làm','明天可以跟我換班嗎？','Míngtiān kěyǐ gēn wǒ huànbān ma?','Mai bạn đổi ca với mình được không?','Bạn bận buổi sáng, chỉ đổi được ca chiều. Trả lời thế nào?','我只有下午可以。','我下午沒辦法。','只有 giới hạn thời gian bạn có thể đổi ca.','沒辦法 nghĩa là không thể đổi vào buổi chiều.',0],
+['Ở cửa hàng tiện lợi','發票要存載具嗎？','Fāpiào yào cún zàijù ma?','Bạn có muốn lưu hóa đơn điện tử vào mã cá nhân không?','Bạn muốn lấy hóa đơn giấy. Nên nói gì?','好，我掃一下。','不用，請幫我印出來。','印出來 là in ra giấy.','掃一下 nghĩa là quét mã.',1],
+['Thông báo ở trường','因為教室整修，週五的課改到圖書館。','Yīnwèi jiàoshì zhěngxiū, zhōuwǔ de kè gǎi dào túshūguǎn.','Phòng học đang sửa nên lớp thứ Sáu chuyển sang thư viện.','Theo thông báo, thứ Sáu bạn cần làm gì?','週五去圖書館上課。','週五不用上課。','改到 cho biết lớp đổi địa điểm.','Thông báo không nói lớp được nghỉ.',0]]
 
   const other=[
    [['Ordering tea','How sweet and how much ice?','How do you ask for less sugar and no ice?','少糖 means less sugar and 去冰 means no ice.','全糖少冰 means full sugar and less ice.'],['買飲料','想要幾分糖、多少冰？','想喝少糖、不加冰，怎麼說？','少糖是減少糖量，去冰是不加冰。','全糖少冰是正常糖量、少一點冰。']],
    [['At the station','Where are you going?','You are headed to Kaohsiung. What do you say?','高雄 is Kaohsiung.','臺北 is Taipei.'],['在車站','你要到哪一站？','你要到高雄，怎麼回答？','目的地是高雄。','臺北和高雄是不同的城市。']],
    [['Job interview','When can you start?','You can start next week. How do you reply?','就可以 means you can start as early as next week.','還不行 means not yet.'],['面試','你何時能來工作？','下週可以開始工作，怎麼說？','就可以表示下週能開始上班。','還不行表示下週不能上班。']]
   ]
+  other.push(
+   [['Shift swap','Can you swap shifts with me tomorrow?','You can only swap in the afternoon. What do you say?','只有 means only.','沒辦法 rules out the afternoon.'],['換班','明天能跟我換個班嗎？','你上午有事，只有下午有空。怎麼回答？','「只有」表示時間有限制。','「沒辦法」表示下午不行。']],
+   [['At the checkout','Save your receipt to a digital carrier?','You want a paper receipt. What do you say?','印出來 means print it out.','掃一下 means scan the code.'],['便利商店','發票要存在電子載具裡嗎？','你想拿紙本發票，怎麼說？','「印出來」就是列印紙本。','「掃一下」指掃條碼。']],
+   [['Campus notice','Friday’s class is moving to the library while the classroom is renovated.','What should you do on Friday?','改到 indicates a change of location.','The notice does not cancel class.'],['校園公告','教室施工，星期五改在圖書館上課。','星期五該怎麼做？','「改到」表示上課地點變了。','公告沒有說停課。']]
+  )
   function stop(){if(voice){voice=null;window.speechSynthesis.cancel()}}
   function lesson(n){
    stop()
    pos=(n+lessons.length)%lessons.length
    const [topic,z,py,vi,question,a,b,right,wrong,key]=lessons[pos]
    const [title,meaning,ask,yes,no]=language?other[pos][language===1?0:1]:[topic,vi,question,right,wrong]
-   for(const [id,value] of Object.entries({topic:title,han:z,pin:py,vi:meaning,ask,count:'0'+(pos+1)+' / 03',result:'',msg:''}))$(id).textContent=value
+   for(const [id,value] of Object.entries({topic:title,han:z,pin:py,vi:meaning,ask,count:'0'+(pos+1)+' / 0'+lessons.length,result:'',msg:''}))$(id).textContent=value
+   Array.from($('stops').children).forEach((b,i)=>{
+    b.setAttribute('aria-pressed',String(i===pos))
+    b.onclick=()=>lesson(i)
+   })
    $('help').open=false
    $('answers').replaceChildren()
    ;[a,b].forEach((label,i)=>{
@@ -186,10 +198,73 @@ header .actions{margin:0;gap:10px}
  #miniDock .active{background:#ffc65d;color:#182545;border-radius:10px}
  #miniDock svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
  @media(max-width:850px){.tour{grid-template-columns:1fr;text-align:center;padding:22px 4%}.tour .tag{justify-content:center}.art{margin-top:0;aspect-ratio:3/2;height:auto}.art img{position:absolute;inset:0}}
+ /* Taiwanese railway postcard */
+ dialog{--ink:#102f3d;--green:#006b62;--paper:#fffaf1;--line:#cfd8ce}
+ header{height:78px;border-bottom:1px solid var(--line)}
+ .hero{width:min(88%,1220px);margin:auto;display:grid;grid-template-columns:46% 51%;gap:3%;min-height:0;padding:clamp(36px,5vw,72px) 0}
+ .intro{grid-area:1/1;width:100%;padding:0}
+ .postcard{grid-area:1/2;min-width:0;border-radius:26px;background:#fff;padding:10px;box-shadow:0 14px 30px #213e4019,0 0 0 1px #193a3f19;transform:rotate(1.5deg)}
+ .hero .art{position:relative;inset:auto;aspect-ratio:3/2;width:100%;height:auto;mask-image:none;border-radius:19px 19px 6px 6px;z-index:auto}
+ .hero .art img{position:absolute;inset:0;mask-image:none}
+ .caption{display:flex;align-items:center;gap:12px;padding:14px 10px 5px;font:bold 15px serif;letter-spacing:2px}
+ .line{height:2px;background:repeating-linear-gradient(90deg,#37736a 0 5px,transparent 5px 9px);flex:1;position:relative}
+ .line:before,.line:after{content:'';position:absolute;top:-4px;width:10px;height:10px;background:var(--green);border-radius:50%}
+ .line:after{right:0}
+ .ticket{font:700 12px monospace;letter-spacing:1px;color:#ae4026;border-left:1px dashed #dab89d;padding-left:12px}
+ h1{font-size:clamp(38px,4.5vw,66px);margin:16px 0;line-height:1.1}
+ .intro p{font-size:17px}
+ .plan{gap:10px}.plan label{flex:1;max-width:186px;min-width:0}.plan select{width:100%;min-width:0}
+ .hero .actions{margin-top:20px;flex-wrap:wrap}
+ .library{padding:32px max(6%,(100% - 1220px)/2);background:#123b41;color:#fffaf0}
+ .library .tag{color:#9ae5cc;font-size:12px}
+ .counts{max-width:none;display:grid;grid-template-columns:repeat(6,1fr);gap:0;font-size:14px}
+ .counts>div{padding-left:18px;border-left:1px solid #ffffff38}
+ .counts>div:first-child{border:0;padding:0}
+ .counts strong{font:clamp(30px,3vw,43px) Bricolage,sans-serif;color:#ffce78;margin-bottom:6px;font-variant-numeric:tabular-nums}
+ #try{background:#f7efde}
+ #stops{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+ #stops button{width:auto;height:auto;min-height:44px;border-radius:30px;padding:9px 15px;font:15px Bricolage,sans-serif;border:1px solid #bfc7b9}
+ #stops button[aria-pressed=true]{background:var(--ink);color:white}
+ .lesson{border:1px solid #e2dccf;padding:26px;gap:24px}
+ .lesson>div:first-child{background:#e0f1e8;border:0;border-radius:16px}
+ #answers button{border-radius:12px;background:#fff;border-color:#bbcec3}
+ #answers button:hover:enabled{border-color:var(--green)}
+ .tour{background:#ffe5ab;border-radius:26px}
+ .grid{gap:16px}
+ article{background:#eef3eb;border-radius:20px;padding:24px;border:0}
+ article:nth-child(3n+2){background:#fff0e8}
+ article:nth-child(3n){background:#fff2d4}
+ article p{margin-bottom:0}
+ @media(max-width:850px){
+  header{height:66px}.hero{display:flex;flex-direction:column;width:90%;gap:24px;padding:24px 0 30px}
+  .postcard{width:100%;padding:6px;border-radius:20px;transform:none}
+  .caption{font-size:12px;padding:9px 8px 4px}.ticket{font-size:10px}
+  .hero .art{aspect-ratio:2.05;border-radius:16px 16px 6px 6px}
+  .intro{padding:0}.intro p{font-size:15px;max-width:none;line-height:1.55}
+  h1{font-size:clamp(34px,9.6vw,52px);margin:10px 0}
+  .plan{margin-top:16px}.plan label{max-width:none}
+  .hero .actions{margin-top:16px}.hero .start{flex:1;justify-content:center}
+  .counts{grid-template-columns:repeat(3,1fr);row-gap:20px;font-size:13px}
+  .counts>div{padding-left:10px}.counts>div:nth-child(4){border:0;padding:0}
+  .counts strong{font-size:28px}.library{padding:24px 5%}
+  #stops{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:24px}
+  #stops button{padding:7px;font-size:14px;border-radius:12px}
+  .lesson{padding:14px;gap:16px}#more{padding:32px 0}.tour{margin:22px 0}
+  .grid{gap:12px;margin-top:18px}article{padding:18px}article p{font-size:15px}
+  footer{flex-wrap:wrap}.logo svg{display:block;width:30px}header{width:92%}
+ }
+ @media(max-width:360px){.logo svg{display:none}.counts strong{font-size:24px}.logo{font-size:24px}button.login{font-size:14px;padding:8px}.plan select{padding-inline:5px}}
  @media(prefers-reduced-motion:reduce){.art *{animation:none}}
 `+'</style>'
   root.append(dialog)
-  const examCount=Object.keys(nawMockBank((...groups)=>groups.map(s=>s.split("\n").map(t=>({t}))),(...groups)=>groups).SETS).length
+  const exams=nawMockBank((...groups)=>groups.map(s=>s.split('\n').map(()=>({}))),(...groups)=>groups).SETS
+  const questions=Object.values(exams).flat().reduce((n,section)=>n+section.length,0)
+  const newsCount=feed27.reduce((n,item)=>n+item.lessons.length,0)
+  function populateDictionary(){
+   if(!data20)return
+   initWords()
+   $('dictionarySize').textContent=tapBank.size.toLocaleString(locales9[language])
+  }
   function showCard(){
    const [z,py,meaning,example,translation]=words[card]
    const en=[['Regular customer','He comes to our shop for coffee every day.'],['A mistaken impression','Is it just me, or are there more customers than usual today?'],['Selfish','It’s selfish to think only of yourself.']]
@@ -207,12 +282,19 @@ header .actions{margin:0;gap:10px}
    const trial=t('Học thử','Try a lesson','試學')
    const level=t('Cấp độ đọc','Reading level','閱讀等級')
    const goals=t(['Trang chủ','Giao tiếp','Đọc tin','Thi thử'],['Home','Conversation','Read news','Mock exams'],['首頁','會話','讀新聞','模擬考'])
-   const terms=t(['từ vựng','bài đọc tin','bộ đề thi thử'],['words','news lessons','mock exam sets'],['個單字','篇新聞課文','套模擬試題'])
+   const stats=[
+    ['…',t('mục từ điển','dictionary entries','筆詞條')],
+    [words.length,t('thẻ từ','flashcards','張單字卡')],
+    [spokenIndex.size,t('câu khẩu ngữ','everyday phrases','句口語')],
+    [newsCount,t('bài đọc tin','news lessons','篇新聞課文')],
+    [units.length,t('bài đọc & ôn tập','reading & review units','篇閱讀與複習')],
+    [questions,t('câu thi thử','mock exam questions','道模擬試題')]
+   ]
    const features=t([
     ['Từ điển','Tra chữ phồn thể, xem Pinyin, Zhuyin và ví dụ trong câu.'],
     ['Hội thoại AI','Trò chuyện, luyện nói và nhờ AI sửa câu. Cần đăng nhập bằng tài khoản được cấp quyền trên trang Naw gốc.'],
     ['Đọc tin Đài Loan','Chọn độ khó từ A1 đến C2 cho cùng một bản tin.'],
-    ['Thi thử TOCFL','Làm bài có tính giờ và xem lại câu sai.'],
+    ['Thi thử TOCFL',Object.keys(exams).length+' bộ đề nghe và đọc. Bấm giờ khi làm bài, xem lại câu sai khi kết thúc.'],
     ['Khẩu ngữ','Học cách nói chuyện tự nhiên với bạn bè.'],
     ['Tiến độ cá nhân','Lưu từ mới để ôn lại và theo dõi kết quả học.']
    ],[
@@ -228,7 +310,7 @@ header .actions{margin:0;gap:10px}
    <nav><a href="#try">${trial}</a><a href="#more">${more}</a></nav>
    <div class="actions"><select aria-label="Language · 語言" id="language"><option value="0">Tiếng Việt</option><option value="4">繁體中文</option><option value="1">English</option></select>
    <button class="login" id="login">${nawProfile.signedIn?t('Quay lại','Back','返回'):t('Đăng nhập','Sign in','登入')} ↗</button></div></header>
-   <main><section class="hero"><div class="art"><img src="images/naw-coast.webp" alt="">
+   <main><section class="hero"><div class="postcard"><div class="art"><img src="images/naw-coast.webp" alt="">
    <svg aria-hidden="true" viewBox="0 0 540 360" preserveAspectRatio="xMidYMid slice">
     <defs>
      <clipPath id="rail"><path d="M0 190H160L150 215H0Z"/></clipPath>
@@ -243,19 +325,24 @@ header .actions{margin:0;gap:10px}
     <path stroke="#ffab43" fill="none" d="M502 46C470 47 470 97 502 98C534 97 534 47 502 46M502 46C489 47 489 97 502 98C515 97 515 47 502 46M472 68Q502 61 532 68M472 79Q502 72 532 79"/>
     <path fill="#ffbd43" d="M494 98h16v7h-16zM499 107h6l1 17h-8z"/></g>
    </svg></div>
+   <div class="caption"><span>臺北</span><span class="line"></span><span>高雄</span><span class="ticket">NAW　/　TW</span></div></div>
    <div class="intro"><div class="tag"><i></i> ${t('ĐẢO HOA NGỮ','MANDARIN ISLAND','華語島')}</div>
-   <h1>${t('Học tiếng Hoa<br><em>kiểu Đài Loan.</em>','Learn Mandarin<br><em>the Taiwan way.</em>','學華語，<br><em>走進臺灣生活。</em>')}</h1>
-   <p>${t('Từ gọi trà sữa đến đi phỏng vấn, luyện cách nói người Đài thường dùng và từng bước chinh phục TOCFL.','From ordering tea to a job interview, practise everyday Mandarin and prepare for the TOCFL.','從點飲料到面試，練習臺灣人常用的說法，一步步準備華語文能力測驗。')}</p>
+   <h1>${t('Tiếng Hoa cho<br><em>đời sống Đài Loan</em>','Learn Mandarin<br><em>the Taiwan way.</em>','學華語，<br><em>走進臺灣生活。</em>')}</h1>
+   <p>${t('Gọi trà sữa, đổi ca làm hay đọc thông báo ở trường. Chọn một tình huống và thử trả lời bằng tiếng Hoa.','From ordering tea to a job interview, practise everyday Mandarin and prepare for the TOCFL.','從點飲料到面試，練習臺灣人常用的說法，一步步準備華語文能力測驗。')}</p>
    <div class="plan"><label>${t('Mục tiêu','Goal','目標')}<select id="goal">${['','talk','read','exam'].map((v,i)=>'<option value="'+v+'">'+goals[i]+'</option>').join('')}</select></label>
    <label>${level}<select id="rank"><option value="">${t('Để sau','Later','稍後選擇')}</option>${lvl27.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')}</select></label></div>
    <div class="actions">${launch}<a href="#try">${trial} ↓</a></div></div></section>
+   <section class="library">
+    <div class="tag">華語島　/　${t('KHO HỌC LIỆU','LEARNING LIBRARY','學習資源')}</div>
+    <div class="counts">${stats.map(([n,label],i)=>'<div><strong '+(i?'':'id="dictionarySize"')+'>'+n+'</strong>'+label+'</div>').join('')}</div>
+   </section>
    <section id="try">
+   <div id="stops">${lessons.map((row,i)=>'<button>'+t(row[0],other[i][0][0],other[i][1][0])+'</button>').join('')}</div>
 <div class="top"><div><div class="tag">${t('HỌC THỬ','TRY IT','試學')} <b id="count"></b></div><h2 id="topic"></h2></div><div class="controls"><button aria-label="${t('Câu trước','Previous','上一題')}" id="prev">←</button><button aria-label="${t('Câu tiếp','Next','下一題')}" id="next">→</button></div></div>
 <div class="lesson"><div><div class="speech"><strong lang="zh-TW" id="han"></strong><button id="listen" aria-label="${t('Nghe phát âm','Listen','聽發音')}"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button></div>
 <p id="pin"></p><details id="help"><summary>${t('Xem nghĩa','Show meaning','看解釋')}</summary><p id="vi"></p></details><small role="status" id="msg"></small></div>
 <div><b id="ask"></b><div id="answers"></div><div role="status" id="result"></div></div></div></section>
    <section id="more"><h2>${more}</h2>
-   <div class="counts">${[words.length,feed27.reduce((n,row)=>n+row.lessons.length,0),examCount].map((v,i)=>'<div><strong>'+v+'</strong> '+terms[i]+'</div>').join('')}</div>
    <div class="tour"><div>
    <svg width="100" viewBox="0 0 110 105" aria-hidden="true">
    <g fill="#183442"><circle cx="25" cy="23" r="15"/><circle cx="85" cy="23" r="15"/><rect x="17" y="12" width="76" height="62" rx="30"/><rect x="23" y="56" width="64" height="46" rx="20"/></g>
@@ -275,6 +362,12 @@ header .actions{margin:0;gap:10px}
    <p>iPhone · Safari → ${t('Chia sẻ → Thêm vào Màn hình chính → Thêm.','Share → Add to Home Screen → Add.','分享 → 加入主畫面 → 新增。')}</p>
    <p>Android · Chrome → ⋮ → ${t('Thêm vào màn hình chính.','Add to Home screen.','加到主畫面。')}</p></details>
    </section></main><footer><b>Naw · 華語島</b>${launch}</footer>`
+   if(data20)populateDictionary()
+   else fetch20().then(()=>{
+    if(!dialog.open)return
+    if(data20)populateDictionary()
+    else $('dictionarySize').textContent='—'
+   })
    $('miniDock').innerHTML=dock21(2)
    for(const item of $('miniDock').children){item.removeAttribute('onclick');item.disabled=true}
    $('wordNext').onclick=()=>{card=(card+1)%3;showCard()}
