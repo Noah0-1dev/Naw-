@@ -12,6 +12,9 @@ function practiceGroup(index,label,content){
  ]
  return `<details class="skill"><summary><span aria-hidden="true">0${index+1}</span>${lineIcon(paths[index])}<b>${label}</b></summary><div>${content}</div></details>`
 }
+function sceneLink(){
+ return button9(text30('Luyện theo tranh','Picture practice','Latihan gambar','絵で練習','看圖練習'),'openScenes()','A1 – A2')
+}
 function practiceHub(){
  const b=button9,own=level==='Ôn tập'
  const vocabulary=lang9?[9,10,11,12].map(t=>b(T9(t),'quiz9('+t+')')).join(''):
@@ -28,7 +31,7 @@ function practiceHub(){
  const resume=next?b(next[2]+' · '+next[0],next[3],next[1]):
  round&&round.i<round.ids.length?b(n21(5),"open10('round')",(round.i+1)+'/'+round.ids.length):
  !lang9&&savedDaily()?b('Tiếp tục bài hôm nay','daily()',(savedDaily().index+1)+'/10'):''
- return `<section class="nawHub practiceHub">${hubTitle(2,'練習室')}${button9(text30('Một ngày ở Đài Loan','A day in Taiwan','Sehari di Taiwan','台湾の一日','在臺灣的一天'),'nawAdventure()',text30('Chơi ngay','Play','Main','遊ぶ','開始遊戲')+' · 6') }${resume}<div class="studyShortcuts">${button9(chatTitle(),"openTutor('chat')",'繁中')}${tutorLink()}</div>
+ return `<section class="nawHub practiceHub">${hubTitle(2,'練習室')}${sceneLink()}${button9(text30('Một ngày ở Đài Loan','A day in Taiwan','Sehari di Taiwan','台湾の一日','在臺灣的一天'),'nawAdventure()',text30('Chơi ngay','Play','Main','遊ぶ','開始遊戲')+' · 6') }${resume}<div class="studyShortcuts">${button9(chatTitle(),"openTutor('chat')",'繁中')}${tutorLink()}</div>
  <div class="lessonBand">${lang9?select9():selectLevel()}</div>
  <div class="skillList">${sections.map(([label,body],index)=>practiceGroup(index,label,body)).join('')}</div>
  ${news27()}</section>`
@@ -87,6 +90,7 @@ function arena21(){
  <p>${fixed}</p>
  <button class="primaryExam" onclick="launch27('${"ABC"[band]}')">${start} ${'ABC'[band]}　→</button></div>
  <div class="examTools">
+ ${sceneLink()}
  ${group30(adaptive+' · CAT',button9('CAT · 35 + 35',"launch27('REAL')")+button9('CAT · 50 + 50',"launch27('CAT')"))}
  ${group30(more,practice)}
  ${examRecords()}

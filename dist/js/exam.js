@@ -2,13 +2,45 @@
 const mixA=a=>{for(let k=a.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[a[k],a[r]]=[a[r],a[k]]}return a},mk=(L,R)=>[L,R].map(s=>s.split('\n').map(l=>{const [t,a,...w]=l.split('|');return{t,a,o:mixA([a,...w])}}));
 const pk=(...g)=>g.map(x=>x.split('\n').map(l=>{const [t,a,b,c,d,e]=l.split('|');return{t,a,o:mixA([a,b,c,d]),e}}));
 const {SETS,PIC}=nawMockBank(mk,pk)
+const scenes=nawScenes(mixA)
+const originalPictures=PIC.map(group=>group.slice())
+PIC[0].push(...scenes.listen)
+PIC[1].push(...scenes.read,...scenes.signs)
+function bandPictures(k){
+ const drawRows=pool=>[0,3,6].map(i=>mixA(pool.slice(i,i+3))[0])
+ const fresh=k?[...drawRows(scenes.read),...mixA([...scenes.signs]).slice(0,2)]:drawRows(scenes.listen)
+ return [...mixA(fresh),...mixA([...originalPictures[k]]).slice(0,10-fresh.length)]
+}
 let P=SETS.A
 const vis=x=>{if(!x||x[0]!=='@')return x||'';const b=x.slice(1),[k,h,m]=b.split(':'),svg=(v,c)=>`<svg viewBox="0 0 100 100" role="img" aria-label="tranh" style="width:96px;height:96px;background:#fff;border-radius:10px;vertical-align:middle;${v}">${c}</svg>`;
-if(k==='c'){const hand=(a,l)=>`<line x1="50" y1="50" x2="${50+l*Math.sin(a)}" y2="${50-l*Math.cos(a)}" stroke="#192446" stroke-width="4" stroke-linecap="round"/>`;return svg('','<circle cx="50" cy="50" r="46" fill="none" stroke="#192446" stroke-width="3"/>'+[12,3,6,9].map((n,j)=>`<text x="${[50,86,50,14][j]}" y="${[18,54,90,54][j]}" text-anchor="middle" font-size="11" fill="#192446">${n}</text>`).join('')+hand((+h%12+ +m/60)*Math.PI/6,22)+hand(+m*Math.PI/30,34))}
+if(k==='scene')return scenes.render(h);if(k==='c'){const hand=(a,l)=>`<line x1="50" y1="50" x2="${50+l*Math.sin(a)}" y2="${50-l*Math.cos(a)}" stroke="#192446" stroke-width="4" stroke-linecap="round"/>`;return svg('','<circle cx="50" cy="50" r="46" fill="none" stroke="#192446" stroke-width="3"/>'+[12,3,6,9].map((n,j)=>`<text x="${[50,86,50,14][j]}" y="${[18,54,90,54][j]}" text-anchor="middle" font-size="11" fill="#192446">${n}</text>`).join('')+hand((+h%12+ +m/60)*Math.PI/6,22)+hand(+m*Math.PI/30,34))}
 const pos={on:[50,42],under:[50,88],left:[13,88],right:[87,88]}[k];
 if(pos)return svg('','<path d="M26 48H74M32 48V92M68 48V92" stroke="#8a5a2b" stroke-width="5" fill="none"/>'+`<text x="${pos[0]}" y="${pos[1]}" text-anchor="middle" font-size="24">${h}</text>`);
 return `<span style="display:inline-block;white-space:nowrap;font-size:${[...b.replace(/\u200d./gu,'').replace(/\ufe0f/g,'')].length>1?30:52}px;line-height:1.5;vertical-align:middle">${b}</span>`},txt=t=>t.split('~').map(vis).join('<br>'),isPic=q=>q.t[0]==='@'||q.o[0][0]==='@';
 const d=document.getElementById('mk');let s,i,ans,end,played,tm,score;
+d.style.setProperty('--scene-sheet','url('+scenes.sheet+')')
+const illustrated=q=>q.o[0].startsWith('@scene:')
+const sceneGrid='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px'
+const sceneStyle='min-width:0;padding:4px;text-align:center;font-size:16px;'
+window.openScenes=()=>{
+ const labels=[
+  text30('Nghe và chọn tranh','Listen and choose','Dengar dan pilih','聞いて選ぶ','聽句選圖'),
+  text30('Đọc và chọn tranh','Read and choose','Baca dan pilih','読んで選ぶ','讀句選圖'),
+  text30('Nhìn tranh chọn câu','Choose a sentence','Pilih kalimat','文を選ぶ','看圖選句'),
+  text30('Đọc bảng và sơ đồ','Signs and charts','Papan dan tabel','表と案内','圖表與公告')
+ ]
+ const sets=[scenes.listen,scenes.listen,scenes.read,scenes.signs]
+ d.innerHTML='<div class="top29"><b>A1 – A2 · 看圖練習</b><button id="mkx">'+exit29('close')+'</button></div><div style="'+sceneGrid+'">'+[0,4,7].map(j=>scenes.render(String(j))).join('')+'</div>'+labels.map((l,j)=>'<button class="big29" data-scene="'+j+'">'+l+' · '+sets[j].length+'</button>').join('')
+ d.showModal()
+ d.scrollTop=0
+ $k('#mkx').onclick=close
+ d.querySelectorAll('[data-scene]').forEach((b,j)=>b.onclick=()=>drill(labels[j],sets[j],j?1:0))
+}
+function practiceOptions(q){
+ const pictures=illustrated(q)
+ const style=pictures?sceneStyle:'display:block;width:100%;margin:6px 0;text-align:left'
+ return '<div style="'+(pictures?sceneGrid:'')+'">'+mixA([...q.o]).map((o,j)=>`<button class="opt" style="${style}" data-v="${o}">${'ABCD'[j]}${illustrated(q)?'':'　'}${vis(o)}</button>`).join('')+'</div>'
+}
 const say=(t,done)=>{
  const fallback=()=>{if(!d.open)return;let el=$k('#speech29');if(!el){el=document.createElement('p');el.id='speech29';d.prepend(el)}el.textContent='Không phát được âm thanh · '+t.replace('~','  ');done?.()}
  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return fallback()
@@ -23,7 +55,7 @@ let real=false,th=1,cd=0,cdT=0,qid=0;
 const clearCd=()=>{clearInterval(cdT);cdT=0;cd=0;qid++};
 function countdown(id){if(id!==qid||cd)return;cd=Date.now()+10000;cdT=setInterval(()=>{if(id!==qid||!d.open)return clearInterval(cdT);const r=Math.max(0,Math.ceil((cd-Date.now())/1000)),e=$k('#mkcd');if(e)e.textContent='Còn '+r+' giây để trả lời';if(!r){clearCd();stop();if(i<34){step();i++;draw()}else next()}},200)}
 function step(){if(P[s].length<=5){pick();return}if(real){const ok=ans[s][i]===P[s][i].a,k=Math.max(.25,.8/Math.sqrt(P[s].length));th=Math.min(2,Math.max(0,th+(ok?k:-k)));lv=Math.round(th);pick();return}hist.push(ans[s][i]===P[s][i].a);const done8=hist.length;if(done8===8||done8>8&&(done8-8)%4===0){const w=hist.slice(done8===8?0:-4),r=w.filter(Boolean).length/w.length;if(r>=.75&&lv<2)lv++;else if(r<=.5&&lv>0)lv--}pick()}
-function draw(){if(end&&Date.now()>=end)return next();save();const q=P[s][i],[c,ask]=q.t.split('~'),n=real?35:cat?50:P[s].length;d.innerHTML=`<progress class="prog33" max="${n}" value="${i+1}"></progress><p class="head33"><b>${s?'閱讀 Đọc':'聽力 Nghe'} ${i+1}/${n}</b><b id="mkt"></b><button type="button" id="mkx">${exit29('save')}</button></p>`+(s?`<p lang="zh-TW" style="font-size:19px;${c[0]==='@'?'text-align:center':''}">${vis(c)}${ask?'<br><b>'+ask+'</b>':''}</p>`:'<p>🔊 Âm thanh tự phát <b>một lần</b>. Không quay lại câu trước.</p>'+(real?'<p id="mkcd" role="timer"><b>'+(cd?'Còn '+Math.max(0,Math.ceil((cd-Date.now())/1000))+' giây để trả lời':'Đang phát âm thanh…')+'</b></p>':''))+`<div style="${q.o[0][0]==='@'?'display:grid;grid-template-columns:1fr 1fr;gap:0 8px':''}">`+q.o.map((o,j)=>`<button class="opt ${ans[s][i]===o?'sel':''}" style="display:block;width:100%;margin:6px 0;text-align:left;${ans[s][i]===o?'background:#0b6b58;color:#fff':''}" data-j="${j}">${'ABCD'[j]}　${vis(o)}</button>`).join('')+`</div><p>${!cat&&s&&i?'<button id="mkv">← Trước</button> ':''}${!cat&&s?`<button id="mkf">${flag.has(i)?'★ Bỏ đánh dấu':'☆ Đánh dấu'}</button> `:''}<button id="mkn" ${real&&!s&&!ans[s][i]?'hidden':''}>${i<n-1?'Câu tiếp →':s?'Nộp bài':'Hết phần nghe →'}</button> <button id="discard29">Bỏ bài</button></p>`+(!cat&&s?'<div style="display:flex;flex-wrap:wrap;gap:4px">'+P[1].map((x,j)=>`<button data-q="${j}" style="width:42px;padding:6px 0;${j===i?'outline:3px solid #0b6b58;':''}${ans[1][j]?'background:#cdeee3':''}">${j+1}${flag.has(j)?'★':''}</button>`).join('')+'</div>':'');tick();
+function draw(){if(end&&Date.now()>=end)return next();save();const q=P[s][i],[c,ask]=q.t.split('~'),n=real?35:cat?50:P[s].length;d.innerHTML=`<progress class="prog33" max="${n}" value="${i+1}"></progress><p class="head33"><b>${s?'閱讀 Đọc':'聽力 Nghe'} ${i+1}/${n}</b><b id="mkt"></b><button type="button" id="mkx">${exit29('save')}</button></p>`+(s?`<p lang="zh-TW" style="font-size:19px;${c[0]==='@'?'text-align:center':''}">${vis(c)}${ask?'<br><b>'+ask+'</b>':''}</p>`:'<p>🔊 Âm thanh tự phát <b>một lần</b>. Không quay lại câu trước.</p>'+(real?'<p id="mkcd" role="timer"><b>'+(cd?'Còn '+Math.max(0,Math.ceil((cd-Date.now())/1000))+' giây để trả lời':'Đang phát âm thanh…')+'</b></p>':''))+`<div style="${illustrated(q)?sceneGrid:q.o[0][0]==='@'?'display:grid;grid-template-columns:1fr 1fr;gap:0 8px':''}">`+q.o.map((o,j)=>`<button class="opt ${ans[s][i]===o?'sel':''}" style="${illustrated(q)?sceneStyle:'display:block;width:100%;margin:6px 0;text-align:left;'}${ans[s][i]===o?'background:#0b6b58;color:#fff':''}" data-j="${j}">${'ABCD'[j]}${illustrated(q)?'':'　'}${vis(o)}</button>`).join('')+`</div><p>${!cat&&s&&i?'<button id="mkv">← Trước</button> ':''}${!cat&&s?`<button id="mkf">${flag.has(i)?'★ Bỏ đánh dấu':'☆ Đánh dấu'}</button> `:''}<button id="mkn" ${real&&!s&&!ans[s][i]?'hidden':''}>${i<n-1?'Câu tiếp →':s?'Nộp bài':'Hết phần nghe →'}</button> <button id="discard29">Bỏ bài</button></p>`+(!cat&&s?'<div style="display:flex;flex-wrap:wrap;gap:4px">'+P[1].map((x,j)=>`<button data-q="${j}" style="width:42px;padding:6px 0;${j===i?'outline:3px solid #0b6b58;':''}${ans[1][j]?'background:#cdeee3':''}">${j+1}${flag.has(j)?'★':''}</button>`).join('')+'</div>':'');tick();
 d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(end&&Date.now()>=end)return next();ans[s][i]=q.o[b.dataset.j];save();d.querySelectorAll('.opt').forEach(x=>{let chosen=x===b;x.classList.toggle('sel',chosen);x.setAttribute('aria-pressed',String(chosen));x.style.background=chosen?'#0b6b58':'';x.style.color=chosen?'white':''});$k('#mkn').hidden=false});
 d.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{i=+b.dataset.q;draw()});
 if(!s&&!played[i]){played[i]=1;if(real)clearCd();stop();if(real){const id=qid;say(q.t,()=>countdown(id));setTimeout(()=>countdown(id),q.t.length*450+4000);const e=$k('#mkcd');if(e)e.innerHTML='<b>Đang phát âm thanh…</b>'}else say(q.t)}
@@ -37,14 +69,23 @@ function history(){let g=records29();d.innerHTML='<div class="top29"><h2>Lịch 
 function cards(){const v=vget(),due=v.filter(x=>x.due<=Date.now()),w=due[0];if(!w){d.innerHTML=`<h2>Ôn từ mới</h2><p>${v.length?'Hôm nay đã ôn xong '+v.length+' mục.':'Chưa có từ. Làm đề thi thử, từ ở câu sai sẽ tự vào đây.'}</p><button id="mkx">Đóng</button>`}else{d.innerHTML=`<p><b>Ôn từ mới</b> · còn ${due.length}</p><h1 lang="zh-TW">${w.z}</h1><button id="mkp">▷ Nghe</button> <button id="mks">Xem nghĩa</button><div id="mkr"></div><p><button id="mkx">Đóng</button></p>`;$k('#mkp').onclick=()=>{stop();say(w.z)};$k('#mks').onclick=()=>{$k('#mkr').innerHTML=`<p>${w.v}</p><button id="mky">Nhớ rồi</button> <button id="mkz">Chưa nhớ</button>`;const mark=ok=>{w.box=ok?Math.min(4,w.box+1):0;w.due=Date.now()+[6e5,1,3,7,14][w.box]*(w.box?864e5:1);vput(v);cards()};$k('#mky').onclick=()=>mark(true);$k('#mkz').onclick=()=>mark(false)}}$k('#mkx').onclick=close}
 function close(){running=false;end=0;clearCd();clearInterval(tm);window.speechSynthesis?.cancel();d.close()}
 const get=()=>{try{return JSON.parse(nawStore().mk_wrong||'[]')}catch{return[]}},put=v=>{try{nawStore().mk_wrong=JSON.stringify(v)}catch{}};
-function review(){const v=get(),q=v[0];if(!q){d.innerHTML='<p>Không còn câu cần ôn.</p><button id="mkx">Đóng</button>'}else{d.innerHTML=`<p><b>Ôn câu sai</b> · còn ${v.length}</p>`+(q.s?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+mixA([...q.o]).map(o=>`<button class="opt" data-v="${o}">${vis(o)}</button>`).join('')+'<div id="mkr"></div><button id="mkx">Đóng</button>';if(!q.s)d.querySelector('#mkp').onclick=()=>{window.speechSynthesis?.cancel();say(q.t)};d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;d.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.n=ok?(q.n||0)+1:0;v.shift();if(q.n<2)v.push(q);put(v);d.querySelector('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;d.querySelector('#mkg').onclick=review})}d.querySelector('#mkx').onclick=close}
+function review(){const v=get(),q=v[0];if(!q){d.innerHTML='<p>Không còn câu cần ôn.</p><button id="mkx">Đóng</button>'}else{d.innerHTML=`<p><b>Ôn câu sai</b> · còn ${v.length}</p>`+(q.s?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+practiceOptions(q)+'<div id="mkr"></div><button id="mkx">Đóng</button>';if(!q.s)d.querySelector('#mkp').onclick=()=>{window.speechSynthesis?.cancel();say(q.t)};d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;d.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.n=ok?(q.n||0)+1:0;v.shift();if(q.n<2)v.push(q);put(v);d.querySelector('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;d.querySelector('#mkg').onclick=review})}d.querySelector('#mkx').onclick=close}
 const typeOf=(q,k)=>isPic(q)?(k?'Đọc':'Nghe')+': nhìn tranh':k?(q.t.includes('＿')?'Đọc: điền từ':'Đọc: hiểu đoạn văn'):(/[男女]：/.test(q.t)?'Nghe: hội thoại':'Nghe: câu và thông báo');
-function drill(name){const k=name.startsWith('Đọc')?1:0,lvl=band||path[k].filter(x=>x!=='P').at(-1)||'B',pool=name.endsWith('tranh')?PIC[k]:SETS[lvl][k].filter(q=>typeOf(q,k)===name),list=mixA([...pool]).slice(0,10);let n=0,right=0;
-const show=()=>{stop();d.scrollTop=0;const q=list[n];if(!q){d.innerHTML=`<h2>Xong</h2><p>${name}: <b>${right}/${list.length}</b></p><button id="mka">Luyện thêm</button> <button id="mkx">Đóng</button>`;$k('#mka').onclick=()=>drill(name);$k('#mkx').onclick=close;return}
-d.innerHTML=`<p><b>${name}</b> · ${n+1}/${list.length}</p>`+(k?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+mixA([...q.o]).map(o=>`<button class="opt" style="display:block;width:100%;margin:6px 0;text-align:left" data-v="${o}">${vis(o)}</button>`).join('')+'<div id="mkr"></div><button id="mkx">Đóng</button>';
+function drill(name,custom,part){const k=part??(name.startsWith('Đọc')?1:0),lvl=band||path[k].filter(x=>x!=='P').at(-1)||'B',pool=custom||(name.endsWith('tranh')?PIC[k]:SETS[lvl][k].filter(q=>typeOf(q,k)===name)),list=mixA([...pool]).slice(0,10);let n=0,right=0;
+const show=()=>{stop();d.scrollTop=0;const q=list[n];if(!q){d.innerHTML=`<h2>Xong</h2><p>${name}: <b>${right}/${list.length}</b></p><button id="mka">Luyện thêm</button> <button id="mkx">Đóng</button>`;$k('#mka').onclick=()=>drill(name,custom,part);$k('#mkx').onclick=close;return}
+d.innerHTML=`<p><b>${name}</b> · ${n+1}/${list.length}</p>`+(k?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+practiceOptions(q)+'<div id="mkr"></div><button id="mkx">Đóng</button>';
 if(!k){$k('#mkp').onclick=()=>{stop();say(q.t.replace('~','。問：'))};$k('#mkp').onclick()}$k('#mkx').onclick=close;let picked=false;
-d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked)return;picked=true;const ok=b.dataset.v===q.a;if(ok)right++;else{const w=get();if(!w.some(x=>x.t===q.t)){w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k});put(w)}}
-$k('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;$k('#mkg').onclick=()=>{n++;show()}})};show()}
+d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked)return;picked=true;
+ d.querySelectorAll('.opt').forEach(x=>{
+  x.disabled=true
+  if(x.dataset.v===q.a||x===b){
+   x.style.outline='3px solid '+(x.dataset.v===q.a?'#098461':'#c33636')
+   x.style.opacity='1'
+   x.prepend(x.dataset.v===q.a?'✓ ':'✕ ')
+  }
+ })
+ const ok=b.dataset.v===q.a;if(ok)right++;else{const w=get();if(!w.some(x=>x.t===q.t)){w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k});put(w)}}
+$k('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;$k('#mkg').onclick=()=>{n++;show()};if(custom)$k('#mkr').scrollIntoView({block:'nearest'})})};show()}
 // Keep the mock exam's own notebook intact. Revisit text-only items by stable key.
 function examKey(q,k){
  let hash=2166136261
@@ -86,11 +127,11 @@ for(const b of LV){
 }
 function paper27(b,k){
  const {g,daily,hear}=additions27[b],old=mixA([...SETS[b][k]])
- if(!k)return [...new Map([...(b==='A'?mixA([...PIC[k]]).slice(0,10):[]),...hear,...old].map(q=>[q.t,q])).values()].slice(0,50)
+ if(!k)return [...new Map([...(b==='A'?bandPictures(k):[]),...hear,...old].map(q=>[q.t,q])).values()].slice(0,50)
  const fill=old.filter(q=>q.t.includes('＿')||q.t.includes('___'))
  const groups=mixA([...g]).sort((a,b)=>Number(b[0].t.includes('①'))-Number(a[0].t.includes('①'))),text=groups.flat()
  const news=daily.slice(0,6)
- let data=b==='A'?[...mixA([...PIC[k]]).slice(0,10),...old.slice(0,15),...news,...text]:[...fill.slice(0,10),...news,...text]
+ let data=b==='A'?[...bandPictures(k),...old.slice(0,15),...news,...text]:[...fill.slice(0,10),...news,...text]
  return [...new Map([...data,...old].map(q=>[q.t,q])).values()].slice(0,50)
 }
 
