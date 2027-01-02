@@ -23,7 +23,7 @@
   document.body.append(host)
   const $=id=>root.getElementById(id)
   let language=[0,1,4].includes(lang9)?lang9:0
-  let pos=0,goal='',rank='',voice
+  let card=0,pos=0,goal='',rank='',voice
   const t=(vi,en,zh)=>[vi,en,,,zh][language]
   const original=document.documentElement.style.overflow
   const lessons=[
@@ -158,26 +158,67 @@ header .actions{margin:0;gap:10px}
 .lesson>div:first-child{border:1px solid #d2e1d6;border-top:5px solid #174939;padding:22px;border-radius:22px;background:linear-gradient(135deg,#ecf6e9,#fffef9)}
 @media(max-width:850px){.logo small{display:none}header .actions{gap:6px}button.login,button.start{font-size:16px}button.login{padding:10px}#language{max-width:108px;padding-inline:4px}.lesson{padding:14px}.lesson>div:first-child{padding:15px}.speech strong{font-size:22px}.counts{font-size:14px}.intro{padding-top:25px}.actions{flex-wrap:wrap}.hero .actions{gap:16px}.plan select{min-width:105px}.tag{letter-spacing:1px}.art{pointer-events:none}}
 @media(max-width:375px){.logo svg{display:none}.actions{gap:8px}.controls button{width:34px;height:34px}h2{font-size:24px}}
+ .art{overflow:hidden}
+ .art svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+ .art img{object-position:center;display:block}
+ .cloud{animation:floatCloud 21s ease-in-out infinite alternate}
+ .gulls{animation:flyAcross 13s ease-in-out infinite alternate}
+ .wing{animation:flap 1.6s ease-in-out infinite alternate}
+ .lamp{transform-origin:502px 32px;animation:sway 3.6s ease-in-out infinite alternate}
+ .train{animation:coast 16s linear infinite}
+ @keyframes floatCloud{to{transform:translateX(52px)}}
+ @keyframes flyAcross{to{transform:translate(69px,-18px)}}
+ @keyframes flap{to{transform:rotate(21deg)}}
+ @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+ @keyframes coast{from{transform:translateX(-86px)}to{transform:translateX(170px)}}
+ .tour{margin:36px 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;background:#e5f1e9;border-radius:32px;padding:32px 5%}
+ .tour h3{margin:10px 0;font-size:clamp(26px,3vw,42px)}
+ .phone{margin:auto;width:min(100%,307px);text-align:center;background:#fffcf4;color:#182545;border:7px solid;border-radius:38px;padding:8px;box-shadow:0 14px 28px #06352424}
+ .phone:before{content:'';display:block;background:#182545;border-radius:14px;width:70px;height:15px;margin:0 auto 14px}
+ .flash{border:2px solid;border-radius:18px;background:white;padding:16px 9px;box-shadow:3px 4px;margin:12px 5px;font-size:15px}
+ .flash strong{display:block;font-size:36px}
+ .flash p{font-size:14px;margin:6px 0}
+ #meaning,#reading{color:#126858}
+ .phone .controls{justify-content:space-around;margin:20px 0 12px}
+ .phone .controls button{width:44px;height:44px}
+ #miniDock{display:flex;background:#182545;border-radius:13px 13px 24px 24px;padding:5px}
+ #miniDock button{flex:1;min-width:0;height:48px;font:bold 10px sans-serif;border:none;color:white;padding:2px;cursor:default;opacity:1}
+ #miniDock .active{background:#ffc65d;color:#182545;border-radius:10px}
+ #miniDock svg{width:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+ @media(max-width:850px){.tour{grid-template-columns:1fr;text-align:center;padding:22px 4%}.tour .tag{justify-content:center}.art{margin-top:0;aspect-ratio:3/2;height:auto}.art img{position:absolute;inset:0}}
+ @media(prefers-reduced-motion:reduce){.art *{animation:none}}
 `+'</style>'
   root.append(dialog)
+  const examCount=Object.keys(nawMockBank((...groups)=>groups.map(s=>s.split("\n").map(t=>({t}))),(...groups)=>groups).SETS).length
+  function showCard(){
+   const [z,py,meaning,example,translation]=words[card]
+   const en=[['Regular customer','He comes to our shop for coffee every day.'],['A mistaken impression','Is it just me, or are there more customers than usual today?'],['Selfish','It’s selfish to think only of yourself.']]
+   const zh=['常來光顧的人','跟事實不符的感覺','只顧自己']
+   $('word').textContent=z
+   $('reading').textContent=py
+   $('example').textContent=example
+   $('meaning').textContent=t(meaning,en[card][0],zh[card])
+   $('translation').textContent=t(translation,en[card][1],'')
+   $('step').textContent=(card+1)+' / 3'
+  }
   function draw(){
    const start=t('Bắt đầu học','Start learning','開始學習')
    const more=t('Khám phá Naw','Explore Naw','探索 Naw')
    const trial=t('Học thử','Try a lesson','試學')
    const level=t('Cấp độ đọc','Reading level','閱讀等級')
    const goals=t(['Trang chủ','Giao tiếp','Đọc tin','Thi thử'],['Home','Conversation','Read news','Mock exams'],['首頁','會話','讀新聞','模擬考'])
-   const terms=t(['từ vựng','bài đọc tin','trình độ'],['words','news lessons','levels'],['個單字','篇新聞課文','個等級'])
+   const terms=t(['từ vựng','bài đọc tin','bộ đề thi thử'],['words','news lessons','mock exam sets'],['個單字','篇新聞課文','套模擬試題'])
    const features=t([
     ['Từ điển','Tra chữ phồn thể, xem Pinyin, Zhuyin và ví dụ trong câu.'],
-    ['Hội thoại AI','Đăng nhập trên trang Naw gốc bằng tài khoản được cấp quyền để luyện nói hoặc nhắn tin với AI.'],
+    ['Hội thoại AI','Trò chuyện, luyện nói và nhờ AI sửa câu. Cần đăng nhập bằng tài khoản được cấp quyền trên trang Naw gốc.'],
     ['Đọc tin Đài Loan','Chọn độ khó từ A1 đến C2 cho cùng một bản tin.'],
     ['Thi thử TOCFL','Làm bài có tính giờ và xem lại câu sai.'],
     ['Khẩu ngữ','Học cách nói chuyện tự nhiên với bạn bè.'],
     ['Tiến độ cá nhân','Lưu từ mới để ôn lại và theo dõi kết quả học.']
    ],[
-    ['Dictionary','Look up traditional characters, Pinyin, Zhuyin and examples.'],['AI conversation','Sign in on the original Naw site with an approved account for voice and text chat.'],['Taiwan news','Read one story at six levels from A1 to C2.'],['TOCFL','Practise timed exams and review mistakes.'],['Everyday speech','Learn how friends talk in Taiwan.'],['Progress','Save words and track your learning.']
+    ['Dictionary','Look up traditional characters, Pinyin, Zhuyin and examples.'],['AI conversation','Chat, practise speaking and ask AI to correct sentences. Requires an approved account on the original Naw site.'],['Taiwan news','Read one story at six levels from A1 to C2.'],['TOCFL','Practise timed exams and review mistakes.'],['Everyday speech','Learn how friends talk in Taiwan.'],['Progress','Save words and track your learning.']
    ],[
-    ['字典','查繁體字、拼音、注音和例句。'],['AI 對話','使用已獲授權的帳戶登入 Naw 原站，以語音或文字練習。'],['臺灣新聞','同一則新聞，從 A1 到 C2 自選難度。'],['模擬考','計時練習 TOCFL，複習錯題。'],['生活口語','學習朋友之間的日常說法。'],['學習紀錄','收藏生詞，追蹤學習進度。']
+    ['字典','查繁體字、拼音、注音和例句。'],['AI 對話','使用已獲授權的帳戶登入 Naw 原站，與 AI 對話、練習口說，請它幫忙修改句子。'],['臺灣新聞','同一則新聞，從 A1 到 C2 自選難度。'],['模擬考','計時練習 TOCFL，複習錯題。'],['生活口語','學習朋友之間的日常說法。'],['學習紀錄','收藏生詞，追蹤學習進度。']
    ])
    const launch='<button class="start">'+start+' <span>→</span></button>'
    dialog.lang=locales9[language]
@@ -187,7 +228,21 @@ header .actions{margin:0;gap:10px}
    <nav><a href="#try">${trial}</a><a href="#more">${more}</a></nav>
    <div class="actions"><select aria-label="Language · 語言" id="language"><option value="0">Tiếng Việt</option><option value="4">繁體中文</option><option value="1">English</option></select>
    <button class="login" id="login">${nawProfile.signedIn?t('Quay lại','Back','返回'):t('Đăng nhập','Sign in','登入')} ↗</button></div></header>
-   <main><section class="hero"><div class="art"><img src="images/naw-coast.webp" alt=""></div>
+   <main><section class="hero"><div class="art"><img src="images/naw-coast.webp" alt="">
+   <svg aria-hidden="true" viewBox="0 0 540 360" preserveAspectRatio="xMidYMid slice">
+    <defs>
+     <clipPath id="rail"><path d="M0 190H160L150 215H0Z"/></clipPath>
+     <g id="car"><rect width="25" height="7" rx="1.5" fill="#ffefbb"/><path stroke="#c84627" stroke-width="2.4" d="M0 5.6H25"/><path stroke="#24434a" stroke-width="2.6" stroke-dasharray="3 1" d="M1 2.5H24"/></g>
+     <g id="gull" fill="none" stroke="#183e43" stroke-width="1.5" stroke-linecap="round"><path class="wing" d="M0 0Q-4-5-10-4"/><path d="M0 0Q4-6 10-4"/></g>
+    </defs>
+    <path class="cloud" fill="#fff5d8" opacity=".85" d="M26 74q7-6 18-6c8-16 30-14 36-4q16-4 22 6l30 4Z M303 55q12-5 21-5c7-12 23-14 31-2q12-3 17 3l24 4Z"/>
+    <g class="gulls"><use href="#gull" x="167" y="98"/><use href="#gull" transform="translate(150 88) scale(.65)"/></g>
+    <g clip-path="url(#rail)"><path stroke="#846046" d="M0 211H155"/><g transform="translate(0 203)"><g class="train"><use href="#car"/><use href="#car" x="26"/><use href="#car" x="52"/></g></g></g>
+    <g class="lamp"><path stroke="#f4ad32" stroke-width="2" d="M502 32V118"/><rect x="494" y="41" width="16" height="65" rx="3" fill="#88351b"/>
+    <ellipse cx="502" cy="72" rx="31" ry="26" fill="#e3381e"/>
+    <path stroke="#ffab43" fill="none" d="M502 46C470 47 470 97 502 98C534 97 534 47 502 46M502 46C489 47 489 97 502 98C515 97 515 47 502 46M472 68Q502 61 532 68M472 79Q502 72 532 79"/>
+    <path fill="#ffbd43" d="M494 98h16v7h-16zM499 107h6l1 17h-8z"/></g>
+   </svg></div>
    <div class="intro"><div class="tag"><i></i> ${t('ĐẢO HOA NGỮ','MANDARIN ISLAND','華語島')}</div>
    <h1>${t('Học tiếng Hoa<br><em>kiểu Đài Loan.</em>','Learn Mandarin<br><em>the Taiwan way.</em>','學華語，<br><em>走進臺灣生活。</em>')}</h1>
    <p>${t('Từ gọi trà sữa đến đi phỏng vấn, luyện cách nói người Đài thường dùng và từng bước chinh phục TOCFL.','From ordering tea to a job interview, practise everyday Mandarin and prepare for the TOCFL.','從點飲料到面試，練習臺灣人常用的說法，一步步準備華語文能力測驗。')}</p>
@@ -200,21 +255,31 @@ header .actions{margin:0;gap:10px}
 <p id="pin"></p><details id="help"><summary>${t('Xem nghĩa','Show meaning','看解釋')}</summary><p id="vi"></p></details><small role="status" id="msg"></small></div>
 <div><b id="ask"></b><div id="answers"></div><div role="status" id="result"></div></div></div></section>
    <section id="more"><h2>${more}</h2>
-   <div class="counts">${[words.length,feed27.reduce((n,row)=>n+row.lessons.length,0),lvl27.length].map((v,i)=>'<div><strong>'+v+'</strong> '+terms[i]+'</div>').join('')}</div>
-   <details class="install"><summary>${t('Xem trước giao diện học','Preview the study screen','預覽學習畫面')}</summary>
-   <div style="max-width:340px;margin:18px auto;padding:20px;border:2px solid #182545;border-radius:24px;background:#fff;color:#182545;text-align:center">
-   <b>Naw · ${t('Từ hôm nay','Word of the day','每日一詞')}</b>
-   <div style="font-size:36px;margin:12px 0" lang="zh-TW">提前</div>
-   <strong style="color:#126858">tíqián · ㄊㄧˊ ㄑㄧㄢˊ</strong>
-   <p>${t('sớm hơn dự kiến','ahead of schedule','比原定時間早')}</p>
-   <div lang="zh-TW">我今天提前下班。</div>
-   <p>${t('Hôm nay mình tan làm sớm.','I got off work early today.','我今天比平常早下班。')}</p>
-   <div style="background:#182545;color:white;padding:12px;border-radius:14px;font-size:13px">${t('Trang chủ · Từ điển · Luyện tập · Thi thử · Cá nhân','Home · Dictionary · Practice · Exams · Profile','首頁 · 字典 · 練習 · 模擬考 · 個人')}</div></div></details>
+   <div class="counts">${[words.length,feed27.reduce((n,row)=>n+row.lessons.length,0),examCount].map((v,i)=>'<div><strong>'+v+'</strong> '+terms[i]+'</div>').join('')}</div>
+   <div class="tour"><div>
+   <svg width="100" viewBox="0 0 110 105" aria-hidden="true">
+   <g fill="#183442"><circle cx="25" cy="23" r="15"/><circle cx="85" cy="23" r="15"/><rect x="17" y="12" width="76" height="62" rx="30"/><rect x="23" y="56" width="64" height="46" rx="20"/></g>
+   <path stroke="#fff5d8" stroke-width="7" fill="none" d="M34 72L55 85L76 72"/><ellipse cx="55" cy="52" rx="17" ry="12" fill="#ffdfa8"/><path fill="#183442" d="M48 47Q55 44 62 47Q55 61 48 47"/>
+   <g fill="white"><circle cx="35" cy="40" r="4"/><circle cx="75" cy="40" r="4"/></g>
+   <path fill="#f57b49" d="M30 17Q42-9 72 8L87 23Z"/><path stroke="#ffbf48" stroke-width="5" d="M25 16L93 24"/>
+   </svg>
+   <div class="tag">NAW · 華語島</div>
+   <h3>${t('Mỗi ngày một câu, gần Đài Loan hơn.','One phrase a day, one step closer to Taiwan.','每天一句，更貼近臺灣。')}</h3>
+   <p>${t('Bấm mũi tên để xem thử ba thẻ từ cùng gấu đen Đài Loan.','Join the Taiwan black bear and use the arrows to explore three flashcards.','跟臺灣黑熊一起按箭頭，試讀三張單字卡。')}</p></div>
+   <div class="phone"><b>Naw · ${t('Luyện từ','Vocabulary','單字練習')}</b>
+   <div class="flash" aria-live="polite"><strong id="word" lang="zh-TW"></strong><span id="reading"></span><p id="meaning"></p><div id="example" lang="zh-TW"></div><p id="translation"></p></div>
+   <div class="controls"><button id="wordPrev" aria-label="${t('Từ trước','Previous word','上一個詞')}">←</button><b id="step"></b><button id="wordNext" aria-label="${t('Từ tiếp','Next word','下一個詞')}">→</button></div>
+   <div id="miniDock" inert aria-hidden="true"></div></div></div>
    <div class="grid">${features.map(([h,p],i)=>'<article><span lang="zh-TW">'+'詞說報考聊習'[i]+'</span><h3>'+h+'</h3><p>'+p+'</p></article>').join('')}</div>
    <details class="install"><summary>${t('Thêm Naw vào màn hình chính','Install Naw','加入主畫面')}</summary>
    <p>iPhone · Safari → ${t('Chia sẻ → Thêm vào Màn hình chính → Thêm.','Share → Add to Home Screen → Add.','分享 → 加入主畫面 → 新增。')}</p>
    <p>Android · Chrome → ⋮ → ${t('Thêm vào màn hình chính.','Add to Home screen.','加到主畫面。')}</p></details>
    </section></main><footer><b>Naw · 華語島</b>${launch}</footer>`
+   $('miniDock').innerHTML=dock21(2)
+   for(const item of $('miniDock').children){item.removeAttribute('onclick');item.disabled=true}
+   $('wordNext').onclick=()=>{card=(card+1)%3;showCard()}
+   $('wordPrev').onclick=()=>{card=(card+2)%3;showCard()}
+   showCard()
    $('language').value=language
    $('language').onchange=e=>{language=+e.target.value;change9(language);draw();$('language').focus()}
    $('login').onclick=()=>finish(nawProfile.signedIn?'back':'account')
