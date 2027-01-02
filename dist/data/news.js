@@ -3,6 +3,69 @@ const feed27=[
 // NEWS27
   {
     "date": "2027-01-01",
+    "title": "廚餘怎麼收？小吃店老闆的三十公斤之問",
+    "vi": "Ai thu gom thức ăn thừa? Chủ quán hỏi về mốc 30 kg",
+    "source": "https://www.cna.com.tw/news/ahel/202701010166.aspx",
+    "lessons": [
+      // A1
+      [
+        "「媽，今天家裡的廚餘要拿去哪裡？」「跟以前一樣啊！」「好，我拿去。」",
+        "家裡的廚餘要拿去哪裡？",
+        "原來的地方|學校|餐廳",
+        "媽媽說「跟以前一樣」，所以不用換地方。",
+        "Mẹ bảo vẫn như trước, tức là cứ mang ra chỗ cũ.",
+        "“Mẹ ơi, hôm nay con mang thức ăn thừa nhà mình ra đâu?” “Vẫn chỗ cũ mà con!” “Vâng, để con mang đi.”"
+      ],
+      // A2
+      [
+        "小美在夜市賣麵。她問爸爸：「我們一天有二十公斤的廚餘，以後還有人來收嗎？」爸爸說：「有啊！一天不到三十公斤，清潔隊還是會來收。」",
+        "誰會來收小美家的廚餘？",
+        "清潔隊|買麵的客人|隔壁的老闆",
+        "二十公斤不到三十公斤，清潔隊會照常來收。",
+        "Quầy mì chỉ có 20 kg mỗi ngày, dưới mốc 30 kg nên đội vệ sinh vẫn đến thu gom.",
+        "Tiểu Mỹ bán mì ở chợ đêm. Cô hỏi bố “Quầy mình mỗi ngày có 20 kg thức ăn thừa, sau này còn ai đến lấy không bố?” Bố bảo “Có chứ! Mỗi ngày chưa đến 30 kg thì đội vệ sinh vẫn đến lấy như thường.”"
+      ],
+      // B1
+      [
+        "從二〇二七年元旦起，臺灣全面禁止用廚餘養豬。學校的午餐吃完了，剩下的飯菜怎麼辦？地方政府會協助學校處理。至於一般家庭，原本怎麼回收，現在就怎麼回收。",
+        "新規定實施後，哪一項說法正確？",
+        "地方政府會幫忙處理學校午餐的廚餘|每個家庭都要買廚餘機|學校還能把剩飯拿去養豬",
+        "改變的是廚餘的用途，家庭回收方式不變，學校團膳則有地方政府協助。",
+        "Đài Loan cấm dùng thức ăn thừa để nuôi lợn. Các hộ vẫn phân loại và giao rác như cũ, còn trường học được chính quyền địa phương hỗ trợ.",
+        "Từ ngày 1/1/2027, Đài Loan cấm hoàn toàn việc dùng thức ăn thừa để nuôi lợn. Vậy cơm canh còn lại sau bữa trưa ở trường thì xử lý thế nào? Chính quyền địa phương sẽ hỗ trợ nhà trường. Các hộ gia đình vẫn giao thức ăn thừa cho bên thu gom như trước."
+      ],
+      // B2
+      [
+        "店長要我一月四日去聽環境部的說明，順便問問廚餘機能不能用租的。至於要選哪一款，他說先別急，等一月二十日到二十三日的展覽再去比較。補助的細節預計一月下旬才會公布，四日開會時，業者還能提出意見。",
+        "店長希望員工在一月四日做什麼？",
+        "了解租用機器的可能性|到展覽現場買機器|領取已經核准的補助",
+        "四日是聽說明、提意見的日子，展覽二十日才開始，補助細節也尚未公布。",
+        "Ngày 4 là buổi trao đổi để hỏi về phương án thuê máy. Đến ngày 20 triển lãm mới khai mạc, còn chi tiết hỗ trợ dự kiến cuối tháng mới công bố.",
+        "Quản lý bảo tôi ngày 4/1 đi dự buổi phổ biến thông tin của Bộ Môi trường, tiện hỏi xem máy xử lý thức ăn thừa có thuê được không. Anh bảo chưa cần vội chọn mẫu nào, cứ đợi triển lãm từ 20 đến 23/1 rồi đến xem và so sánh. Dự kiến cuối tháng 1 mới có hướng dẫn chi tiết về khoản hỗ trợ. Tại buổi họp ngày 4, các cơ sở kinh doanh vẫn có thể góp ý."
+      ],
+      // C1
+      [
+        "一家小吃店每天正好產生三十公斤廚餘。老闆讀到「未達三十公斤」仍由清潔隊代收，便把自己也算了進去。會計提醒他，三十公斤已經落在「三十公斤以上」的範圍。若委託民間再利用機構處理，可以進一步了解處理費補貼，卻不能光憑重量就認定一定領得到錢。",
+        "會計認為老闆該怎麼理解這兩種說法？",
+        "剛好三十公斤符合後者的重量條件，仍須確認其他要求|兩種說法都包括三十公斤|只要滿三十公斤就能直接領錢",
+        "「未達」不含三十，「以上」包含三十。符合重量條件不等於補貼已經核准。",
+        "“Chưa đến” loại trừ mốc 30 kg, còn “từ 30 kg trở lên” tính cả mốc này. Đạt ngưỡng khối lượng chưa có nghĩa là đã được duyệt hỗ trợ.",
+        "Một quán ăn nhỏ mỗi ngày có đúng 30 kg thức ăn thừa. Đọc thấy đội vệ sinh vẫn thu gom cho các quán có “dưới 30 kg”, ông chủ tưởng quán mình cũng thuộc diện này. Kế toán nhắc ông rằng đúng 30 kg đã thuộc nhóm “từ 30 kg trở lên”. Nếu thuê cơ sở tư nhân chuyên tái sử dụng thức ăn thừa xử lý, quán có thể tìm hiểu thêm về khoản hỗ trợ chi phí. Chỉ dựa vào số cân thì chưa thể chắc chắn sẽ nhận được tiền."
+      ],
+      // C2
+      [
+        "討論採購預算時，有人主張，中央既然補助購機費用的一半，地方又可加碼，店家不妨先按自付不到一半來編列預算。這番推論把「可」讀成了「必然」。即使中央補助如預期核給，地方是否加碼、加碼多少，仍有待確認。與其把尚未落實的款項當成收入，不如先估算沒有地方補助時得自付多少，再看店裡的資金能否周轉。",
+        "作者建議先估算哪一種情況？",
+        "中央補助核給、地方未加碼時的自付額|中央和地方都負擔全額的情況|地方補助高於中央補助時的收入",
+        "先把未確定的地方加碼排除，才能判斷現有資金是否足夠。這不代表作者斷言地方不會補助。",
+        "Tác giả tạm gạt khoản hỗ trợ thêm chưa chắc chắn ra khỏi phép tính để xem quán có xoay xở nổi không. Tác giả không khẳng định địa phương sẽ không hỗ trợ.",
+        "Khi bàn dự toán mua máy, có người cho rằng trung ương đã hỗ trợ một nửa tiền máy, địa phương lại có thể hỗ trợ thêm, nên quán cứ dự trù phần tự trả dưới một nửa. Lập luận này đã biến “có thể” thành “chắc chắn”. Ngay cả khi khoản hỗ trợ của trung ương được duyệt như dự kiến, vẫn phải xác nhận xem địa phương có hỗ trợ thêm không và nếu có thì bao nhiêu. Thay vì tính trước một khoản thu còn chưa chắc có, quán nên ước tính số tiền phải tự trả nếu địa phương không hỗ trợ thêm, rồi xem có xoay vốn được không."
+      ]
+    ]
+  },
+
+  {
+    "date": "2027-01-01",
     "title": "北捷跨年運量破323萬人次，「人次」怎麼算？",
     "vi": "Metro Đài Bắc vượt 3,23 triệu lượt dịp giao thừa. Một lượt được tính thế nào?",
     "source": "https://www.cna.com.tw/news/aloc/202701010067.aspx",
