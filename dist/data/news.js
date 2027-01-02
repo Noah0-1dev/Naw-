@@ -2,6 +2,69 @@
 const feed27=[
 // NEWS27
   {
+    "date": "2027-01-01",
+    "title": "北捷跨年運量破323萬人次，「人次」怎麼算？",
+    "vi": "Metro Đài Bắc vượt 3,23 triệu lượt dịp giao thừa. Một lượt được tính thế nào?",
+    "source": "https://www.cna.com.tw/news/aloc/202701010067.aspx",
+    "lessons": [
+      // A1
+      [
+        "「你要去哪裡看煙火？」「去淡水。」「怎麼去？」「我跟朋友一起搭捷運去。」",
+        "他要怎麼去淡水？",
+        "搭捷運|坐公車|開車",
+        "他說要跟朋友一起搭捷運。",
+        "Bạn ấy nói sẽ đi metro cùng bạn.",
+        "“Bạn đi đâu xem pháo hoa thế?” “Ra Đạm Thủy.” “Đi bằng gì?” “Mình đi metro với mấy người bạn.”"
+      ],
+      // A2
+      [
+        "「跨年那天，淡水站的人多嗎？」「多啊！從下午四點到晚上十點，進站和出站的人次加起來，是去年同一段時間的兩倍。」",
+        "他們在比較哪一段時間？",
+        "下午四點到晚上十點|早上四點到十點|晚上十點到早上六點",
+        "要看清楚「下午」和「晚上」，兩年比的都是這六個小時。",
+        "Cả hai năm đều tính trong sáu tiếng, từ 4 giờ chiều đến 10 giờ tối.",
+        "“Hôm giao thừa, ga Đạm Thủy có đông không?” “Đông lắm! Từ 4 giờ chiều đến 10 giờ tối, tổng lượt ra vào ga gấp đôi cùng khung giờ năm trước.”"
+      ],
+      // B1
+      [
+        "跨年夜，臺北捷運在幾個人特別多的車站，增派了四百六十多名服務人員。有人在月台上提醒大家注意安全，有人帶路。車站會看現場有多少人，再決定要不要管制出入口。",
+        "旅客多的時候，車站怎麼做？",
+        "看現場情況決定是否管制|每站都多派四百六十人|只讓旅客出站",
+        "四百六十多名是各站合計的人數，出入口是否管制則要看人潮。",
+        "Hơn 460 nhân viên là tổng số được tăng cường cho các ga trọng điểm. Việc kiểm soát lối ra vào còn tùy lượng khách tại chỗ.",
+        "Đêm giao thừa, metro Đài Bắc tăng cường hơn 460 nhân viên cho một số ga đặc biệt đông khách. Người thì nhắc hành khách giữ an toàn trên sân ga, người thì chỉ đường. Tùy lượng khách thực tế, từng ga sẽ quyết định có cần kiểm soát lối ra vào hay không."
+      ],
+      // B2
+      [
+        "有人說：「北捷凌晨兩點就完成跨年疏運，怎麼還把兩點以後的運量算進去？」其實，疏運工作告一段落，並不表示統計也跟著結束。這次是從十二月三十一日上午六點算到元旦上午六點，整整二十四小時，運量超過三百二十三萬六千人次，創下三十年來的新紀錄。",
+        "為什麼凌晨三點的搭車紀錄也算在內？",
+        "當時還在統計時間內|疏運工作延長到早上六點|三點才開始疏運",
+        "凌晨兩點是疏運完成的時間，統計則到上午六點才截止。",
+        "Đợt giải tỏa khách kết thúc lúc 2 giờ sáng, còn số lượt đi được tính đến 6 giờ sáng.",
+        "Có người thắc mắc “Metro Đài Bắc đã giải tỏa xong lượng khách đón giao thừa lúc 2 giờ sáng, sao còn tính cả những lượt đi sau đó?” Thực ra, kết thúc đợt giải tỏa khách không có nghĩa là ngừng thống kê. Trong đúng 24 giờ, từ 6 giờ sáng 31/12 đến 6 giờ sáng mùng 1 Tết Dương lịch, metro ghi nhận hơn 3.236.000 lượt đi, lập kỷ lục trong 30 năm qua."
+      ],
+      // C1
+      [
+        "小林想把標題寫成「超過三百二十三萬六千人搭北捷跨年」。同事看了，請他在「人」後面補個「次」。小林笑說：「只差一個字，有差嗎？」同事問他：「你下午搭捷運去淡水，晚上又搭回家，算幾趟？」小林這才發現，就算每一趟都算得很準，也不能光靠總運量就知道有多少人搭過車。",
+        "同事為什麼拿小林的行程當例子？",
+        "同一個人可能貢獻不只一趟運量|來回票只能算一次|晚上回家的人不列入統計",
+        "一人搭兩趟，就有兩人次。若要知道實際人數，還得排除重複。",
+        "Một người đi hai chuyến đã được tính là hai lượt. Muốn biết có bao nhiêu người khác nhau thì phải loại các trường hợp trùng lặp.",
+        "Tiểu Lâm định đặt tít “Hơn 3.236.000 người đi metro Đài Bắc đón giao thừa”. Đồng nghiệp đọc xong, bảo anh thêm chữ 次 sau chữ 人 để đổi “người” thành “lượt người”. Tiểu Lâm cười “Có mỗi một chữ thôi mà, khác gì đâu?” Đồng nghiệp hỏi lại “Chiều cậu đi metro ra Đạm Thủy, tối lại đi metro về nhà. Vậy là mấy chuyến?” Lúc ấy anh mới hiểu, dù đếm từng chuyến chính xác đến đâu, chỉ dựa vào tổng số lượt đi thì vẫn chẳng biết có bao nhiêu người đã đi metro."
+      ],
+      // C2
+      [
+        "國父紀念館站和市政府站試辦以紅綠燈號顯示票卡感應結果，北捷表示，旅客在閘門前的等候時間平均可縮短約半秒。若將這半秒乘上全線跨年運量，便能算出旅客總共省下多少時間嗎？這筆帳看似好算，卻把只在兩站觀察到的平均值，套用到未必經過試辦閘門的每一趟旅程。要估算整體效益，至少得先弄清楚，究竟有多少人次實際使用了這些閘門。",
+        "這種算法最根本的問題在哪裡？",
+        "把局部觀察結果套用到範圍更大的群體|把半秒誤當成半分鐘|漏算了所有在兩站刷卡的旅客",
+        "平均節省的時間和拿來相乘的人次，必須對應到同一批使用情形，否則乘積缺乏依據。",
+        "Thời gian tiết kiệm trung bình và số lượt dùng để nhân phải cùng phản ánh nhóm lượt qua cổng được khảo sát. Lấy tổng lượt đi toàn mạng để nhân sẽ thiếu căn cứ.",
+        "Hai ga Nhà tưởng niệm Tôn Trung Sơn và Tòa thị chính Đài Bắc thử dùng đèn đỏ và xanh để báo kết quả quẹt thẻ. Theo metro Đài Bắc, thời gian chờ trước cổng soát vé có thể giảm trung bình khoảng nửa giây. Cứ lấy nửa giây nhân với tổng lượt đi trên toàn mạng dịp giao thừa là biết hành khách tiết kiệm được bao nhiêu thời gian sao? Phép tính tưởng đơn giản ấy lại áp mức trung bình ghi nhận ở hai ga cho mọi chuyến đi, dù hành khách chưa chắc đã qua cổng thử nghiệm. Muốn ước tính hiệu quả chung, ít nhất phải biết có bao nhiêu lượt khách thực sự đi qua những cổng này."
+      ]
+    ]
+  },
+
+  {
     "date": "2026-12-31",
     "title": "元旦開車往南走，幾點出發比較好？",
     "vi": "Ngày đầu năm, lái xe về phía nam lúc nào thì hợp lý?",
