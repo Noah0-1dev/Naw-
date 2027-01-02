@@ -9,9 +9,9 @@ for(const set of Object.values(scenes.bands)){
 }
 function bandPictures(b,k){
  const set=scenes.bands[b]
- const rows=mixA([0,3,6,9,12,15]).map(i=>mixA([i,i+1,i+2]))
- if(!k)return mixA([...rows.map(r=>set.listen[r[0]]),...rows.slice(0,4).map(r=>set.listen[r[1]])])
- return mixA([...rows.slice(0,3).map(r=>set.match[r[0]]),...rows.slice(2).map(r=>set.read[r[1]]),...mixA([...set.signs]).slice(0,3)])
+ const rows=mixA([0,3,6,9,12,15,18,21,24]).map(i=>mixA([i,i+1,i+2]))
+ if(!k)return mixA([...rows.map(r=>set.listen[r[0]]),...rows.slice(0,1).map(r=>set.listen[r[1]])])
+ return mixA([...rows.slice(0,3).map(r=>set.match[r[0]]),...rows.slice(3,7).map(r=>set.read[r[1]]),...mixA([...set.signs]).slice(0,3)])
 }
 let P=SETS.A
 const vis=x=>{if(!x||x[0]!=='@')return x||'';const b=x.slice(1),[k,h,m]=b.split(':'),svg=(v,c)=>`<svg viewBox="0 0 100 100" role="img" aria-label="tranh" style="width:96px;height:96px;background:#fff;border-radius:10px;vertical-align:middle;${v}">${c}</svg>`;
@@ -25,14 +25,16 @@ const illustrated=q=>q.o[0].startsWith('@scene:')
 const sceneGrid='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px'
 const sceneStyle='min-width:0;padding:4px;text-align:center;font-size:16px;'
 document.documentElement?.style?.setProperty('--next-sheet','url('+scenes.nextSheet+')')
+document.documentElement?.style?.setProperty('--more-sheet','url('+scenes.moreSheet+')')
 // Reuse the same graded bank inside ordinary ten-question practice rounds.
 window.nawPictureRound=(band,audio)=>{
  const set=scenes.bands[band]||scenes.bands.B
- const ids=mixA([0,3,6,9,12,15]).map(i=>i+Math.floor(Math.random()*3))
+ const ids=mixA([0,3,6,9,12,15,18,21,24]).map(i=>i+Math.floor(Math.random()*3))
  const items=audio?ids.slice(0,3).map(i=>set.listen[i]):[set.match[ids[0]],set.read[ids[1]],mixA([...set.signs])[0]]
  return items.map(q=>({prompt:q.t,opts:mixA([...q.o]),key:q.a,why:q.e,kind:audio?1:3,audio,picture:true}))
 }
-window.nawPictureText=value=>String(value).split('~').map(v=>/^@scene:(?:[0-9]|1[0-7]|class|bike|wash|train|shop)$/.test(v)?vis(v):escapeText(v)).join('<br>')
+window.sceneDescriptionNaw=scenes.describe
+window.nawPictureText=value=>String(value).split('~').map(v=>/^@scene:(?:[0-9]|1[0-9]|2[0-6]|class|bike|wash|train|shop)$/.test(v)?vis(v):escapeText(v)).join('<br>')
 function practiceOptions(q){
  const pictures=illustrated(q)
  const style=pictures?sceneStyle:'display:block;width:100%;margin:6px 0;text-align:left'
@@ -66,7 +68,7 @@ function history(){let g=records29();d.innerHTML='<div class="top29"><h2>Lịch 
 function cards(){const v=vget(),due=v.filter(x=>x.due<=Date.now()),w=due[0];if(!w){d.innerHTML=`<h2>Ôn từ mới</h2><p>${v.length?'Hôm nay đã ôn xong '+v.length+' mục.':'Chưa có từ. Làm đề thi thử, từ ở câu sai sẽ tự vào đây.'}</p><button id="mkx">Đóng</button>`}else{d.innerHTML=`<p><b>Ôn từ mới</b> · còn ${due.length}</p><h1 lang="zh-TW">${w.z}</h1><button id="mkp">▷ Nghe</button> <button id="mks">Xem nghĩa</button><div id="mkr"></div><p><button id="mkx">Đóng</button></p>`;$k('#mkp').onclick=()=>{stop();say(w.z)};$k('#mks').onclick=()=>{$k('#mkr').innerHTML=`<p>${w.v}</p><button id="mky">Nhớ rồi</button> <button id="mkz">Chưa nhớ</button>`;const mark=ok=>{w.box=ok?Math.min(4,w.box+1):0;w.due=Date.now()+[6e5,1,3,7,14][w.box]*(w.box?864e5:1);vput(v);cards()};$k('#mky').onclick=()=>mark(true);$k('#mkz').onclick=()=>mark(false)}}$k('#mkx').onclick=close}
 function close(){running=false;end=0;clearCd();clearInterval(tm);window.speechSynthesis?.cancel();d.close()}
 const get=()=>{try{return JSON.parse(nawStore().mk_wrong||'[]')}catch{return[]}},put=v=>{try{nawStore().mk_wrong=JSON.stringify(v)}catch{}};
-function review(){const v=get(),q=v[0];if(!q){d.innerHTML='<p>Không còn câu cần ôn.</p><button id="mkx">Đóng</button>'}else{d.innerHTML=`<p><b>Ôn câu sai</b> · còn ${v.length}</p>`+(q.s?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+practiceOptions(q)+'<div id="mkr"></div><button id="mkx">Đóng</button>';if(!q.s)d.querySelector('#mkp').onclick=()=>{window.speechSynthesis?.cancel();say(q.t)};d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;d.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.n=ok?(q.n||0)+1:0;v.shift();if(q.n<2)v.push(q);put(v);d.querySelector('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;d.querySelector('#mkg').onclick=review})}d.querySelector('#mkx').onclick=close}
+function review(){const v=get(),q=v[0];if(!q){d.innerHTML='<p>Không còn câu cần ôn.</p><button id="mkx">Đóng</button>'}else{d.innerHTML=`<p><b>Ôn câu sai</b> · còn ${v.length}</p>`+(q.s?`<p lang="zh-TW">${txt(q.t)}</p>`:'<button id="mkp">▷ Nghe</button>')+practiceOptions(q)+'<div id="mkr"></div><button id="mkx">Đóng</button>';if(!q.s)d.querySelector('#mkp').onclick=()=>{window.speechSynthesis?.cancel();say(q.t)};d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const ok=b.dataset.v===q.a;d.querySelectorAll('.opt').forEach(x=>x.disabled=true);q.n=ok?(q.n||0)+1:0;v.shift();if(q.n<2)v.push(q);put(v);d.querySelector('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p>${ok?'':explainNaw(q.t,b.dataset.v,q.a,q.e)}<button id="mkg">Tiếp →</button>`;d.querySelector('#mkg').onclick=review})}d.querySelector('#mkx').onclick=close}
 const typeOf=(q,k)=>isPic(q)?(k?'Đọc':'Nghe')+': nhìn tranh':k?(q.t.includes('＿')?'Đọc: điền từ':'Đọc: hiểu đoạn văn'):(/[男女]：/.test(q.t)?'Nghe: hội thoại':'Nghe: câu và thông báo');
 function drill(name,custom,part){const k=part??(name.startsWith('Đọc')?1:0),lvl=band||path[k].filter(x=>x!=='P').at(-1)||'B',pool=custom||(name.endsWith('tranh')?bandPictures(LV.includes(lvl)?lvl:"B",k):SETS[lvl][k].filter(q=>typeOf(q,k)===name)),list=mixA([...pool]).slice(0,custom?pool.length:10);let n=0,right=0;
 const show=()=>{stop();d.scrollTop=0;const q=list[n];if(!q){d.innerHTML=`<h2>Xong</h2><p>${name}: <b>${right}/${list.length}</b></p><button id="mka">Luyện thêm</button> <button id="mkx">Đóng</button>`;$k('#mka').onclick=()=>drill(name,custom,part);$k('#mkx').onclick=close;return}
@@ -82,7 +84,7 @@ d.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(picked)return;picked=tru
   }
  })
  const ok=b.dataset.v===q.a;if(ok)right++;else{const w=get();if(!w.some(x=>x.t===q.t)){w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k});put(w)}}
-$k('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p><button id="mkg">Tiếp →</button>`;$k('#mkg').onclick=()=>{n++;show()};if(custom)$k('#mkr').scrollIntoView({block:'nearest'})})};show()}
+$k('#mkr').innerHTML=`<p>${ok?'✓ Đúng':'✕ Đáp án: '+vis(q.a)}<br><span lang="zh-TW">${txt(q.t)}</span><br><i>${q.e||''}</i></p>${ok?'':explainNaw(q.t,b.dataset.v,q.a,q.e)}<button id="mkg">Tiếp →</button>`;$k('#mkg').onclick=()=>{n++;show()};if(custom)$k('#mkr').scrollIntoView({block:'nearest'})})};show()}
 // Keep the mock exam's own notebook intact. Revisit text-only items by stable key.
 function examKey(q,k){
  let hash=2166136261
@@ -105,7 +107,7 @@ function done(){running=false;end=0;d.scrollTop=0;const total=real?35:50;drop();
  }))}finally{reviewSavingBatch=false;persistReviewLog()}
  P.forEach((p,k)=>p.forEach((q,j)=>{if(ans[k][j]!==q.a&&!w.some(x=>x.t===q.t))w.push({t:q.t,a:q.a,o:q.o,e:q.e,s:k})}));put(w);try{const g=JSON.parse(nawStore().mk_hist||'[]');g.unshift({d:Date.now(),m:real?'CAT 35 + 35':cat?'CAT 50 + 50':band?'Band '+band:'Đề cố định',s:P.map((p,k)=>p.filter((q,j)=>ans[k][j]===q.a).length+'/'+total)});nawStore().mk_hist=JSON.stringify(g.slice(0,30))}catch{}addWords(P.flatMap((p,k)=>p.filter((q,j)=>ans[k][j]!==q.a).map(q=>q.e)));score=P.map((p,k)=>p.filter((q,j)=>ans[k][j]===q.a).length);const st={};P.forEach((p,k)=>p.forEach((q,j)=>{const n=typeOf(q,k);const x=st[n]||=[0,0];x[1]++;if(ans[k][j]===q.a)x[0]++}));
 const rows=Object.entries(st).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]),an='<h3>Phân tích theo dạng</h3>'+rows.map(([n,[c,t]])=>`<p>${n}: <b>${c}/${t}</b> (${Math.round(c/t*100)}%)</p>`).join('')+(rows[0][1][0]<rows[0][1][1]?`<p>Nên luyện trước: <b>${rows[0][0]}</b>.</p><button id="mkd">Luyện 10 câu dạng này</button>`:'');
-d.innerHTML=`<div class="top29"><h2>Kết quả</h2><button class="exit29" onclick="this.closest('dialog').querySelector('#mkx').click()">${exit29('close')}</button></div><p>Nghe: <b>${score[0]}/${total}</b> · Đọc: <b>${score[1]}/${total}</b></p>${cat?'<p>Mức cuối · Nghe: <b>Band '+(path[0].at(-1)||'—')+'</b> · Đọc: <b>Band '+(path[1].at(-1)||'—')+'</b></p>'+['A','B','C'].map(b=>{const all=P.flatMap((p,k)=>p.map((q,j)=>({ok:ans[k][j]===q.a,l:path[k][j]}))).filter(x=>x.l===b);return all.length?'<p>Câu Band '+b+': '+all.filter(x=>x.ok).length+'/'+all.length+'</p>':''}).join(''):''}<p>Câu chưa làm được tính 0 điểm. Chỉ phân tích câu đã mở trong CAT. Điểm thô không quy đổi sang thang TOCFL.</p><p><button id="mkc">Ôn từ mới từ câu sai</button></p>`+an+P.map((p,k)=>p.map((q,j)=>ans[k][j]===q.a?'':`<p lang="zh-TW">${k?'Đọc':'Nghe'} ${j+1}. ${txt(q.t)}<br>Bạn: ${vis(ans[k][j])||'—'} · Đúng: <b>${vis(q.a)}</b>${q.e?'<br><i>'+q.e+'</i>':''}</p>`).join('')).join('')+'<button id="mkx">Đóng</button>';d.querySelector('#mkx').onclick=close;$k('#mkc').onclick=cards;const w0=rows[0];if(w0[1][0]<w0[1][1]&&$k('#mkd'))$k('#mkd').onclick=()=>drill(w0[0])}
+d.innerHTML=`<div class="top29"><h2>Kết quả</h2><button class="exit29" onclick="this.closest('dialog').querySelector('#mkx').click()">${exit29('close')}</button></div><p>Nghe: <b>${score[0]}/${total}</b> · Đọc: <b>${score[1]}/${total}</b></p>${cat?'<p>Mức cuối · Nghe: <b>Band '+(path[0].at(-1)||'—')+'</b> · Đọc: <b>Band '+(path[1].at(-1)||'—')+'</b></p>'+['A','B','C'].map(b=>{const all=P.flatMap((p,k)=>p.map((q,j)=>({ok:ans[k][j]===q.a,l:path[k][j]}))).filter(x=>x.l===b);return all.length?'<p>Câu Band '+b+': '+all.filter(x=>x.ok).length+'/'+all.length+'</p>':''}).join(''):''}<p>Câu chưa làm được tính 0 điểm. Chỉ phân tích câu đã mở trong CAT. Điểm thô không quy đổi sang thang TOCFL.</p><p><button id="mkc">Ôn từ mới từ câu sai</button></p>`+an+P.map((p,k)=>p.map((q,j)=>ans[k][j]===q.a?'':`<p lang="zh-TW">${k?'Đọc':'Nghe'} ${j+1}. ${txt(q.t)}<br>Bạn: ${vis(ans[k][j])||'—'} · Đúng: <b>${vis(q.a)}</b>${q.e?'<br><i>'+q.e+'</i>':''}${explainNaw(q.t,ans[k][j],q.a,q.e)}</p>`).join('')).join('')+'<button id="mkx">Đóng</button>';d.querySelector('#mkx').onclick=close;$k('#mkc').onclick=cards;const w0=rows[0];if(w0[1][0]<w0[1][1]&&$k('#mkd'))$k('#mkd').onclick=()=>drill(w0[0])}
 d.oncancel=e=>{e.preventDefault();pause29()};d.onclose=()=>{if(d.open)return;clearInterval(tm);stop();if(mode==='home'||mode==='testMenu')render()};
 const additions27={}
 for(const [b,ids] of Object.entries({A:[11,12,13,14,15,16],B:[5,6,7,17,18,23,24,25,28,29,30],C:[8,9,10,19,20,21,22,26,27,31,32]})){

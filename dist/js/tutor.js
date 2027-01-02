@@ -10,7 +10,14 @@ function tutorTitle(){return text30('Gia sư AI','AI tutor','Tutor AI','AI講師
 function tutorLink(source='practice'){
  return button9('✦ '+tutorTitle(),"openTutor('"+source+"')",'Gemini')
 }
-function openTutor(source){
+// Only the displayed exercise is offered. The learner can edit it before sending.
+function explainNaw(question,pick,key,context=''){
+ if(!pick||pick===key||!key)return ''
+ const clean=(s,n)=>String(s??'').replace(/<[^>]*>/g,' ').replace(/@scene:(\w+)/g,(_,id)=>window.sceneDescriptionNaw?.(id)||'圖').replace(/[~¶]/g,' ').replace(/\s+/g,' ').trim().slice(0,n)
+ const draft=['題目：'+clean(question,128),'誤選：'+clean(pick,69),'正解：'+clean(key,69),clean(context,105)].filter(Boolean).join('\n')
+ return '<button type="button" class="explainNaw" data-example="'+escapeText(draft)+'" onclick="openTutor(\'mistake\',this.dataset.example)">'+text30('Nhờ AI giải thích','Explain with AI','Tanya AI','AIに聞く','請 AI 解釋')+' ↗</button>'
+}
+function openTutor(source,draft=''){
  if($('studyAI'))return
  const t=text30,d=document.createElement('dialog')
  d.id='studyAI'
@@ -38,6 +45,11 @@ function openTutor(source){
  const sample=d.querySelector('.aiSample'),send=d.querySelector('.aiSend')
  band.value=bands.includes(level)?level:'B1'
  field.value=source==='dictionary'?$('dFind').value:source==='word'?$('wordTitle').textContent:''
+ if(source==='mistake'){
+  band.value=ranks[profile10().rank]||lvl27[rank27]||band.value
+  field.value=draft.slice(0,400)
+  field.rows=5
+ }
  const chat=attachConversation(d,allowed)
  if(source==='chat')modeSelect.value='dialogue'
  function reset(){

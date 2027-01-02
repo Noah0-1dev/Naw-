@@ -186,7 +186,7 @@ function game20(){
  (q.text?'<div class="pass" lang="zh-TW">'+escapeText(q.text)+'</div>':'')+
  (q.audio?'<button class="next" onclick="talk(active20.qs[active20.i].prompt)">▷ '+T20(21)+'</button><details><summary>'+T20(22)+'</summary>'+display20(q,q.prompt)+'</details>':'<article class="prompt20">'+display20(q,q.prompt)+'</article>')+
  (q.picture&&q.key.startsWith('@scene:')?'<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px">':'<div>')+q.opts.map((v,k)=>'<button '+(q.picture?'style="min-width:0;padding:6px;white-space:normal;height:auto" ':'')+'class="opt '+(q.pick==null?'':v===q.key?'yes':v===q.pick?'no':'')+'" '+(q.pick!=null?'disabled':'')+' onclick="choose20('+k+')"><b>'+'ABCD'[k]+'</b>'+display20(q,v)+'</button>').join('')+'</div>'+
- (q.pick==null?'':'<div id="feedback" role="status"><b>'+T20(ok?12:13)+' · '+display20(q,q.key)+'</b>'+feedback20(q.kind,ok)+(q.idx!=null?desc20(q.idx,q.g):'<p>'+escapeText(q.why)+'</p>')+cta20(a.i+1===a.total||!a.hp?28:10,'advance20()')+'</div>')
+ (q.pick==null?'':'<div id="feedback" role="status"><b>'+T20(ok?12:13)+' · '+display20(q,q.key)+'</b>'+feedback20(q.kind,ok)+(q.idx!=null?desc20(q.idx,q.g):'<p>'+escapeText(q.why)+'</p>')+(ok?'':explainNaw(q.prompt,q.pick,q.key,q.why||q.text))+cta20(a.i+1===a.total||!a.hp?28:10,'advance20()')+'</div>')
 }
 function choose20(j){
  let a=active20,q=a.qs[a.i]
@@ -223,5 +223,5 @@ function endRound20(){
 }
 function end20(){
  let a=active20,reads=a.qs.filter(q=>q.text&&q.seconds),speed=Math.round(60*reads.reduce((t,q)=>t+q.text.replace(/[^一-鿿]/g,'').length,0)/(reads.reduce((t,q)=>t+q.seconds,0)||1))
- return '<div class="hero20"><h2>'+T20(28)+' · '+a.score+'/'+(a.t==='tower'?a.qs.filter(q=>q.pick!=null).length:a.total)+'</h2>'+(speed?T20(22)+' · '+speed+' 字/min':'')+'</div>'+cta20(11,'hub20('+a.back+')')+a.qs.filter(q=>q.pick!=null).map(q=>'<details><summary>'+(q.pick===q.key?'✓':'✕')+' '+display20(q,q.prompt)+' · '+q.seconds.toFixed(1)+' s</summary>'+escapeText(q.text||'')+'<p>'+display20(q,q.pick)+' → <b>'+display20(q,q.key)+'</b></p>'+(q.idx!=null?desc20(q.idx,q.g):escapeText(q.why))+'</details>').join('')
+ return '<div class="hero20"><h2>'+T20(28)+' · '+a.score+'/'+(a.t==='tower'?a.qs.filter(q=>q.pick!=null).length:a.total)+'</h2>'+(speed?T20(22)+' · '+speed+' 字/min':'')+'</div>'+cta20(11,'hub20('+a.back+')')+a.qs.filter(q=>q.pick!=null).map(q=>'<details><summary>'+(q.pick===q.key?'✓':'✕')+' '+display20(q,q.prompt)+' · '+q.seconds.toFixed(1)+' s</summary>'+escapeText(q.text||'')+'<p>'+display20(q,q.pick)+' → <b>'+display20(q,q.key)+'</b></p>'+explainNaw(q.prompt,q.pick,q.key,q.why||q.text)+(q.idx!=null?desc20(q.idx,q.g):escapeText(q.why))+'</details>').join('')
 }

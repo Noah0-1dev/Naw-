@@ -188,7 +188,7 @@ function lesson10(r){
  return `<div class="row"><b>${tr10(title)}</b>${r.i+1}/${r.ids.length}</div>${meter10(r.i+1,r.ids.length)}
  ${q?'<div class="pass" lang="zh-TW">'+(answered?u.body.replace(q.proof,'<mark>'+q.proof+'</mark>'):u.body)+'</div><h3>'+q.q+'</h3>':audio?(answered?'<h2>'+w[0]+'</h2>':audio10(r)):'<article lang="zh-TW">'+(id[0]==='f'?make(w,'fill').q:w[0])+'</article>'}
  ${r.opts[r.i].map((v,j)=>`<button class="opt ${answered?v===correct?'yes':v===r.pick?'no':'':''}" ${answered||audio&&!played10&&!r.help?'disabled':''} onclick="solve10(${v})"><b>${'ABCD'[j]}</b>${q?q.opts[v]:id[0]==='f'?words[v][0]:gloss10(v)}</button>`).join('')}
- ${answered?`<div id="feedback"><h3>${tr10(ok?34:35)}</h3>${q?'<b>'+q.key+'</b><p>'+q.proof+'</p><p>'+(lang9?T9(76+read9.indexOf(u)):q.why)+'</p>':(ok?'':tr10(22)+card10(r.pick))+tr10(23)+card10(n)}${action10(tr10(16)+' →','advance10()','next')}</div>`:''}`
+ ${answered?`<div id="feedback"><h3>${tr10(ok?34:35)}</h3>${q?'<b>'+q.key+'</b><p>'+q.proof+'</p><p>'+(lang9?T9(76+read9.indexOf(u)):q.why)+'</p>':(ok?'':tr10(22)+card10(r.pick))+tr10(23)+card10(n)}${ok?'':explainNaw(q?q.q:id[0]==='f'?make(w,'fill').q:w[0],q?q.opts[r.pick]:id[0]==='f'?words[r.pick][0]:gloss10(r.pick),q?q.key:id[0]==='f'?w[0]:gloss10(n),q?q.proof:w[3])}${action10(tr10(16)+' →','advance10()','next')}</div>`:''}`
 }
 function display10(){
  let p=profile10(),t=p.test

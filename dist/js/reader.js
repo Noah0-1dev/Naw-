@@ -78,6 +78,6 @@ function check27(j){
   reviewUpdate(newsKey(current27.item,current27.rank),options[j]===key)
  }
  $('reader27').querySelectorAll('.option27').forEach((b,k)=>{b.disabled=true;b.classList.add(options[k]===key?'right27':k===j?'wrong27':'other27')})
- const r=$('result27');r.innerHTML='<h3>'+(options[j]===key?'✓ 正確':'✗ 正解　'+'ABCD'[options.indexOf(key)])+'</h3><p lang="zh-TW">'+escapeText(zh)+'</p><p>'+escapeText(vi)+'</p><button class="exit29" onclick="$(&quot;reader27&quot;).close()">'+exit29()+'</button>'
+ const r=$('result27');r.innerHTML='<h3>'+(options[j]===key?'✓ 正確':'✗ 正解　'+'ABCD'[options.indexOf(key)])+'</h3><p lang="zh-TW">'+escapeText(zh)+'</p><p>'+escapeText(vi)+'</p>'+explainNaw(current27.q,options[j],key,zh)+'<button class="exit29" onclick="$(&quot;reader27&quot;).close()">'+exit29()+'</button>'
  tap27(r.querySelector('[lang]'));r.scrollIntoView({block:'nearest'})
 }

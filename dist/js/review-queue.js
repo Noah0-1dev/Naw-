@@ -135,6 +135,7 @@ function openReview(){
     '</p><button class="next">'+(queue.length===1?text30('Kết quả','Results','Hasil','結果','結果'):text30('Tiếp','Next','Lanjut','次へ','下一題'))+' →</button>'
    const next=result.querySelector('button')
    next.onclick=()=>{queue.shift();draw()}
+   if(!ok&&result.insertAdjacentHTML)result.insertAdjacentHTML('beforeend',explainNaw(card.q,card.opts[i],card.key,card.note||card.body))
    next.focus({preventScroll:true})
    result.scrollIntoView({block:'start'})
   })

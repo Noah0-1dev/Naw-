@@ -148,3 +148,49 @@ html body[class] main #tools#tools{background:none!important;border:0!important;
 html body[class] main #tools#tools button:empty{display:none}
 html body[class] main #tools#tools button{width:auto;min-height:36px;margin:0;padding:5px 12px;font-size:13px}
 html body[class] #app#app .pass{background:var(--surface,#fff)!important;color:var(--ink,#172b4d)!important;border:1px solid var(--border,#d7deea);line-height:2;font-size:19px;padding:14px}
+
+/* The daily plan stays above the dictionary card on narrow screens. */
+html body[data-layout] #app .nawToday{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin:12px 0 16px}
+.nawPlan{background:var(--panel);border:1px solid var(--edge);border-radius:var(--corners);box-shadow:var(--elevation);overflow:hidden;min-width:0;color:var(--ink)}
+.nawCoast{padding:24px;background:linear-gradient(90deg,#083c43 0%,#0a4149de 41%,#0f404827),url(../images/naw-coast.webp) center 54%/cover}
+.nawCoast small,.nawFocus small,.nawGoal small{display:block;font:500 14px/1.45 system-ui}
+.nawCoast small{color:#fff;letter-spacing:.3px;text-shadow:0 1px 3px #002e32}
+html body[data-layout] #app .nawCoast h2{font:750 clamp(23px,4vw,32px)/1.2 system-ui;letter-spacing:-.6px;color:#fff!important;margin:8px 0 20px;max-width:85%;text-wrap:balance;text-shadow:0 1px 6px #003638}
+html body[data-layout] #app .nawPlan button{min-height:46px;padding:10px 16px;border:0!important;border-radius:var(--control)!important;font:700 16px/1.4 system-ui;box-shadow:none!important;touch-action:manipulation}
+html body[data-layout] #app .nawCoast button{color:#122f38!important;background:#ffd576!important}
+.nawGoal,.nawFocus{padding:16px 20px}
+.nawGoal>div,.nawFocus{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.nawGoal span{font-size:14px}
+.nawGoal progress{display:block;appearance:none;width:100%;height:8px;border:none;border-radius:10px;overflow:hidden;margin:10px 0 6px;accent-color:var(--brand)}
+.nawGoal progress::-webkit-progress-bar{background:var(--soft)}
+.nawGoal progress::-webkit-progress-value{background:var(--brand);border-radius:10px}
+.nawFocus{border-top:1px solid var(--edge)}
+.nawFocus small{margin-top:4px}
+html body[data-layout] #app .nawFocus button{background:var(--soft)!important;color:var(--brand)!important}
+html body[data-layout] #app .nawPlan .due-link{display:block;width:calc(100% - 36px);margin:0 18px 16px}
+html body[data-layout] #app .practiceHub .skill>summary{min-height:52px;align-items:center}
+html body[data-layout] #app .practiceHub .skill>summary>span:first-child{display:none}
+html body[data-layout] #app .practiceHub .skill>summary{grid-template-columns:auto 1fr auto}
+html body[data-layout] #app .practiceHub .skill>summary b{min-width:0;overflow-wrap:anywhere}
+@media(max-width:740px){
+ html body[data-layout] #app .nawToday{grid-template-columns:minmax(0,1fr);gap:12px}
+ .nawCoast{padding:20px 16px}.nawGoal,.nawFocus{padding:13px 16px}
+ html body[data-layout] #app .nawToday .word7{padding:16px!important}
+ html body[data-layout] #app .nawToday .bay7{display:block}
+ #studyAI :is(select,textarea,input:not([type=checkbox])){font-size:16px!important}
+ #studyAI[open]{max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 18px);overscroll-behavior:contain}
+}
+html body[data-layout] #app .practiceHub .skillList{grid-template-columns:minmax(0,1fr)}
+html body[data-layout] #app .practiceHub .skill>summary{display:flex;justify-content:flex-start;padding:10px 40px 10px 14px}
+html body[data-layout] #app .practiceHub .skill>summary svg{width:34px;height:34px;padding:6px}
+html body[data-layout] #app .practiceHub .skill{width:100%;justify-self:stretch}
+html body[data-layout] button.explainNaw{display:block;min-height:44px;padding:10px 14px;margin:10px 0;background:var(--soft)!important;color:var(--brand)!important;font-size:15px;font-weight:700;border:1px solid var(--edge);border-radius:var(--control);touch-action:manipulation}
+@media(max-width:540px){
+ html body[data-layout] #app .opt{min-height:48px;overflow-wrap:anywhere}
+ #app #feedback,.review-result{scroll-margin-top:72px;padding-bottom:env(safe-area-inset-bottom)}
+ html body[data-layout] #app .nawToday .nawFocus button{font-size:15px}
+}
+
+html body[data-layout] :is(#app,#mk) button.opt:has([role=img]){display:block!important;width:100%;line-height:1.15;text-align:center;min-width:0}
+html body[data-layout] #app .practiceHub .skillList .skill{max-width:none}
+html body[data-layout] #app .nawPlan .nawCoast button:focus-visible{outline:3px solid white;outline-offset:3px}

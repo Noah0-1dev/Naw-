@@ -19,16 +19,47 @@ return '<div class="fast33">'+rows.map(([path,vi,en,f,g],j)=>`<button onclick="$
 }
 function home30(){
  clock();restore10()
- let p=profile10(),n=Math.min(10,state.today.length),a=recommendation21(),r=p.round,fn=lang9?'quiz9(9)':'daily()',title=text30('Bài học hôm nay','Today’s lesson','Pelajaran hari ini','今日のレッスン','今日課程'),meta=p.rank>=0?ranks[p.rank]:lang9?'華語':level,again=false
+ let p=profile10(),n=Math.min(10,state.today.length),a=recommendation21(),r=p.round,fn=lang9?'quiz9(9)':'daily()',title=text30('Bài học hôm nay','Today’s lesson','Pelajaran hari ini','今日のレッスン','今日課程'),meta=p.rank>=0?ranks[p.rank]:lang9?'華語':level,again=false,actionLabel=''
  if(p.rank>=0)fn='run10()'
  if(!lang9&&savedDaily()){fn='daily()';meta=level+' · '+(savedDaily().index+1)+'/10';again=true}
  if(r&&r.i<r.ids.length){fn="open10('round')";meta=ranks[p.rank]+' · '+(r.i+1)+'/'+r.ids.length;again=true}
- if(a){[title,meta,,fn]=a;again=true}
- try{let sv=JSON.parse(nawStore().mk_save);if(sv?.P){title=label30(3);meta=(sv.s?'閱讀':'聽力')+' · '+(Number(sv.i)+1)+' / '+(sv.real?35:50);fn="openExam29();$('resume29').click()";again=true}}catch{}
+ if(a){[title,meta,,fn]=a;actionLabel=a[2];again=true}
+ try{let sv=JSON.parse(nawStore().mk_save);if(sv?.P){actionLabel='';title=label30(3);meta=(sv.s?'閱讀':'聽力')+' · '+(Number(sv.i)+1)+' / '+(sv.real?35:50);fn="openExam29();$('resume29').click()";again=true}}catch{}
  let action=again?text30('Tiếp tục','Continue','Lanjutkan','続ける','繼續'):text30('Bắt đầu học','Start lesson','Mulai','始める','開始學習')
- const heading=text30('Chào bạn!','Welcome back!','Halo!','こんにちは！','你好！')
- const progress=glassProgress(n)
- return '<div class="glassWelcome">'+heading+'</div><div class="home30"><section><div class="sea30"><small>華語島　 /　'+meta+'</small><h2>'+title+'</h2><button onclick="'+fn+'">'+action+'　→</button>'+pet7('happy')+progress+'</div><article class="goal30"><div class="row"><b>'+text30('Mục tiêu hôm nay','Daily goal','Target hari ini','今日の目標','今日目標')+'</b><span>'+state.streak+' '+text30('ngày liên tiếp','day streak','hari berturut-turut','日連続','天連續學習')+'</span></div>'+meter10(n,10)+n+' / 10 '+text30('câu đúng khác nhau','unique correct answers','jawaban benar berbeda','問正解','題答對')+'</article></section><div class="bay7">'+card21(words.indexOf(word7()))+'</div></div>'+reviewLink(true)+shortcuts33()+glassReading()+'<p id="error" role="status"></p>'
+ if(actionLabel)action=actionLabel
+ const t=text30,done=n===10
+ const goal=t('Mục tiêu hôm nay','Daily goal','Target hari ini','今日の目標','今日目標')
+ const streak=t('ngày liên tiếp','day streak','hari berturut-turut','日連続','天連續')
+ const left=t('câu nữa cần trả lời đúng để đạt mục tiêu','new correct answers to go','jawaban benar lagi','問正解で達成','題答對即可達標')
+ const status=done?t('Đã đạt mục tiêu','Goal reached','Target tercapai','目標達成','已達標'):(lang9?'':'Còn ')+(10-n)+' '+left
+ const length=fn==='run10()'||fn==='daily()'||fn==='quiz9(9)'?10:0
+ const seconds=stats20().events.filter(e=>e[0]>=date(6)&&e[3]>0&&e[3]<=120).map(e=>e[3]).sort((x,y)=>x-y)
+ const minutes=Math.max(1,Math.round((seconds.length>=5?seconds[seconds.length>>1]:30)*length/60))
+ const estimate=length&&!again?' · '+length+' '+t('câu','items','soal','問','題')+' · ≈ '+minutes+' '+t('phút','min','menit','分','分鐘'):''
+ const card=`<section class="nawPlan"><div class="nawCoast"><small>${escapeText(meta+estimate)}</small><h2>${escapeText(title)}</h2><button onclick="${fn}">${action}　→</button></div>
+ <div class="nawGoal"><div><strong>${goal} · ${n}/10</strong><span>${state.streak} ${streak}</span></div><progress aria-label="${goal}" value="${n}" max="10"></progress><small>${status}</small></div>${focusNaw()}</section>`
+ return '<div class="home30 nawToday">'+card+'<div class="bay7">'+card21(words.indexOf(word7()))+'</div></div>'+shortcuts33()+glassReading()+'<p id="error" role="status"></p>'
+}
+function focusNaw(){
+ const t=text30,rows=summary20(),total=rows.reduce((n,r)=>n+r.n,0),hits=rows.reduce((n,r)=>n+r.h,0)
+ const weak=rows.filter(r=>r.n>=3&&r.h/r.n<.8).sort((a,b)=>a.ratio-b.ratio||b.n-a.n)[0]
+ const dueCount=priorityReview(reviewList(),reviewLog(),date(0)).length
+ const weekly=t('7 ngày qua','Last 7 days','7 hari terakhir','直近7日間','近七天')
+ const acc=t('đúng','correct','benar','正解','答對')
+ const label=weak?t('Nên ôn','Focus','Ulangi','復習','建議複習')+' · '+key20(weak.k):weekly
+ const note=weak?weekly+' · '+weak.h+'/'+weak.n+' '+acc:total?hits+'/'+total+' '+acc:t('Làm một bài để nhận gợi ý ôn tập.','Finish a lesson for suggestions.','Selesaikan latihan untuk mendapat saran.','練習すると復習の提案が届きます。','完成練習後即可查看建議。')
+ const action=weak?'<button onclick="focusDrillNaw('+weak.k+')">'+t('Luyện ngay','Practice','Latihan','練習する','去練習')+' →</button>':''
+ return `<div class="nawFocus"><div><strong>${escapeText(label)}</strong><small>${escapeText(note)}</small></div>${action}</div>`+(dueCount?reviewLink(true):'')
+}
+function focusDrillNaw(k){
+ if(k===1||k===3)return drills20(k===1)
+ if(k===0)return lang9?quiz9(9):quick('meaning')
+ if(k===2)return lang9?openLibrary20(16):drill('fill')
+ const skillName=k===4?'Phủ định':'Suy luận'
+ const pool=units.flatMap(u=>u.qs).filter(q=>skill(q)===skillName)
+ if(!pool.length)return drills20(false)
+ const rank=ranks[profile10().rank]||lvl27[rank27]
+ begin(mix(pool).sort((a,b)=>Number(units[b.k]?.lv===rank)-Number(units[a.k]?.lv===rank)||rankQ11(a)-rankQ11(b)).slice(0,6),'neg8')
 }
 function group30(name,content){return '<details class="pack6"><summary>'+name+'</summary>'+content+'</details>'}
 function glassProgress(count){
